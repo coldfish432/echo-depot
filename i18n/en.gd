@@ -3,6 +3,17 @@ extends RefCounted
 ## 维护：python tools/extract_strings.py --missing
 
 const TABLE := {
+	"中": "Medium",
+	"元素": "Elements",
+	"双回声": "Two echoes",
+	"地图大小": "Map size",
+	"多箱": "Multiple crates",
+	"大": "Large",
+	"小": "Small",
+	"生成": "Generate",
+	"生成中… %d 秒": "Generating… %d s",
+	"自动生成": "Auto-generate",
+	"走岔了：撤销 %d 步回到最优解": "Off track: undo %d steps to get back on the best route",
 	"%d 拍": "%d beats",
 	"%s 压力板没有对应的闸门": "%s plate has no matching gate",
 	"%s 闸门没有同色压力板": "%s gate has no plate of the same colour",

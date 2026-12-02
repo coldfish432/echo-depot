@@ -153,6 +153,70 @@ static func passes(a: Dictionary, spec: Dictionary, echoes: int) -> bool:
 	return a["uses_gate"] and a["uses_pit"]
 
 
+## 自制关卡"自动生成"的规格。elements 取自 pit / gate / multi / echo2；size：0 小、1 中、2 大
+const SIZES := [[[4, 5], [3, 4]], [[5, 6], [4, 5]], [[6, 8], [5, 6]]]
+
+
+static func spec_for(elements: Array, size: int, rng: RandomNumberGenerator) -> Dictionary:
+	var sz: Array = SIZES[clampi(size, 0, SIZES.size() - 1)]
+	var n := elements.size()
+	var spec := {
+		"w": rng.randi_range(sz[0][0], sz[0][1]), "h": rng.randi_range(sz[1][0], sz[1][1]),
+		"boxes": 1, "echoes": 1, "min_beats": 6 + n, "max_beats": 40 + 10 * n,
+		"min_coop": 1, "min_ratio": 0.4,
+	}
+	# 元素多、地图大时多放墙，状态空间小一些，生成快
+	spec["density"] = rng.randf_range(0.6, 0.82) - 0.04 * (size + maxi(n - 1, 0))
+	if "multi" in elements:
+		spec["boxes"] = rng.randi_range(2, 3) if size >= 2 else 2
+	if "pit" in elements:
+		spec["pits"] = 1
+	if "gate" in elements:
+		spec["gates"] = 1
+	if "echo2" in elements:
+		spec["echoes"] = 2
+		if "gate" in elements:
+			spec["plates_per_color"] = 2
+	return spec
+
+
+## 关卡用到了哪些元素：pit / gate / multi（两个以上目标）/ echo2（两个以上回声）
+static func elements_of(l: LevelData) -> Array:
+	var pit := false
+	var gate := false
+	var goals := 0
+	for y in l.height:
+		for x in l.width:
+			var t := l.get_tile(Vector2i(x, y))
+			if t == LevelData.Tile.PIT:
+				pit = true
+			elif t >= LevelData.Tile.GATE_A:
+				gate = true
+			elif t == LevelData.Tile.GOAL:
+				goals += 1
+	var out: Array = []
+	if pit:
+		out.append("pit")
+	if gate:
+		out.append("gate")
+	if goals >= 2:
+		out.append("multi")
+	if l.echoes >= 2:
+		out.append("echo2")
+	return out
+
+
+## 按 spec_for 一直生成直到找到为止（或被取消）。返回 {"level", "analysis"} 或 {}
+func generate_until(elements: Array, size: int, rng: RandomNumberGenerator) -> Dictionary:
+	while not cancel_requested:
+		var spec := spec_for(elements, size, rng)
+		var r := generate(spec, rng, 4000)
+		if r.is_empty():
+			continue
+		return {"level": minimize(r["level"], spec, 8000), "analysis": r["analysis"]}
+	return {}
+
+
 # ---------------------------------------------------------------- 随机候选
 
 ## spec: w, h（内部尺寸）, boxes, pits, gates（压力板颜色数 0–2）, plates_per_color, echoes, density
@@ -261,7 +325,7 @@ func generate(spec: Dictionary, rng: RandomNumberGenerator, budget_ms := 8000) -
 		var b := Board.new(l)
 		var f := {}
 		if l.echoes > 0:
-			f = _solve(b, {"echoes": l.echoes - 1, "max_states": 200000})
+			f = _solve(b, {"echoes": l.echoes - 1, "max_states": mini(200000, max_states)})
 			if f["status"] != "unsolvable" and f["status"] != "solved":
 				continue
 		var a := analyze(l, false)

@@ -189,6 +189,21 @@ func test_full_flow() -> void:
 	for l in levels.list_custom():
 		levels.delete_custom(l.id)
 	eq(levels.list_custom().size(), 0, "deleted")
+	# 自动生成：从关卡库抽一张存进自制关卡
+	var scr = nav.current
+	scr._open_generate()
+	await _frames(2)
+	var e: Dictionary = LevelLibrary.entries()[0]
+	scr._start_generate(e["elements"], int(e["size"]))
+	await _frames(2)
+	eq(levels.list_custom().size(), 1, "generated level saved")
+	var gl: LevelData = levels.list_custom()[0]
+	check(gl.verified and gl.par > 0, "generated level is verified")
+	check(gl.title.begins_with(TranslationServer.translate("自动生成")), "generated title")
+	for c in scr.get_children():
+		if c is Modal:
+			c.close()
+	levels.delete_custom(gl.id)
 
 	check(await _goto("settings"), "settings screen")
 	check(await _goto("title"), "back to title")

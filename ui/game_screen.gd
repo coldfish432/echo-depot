@@ -607,6 +607,10 @@ func _request_hint() -> void:
 		return
 	if _job.tag() == "hint":
 		return
+	# 固定关卡（和验证过的自制关卡）直接用缓存的最优解，不现算
+	if mode != "test" and level.verified and level.solution.has("player"):
+		_show_hint(session.cached_hint(level.solution))
+		return
 	var q := session.solver_query()
 	if q.is_empty():
 		return
@@ -626,24 +630,29 @@ func _start_dead_check() -> void:
 
 func _on_job_finished(tag: String, res: Dictionary) -> void:
 	if tag == "hint":
-		var h := session.hint_from_result(res)
-		if h.is_empty():
-			toast(tr("这关太大，算不出提示"))
-			return
-		session.used_hint = true
-		Sfx.play("hint")
-		if h.has("restart"):
-			toast(tr("这段录像走不通，撤销或重开"), 3.0)
-			tape_bar.dead = true
-			_beats.add_theme_color_override("font_color", UI.DANGER)
-		else:
-			board_view.hint = h
-			if h.has("rewind"):
-				toast(tr("现在倒带"))
+		_show_hint(session.hint_from_result(res))
 	elif tag == "dead":
 		var dead: bool = res.get("status", "") == "unsolvable"
 		tape_bar.dead = dead and level.echoes > 0
 		_beats.add_theme_color_override("font_color", UI.DANGER if dead else UI.TEXT)
+
+
+func _show_hint(h: Dictionary) -> void:
+	if h.is_empty():
+		toast(tr("这关太大，算不出提示"))
+		return
+	session.used_hint = true
+	Sfx.play("hint")
+	if h.has("undo"):
+		toast(tr("走岔了：撤销 %d 步回到最优解") % h["undo"], 3.0)
+	elif h.has("restart"):
+		toast(tr("这段录像走不通，撤销或重开"), 3.0)
+		tape_bar.dead = true
+		_beats.add_theme_color_override("font_color", UI.DANGER)
+	else:
+		board_view.hint = h
+		if h.has("rewind"):
+			toast(tr("现在倒带"))
 
 
 # ---------------------------------------------------------------- 暂停 / 结算

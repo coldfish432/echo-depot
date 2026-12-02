@@ -235,6 +235,42 @@ func hint_from_result(res: Dictionary) -> Dictionary:
 	return {"rewind": true}
 
 
+## 用缓存的最优解给提示，不跑求解器。sol 是关卡自带的最优解 {"tapes", "player"}。
+## 还在最优解的路上：给下一步 {"action"} / {"rewind"}；走岔了：{"undo": n}，撤销 n 步回到岔路口。
+func cached_hint(sol: Dictionary) -> Dictionary:
+	if won or not sol.has("player"):
+		return {}
+	var sol_tapes: Array = []
+	for t in sol.get("tapes", []):
+		sol_tapes.append(LevelData.actions_from_string(str(t)))
+	var want := _ops_of(sol_tapes, LevelData.actions_from_string(str(sol["player"])))
+	var cur := _ops_of(tapes, inputs)
+	var same := 0
+	while same < cur.size() and same < want.size() and cur[same] == want[same]:
+		same += 1
+	if same < cur.size():
+		return {"undo": cur.size() - same}
+	if same >= want.size():
+		return {}
+	var nxt = want[same]
+	if nxt is String:
+		return {"rewind": true}
+	return {"action": int(nxt)}
+
+
+## 一局的操作序列：每段录完的录像按键 + 倒带（以跳坑结束的录像自动倒带，不算一步），再接本阶段输入。
+func _ops_of(tps: Array, tail: PackedInt32Array) -> Array:
+	var ops: Array = []
+	for k in tps.size():
+		for a in tps[k]:
+			ops.append(a)
+		if not recording_ends_in_pit(board, tps, k + 1):
+			ops.append("rewind")
+	for a in tail:
+		ops.append(a)
+	return ops
+
+
 ## 预演：玩家原地不动时，各回声接下来的位置序列（含当前位置）
 func preview_paths() -> Array:
 	var paths: Array = []

@@ -1,8 +1,15 @@
 extends Control
 ## 自制关卡：游玩 / 编辑 / 复制 / 分享码 / 删除；新建与导入分享码。
 
+const ELEMENTS := [["pit", "坑"], ["gate", "闸门"], ["multi", "多箱"], ["echo2", "双回声"]]
+const SIZE_NAMES := ["小", "中", "大"]
+
 var _list: VBoxContainer
 var _empty: Label
+var _job := SolverJob.new()
+var _gen_status: Label
+var _gen_t0 := 0
+var _gen_elements: Array = []
 
 
 func setup(_p: Dictionary) -> void:
@@ -16,6 +23,9 @@ func setup(_p: Dictionary) -> void:
 	var imp := UI.button("导入分享码", false, 180)
 	imp.pressed.connect(_import)
 	head.add_child(imp)
+	var gen := UI.button("自动生成", false, 180)
+	gen.pressed.connect(_open_generate)
+	head.add_child(gen)
 	var nw := UI.button("新建关卡", true, 180)
 	nw.pressed.connect(func(): Nav.goto("editor", {"new": true}))
 	head.add_child(nw)
@@ -32,8 +42,98 @@ func setup(_p: Dictionary) -> void:
 	_empty.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	v.add_child(_empty)
 	Levels.custom_changed.connect(_refresh)
+	_job.finished.connect(_on_generated)
 	_refresh()
 	nw.grab_focus.call_deferred()
+
+
+func _process(_delta: float) -> void:
+	_job.poll()
+	if _job.running() and is_instance_valid(_gen_status):
+		_gen_status.text = tr("生成中… %d 秒") % ((Time.get_ticks_msec() - _gen_t0) / 1000)
+
+
+func _exit_tree() -> void:
+	_job.cancel()
+
+
+# ---------------------------------------------------------------- 自动生成
+
+func _open_generate() -> void:
+	var m := Modal._make(self, tr("自动生成"), 640)
+	m._body.add_child(UI.label("元素", 22, UI.DIM))
+	var els := UI.hbox(10)
+	var chips := {}
+	for e in ELEMENTS:
+		var c := UI.chip(tr(e[1]))
+		chips[e[0]] = c
+		els.add_child(c)
+	m._body.add_child(els)
+	m._body.add_child(UI.label("地图大小", 22, UI.DIM))
+	var sizes := UI.hbox(10)
+	var group := ButtonGroup.new()
+	var size_btns: Array = []
+	for i in SIZE_NAMES.size():
+		var c := UI.chip(tr(SIZE_NAMES[i]))
+		c.button_group = group
+		c.button_pressed = i == 1
+		size_btns.append(c)
+		sizes.add_child(c)
+	m._body.add_child(sizes)
+	_gen_status = UI.label("", 20, UI.DIM)
+	m._body.add_child(_gen_status)
+	var go := func():
+		if _job.running():
+			return
+		var picked: Array = []
+		for e in ELEMENTS:
+			if chips[e[0]].button_pressed:
+				picked.append(e[0])
+		var size := 1
+		for i in size_btns.size():
+			if size_btns[i].button_pressed:
+				size = i
+		_start_generate(picked, size)
+	m._buttons([["取消", m.close], ["生成", go, true]])
+	m.closed.connect(func(): _job.cancel())
+
+
+func _start_generate(elements: Array, size: int) -> void:
+	_gen_elements = elements
+	# 先从离线出好的关卡库里抽（瞬间完成），玩家已经有的图跳过；库里没有再现场生成
+	var have := {}
+	for l in Levels.list_custom():
+		have[LevelLibrary.canonical_key(l)] = true
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	var picked := LevelLibrary.pick(elements, size, rng, have)
+	if picked != null:
+		_on_generated("generate", {"level": picked})
+		return
+	var pool := GenPool.new()
+	var seed := randi()
+	_gen_t0 = Time.get_ticks_msec()
+	_job.start_callable("generate", func(): return pool.run(elements, size, seed), pool)
+
+
+func _on_generated(_tag: String, res) -> void:
+	for c in get_children():
+		if c is Modal:
+			c.queue_free()
+	if not (res is Dictionary) or not res.has("level"):
+		return
+	var l: LevelData = res["level"]
+	var names: Array = []
+	for e in ELEMENTS:
+		if e[0] in _gen_elements:
+			names.append(tr(e[1]))
+	l.title = tr("自动生成") + (" · " + " ".join(names) if not names.is_empty() else "")
+	l.author = ""
+	l.id = ""
+	Levels.save_custom(l)
+	Sfx.play("goal")
+	Modal.confirm(self, tr("已生成"), tr("最少 %d 拍") % l.par, tr("游玩"),
+		func(): Nav.goto("game", {"level": l, "mode": "custom"}))
 
 
 func _refresh() -> void:

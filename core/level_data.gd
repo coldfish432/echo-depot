@@ -145,6 +145,51 @@ func to_rows() -> PackedStringArray:
 
 # ---------------------------------------------------------------- JSON
 
+## 旋转 rot 次 90°（顺时针）再按需左右翻转，得到等价的新关卡；最优解跟着换方向。
+func transformed(rot: int, flip: bool) -> LevelData:
+	var g: Array = []
+	for r in to_rows():
+		g.append(r)
+	var sol_p := str(solution.get("player", ""))
+	var sol_t: Array = []
+	for t in solution.get("tapes", []):
+		sol_t.append(str(t))
+	for i in posmod(rot, 4):
+		var h := g.size()
+		var w: int = g[0].length()
+		var ng: Array = []
+		for y in w:
+			var row := ""
+			for x in h:
+				row += g[h - 1 - x][y]
+			ng.append(row)
+		g = ng
+		sol_p = _map_dirs(sol_p, "URDL", "RDLU")
+		for k in sol_t.size():
+			sol_t[k] = _map_dirs(sol_t[k], "URDL", "RDLU")
+	if flip:
+		for y in g.size():
+			g[y] = String(g[y]).reverse()
+		sol_p = _map_dirs(sol_p, "LR", "RL")
+		for k in sol_t.size():
+			sol_t[k] = _map_dirs(sol_t[k], "LR", "RL")
+	var l := LevelData.from_rows(PackedStringArray(g))
+	l.echoes = echoes
+	l.par = par
+	l.verified = verified
+	if not solution.is_empty():
+		l.solution = {"player": sol_p, "tapes": sol_t}
+	return l
+
+
+static func _map_dirs(s: String, from: String, to: String) -> String:
+	var out := ""
+	for ch in s:
+		var i := from.find(ch)
+		out += to[i] if i >= 0 else ch
+	return out
+
+
 ## 地图指纹：地形 + 回声数。存档用它判断关卡有没有改过
 func map_key() -> String:
 	return ("

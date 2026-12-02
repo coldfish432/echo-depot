@@ -131,6 +131,38 @@ func test_hint_queries() -> void:
 	check(s.hint_from_result(r).has("restart"), "hint suggests restarting")
 
 
+## 缓存最优解给提示：一路照提示走能通关；走岔了提示撤销几步
+func _follow_cached(l: LevelData) -> bool:
+	var s := PlaySession.new(l)
+	for i in 400:
+		if s.won:
+			return true
+		var h := s.cached_hint(l.solution)
+		if h.has("rewind"):
+			s.rewind()
+		elif h.has("action"):
+			s.apply(h["action"])
+		else:
+			return false
+	return s.won
+
+
+func test_cached_hint() -> void:
+	for ch in Levels.chapters:
+		for l in ch["levels"]:
+			check(_follow_cached(l), "following cached hints wins " + l.id)
+	var l: LevelData = Levels.get_level("c1_02")
+	var s := PlaySession.new(l)
+	var first: int = s.cached_hint(l.solution)["action"]
+	var wrong := Rules.W if first != Rules.W else Rules.U
+	s.apply(wrong)
+	s.apply(wrong)
+	eq(s.cached_hint(l.solution), {"undo": 2}, "off the optimal path: undo back to it")
+	s.undo()
+	s.undo()
+	eq(s.cached_hint(l.solution), {"action": first}, "back on the path")
+
+
 func test_preview_paths() -> void:
 	var s := _session()
 	_apply(s, "RRD")
