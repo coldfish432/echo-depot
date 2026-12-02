@@ -145,6 +145,12 @@ func to_rows() -> PackedStringArray:
 
 # ---------------------------------------------------------------- JSON
 
+## 地图指纹：地形 + 回声数。存档用它判断关卡有没有改过
+func map_key() -> String:
+	return ("
+".join(to_rows()) + "|%d" % echoes).md5_text()
+
+
 func to_dict() -> Dictionary:
 	var d := {
 		"format": FORMAT_VERSION,

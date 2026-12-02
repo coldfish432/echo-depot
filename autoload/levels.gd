@@ -15,6 +15,7 @@ var _by_id: Dictionary = {}
 
 func _ready() -> void:
 	load_builtin()
+	Progress.sync_with_levels(_by_id)
 	DirAccess.make_dir_recursive_absolute(custom_dir)
 
 

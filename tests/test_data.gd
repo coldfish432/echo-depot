@@ -45,6 +45,31 @@ func test_stars_rule() -> void:
 	eq(ProgressScript.stars_for(5, -1, false), 1, "unknown par")
 
 
+func test_progress_drops_records_of_changed_levels() -> void:
+	var p = ProgressScript.new()
+	p.path = "user://test_save_sync.json"
+	if FileAccess.file_exists(p.path):
+		DirAccess.remove_absolute(p.path)
+	p.load_save()
+	var l: LevelData = Levels.get_level("c1_02")
+	var other: LevelData = Levels.get_level("c1_03")
+	# 指纹对得上：保留；对不上（关卡改过）：作废
+	p.record_win("c1_02", l.par, l.par, false, l.solution, l.map_key())
+	p.record_win("c1_03", other.par, other.par, false, other.solution, "stale")
+	# 没有指纹的旧记录：解法能通关就补指纹，不能就作废
+	p.levels["c1_04"] = {"done": true, "stars": 3, "beats": 5, "solution": Levels.get_level("c1_04").solution}
+	p.levels["c1_05"] = {"done": true, "stars": 3, "beats": 5, "solution": {"tapes": ["R"], "player": "L"}}
+	var by_id := {}
+	for id in ["c1_02", "c1_03", "c1_04", "c1_05"]:
+		by_id[id] = Levels.get_level(id)
+	eq(p.sync_with_levels(by_id), 2)
+	check(p.is_done("c1_02"), "matching fingerprint kept")
+	check(not p.is_done("c1_03"), "changed level dropped")
+	check(p.is_done("c1_04") and p.entry("c1_04")["map"] == Levels.get_level("c1_04").map_key(), "old record verified and fingerprinted")
+	check(not p.is_done("c1_05"), "old record with a losing solution dropped")
+	DirAccess.remove_absolute(p.path)
+
+
 func test_progress_save_load_and_migrate() -> void:
 	var p = ProgressScript.new()
 	p.path = "user://test_save.json"

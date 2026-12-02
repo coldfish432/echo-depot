@@ -101,9 +101,11 @@ static func stars_for(beats: int, par: int, used_hint: bool) -> int:
 	return s
 
 
-## 记录一次通关。返回 {"stars", "new_best", "first"}
-func record_win(id: String, beats: int, par: int, used_hint: bool, solution: Dictionary) -> Dictionary:
+## 记录一次通关。返回 {"stars", "new_best", "first"}。map：关卡的地图指纹（LevelData.map_key）
+func record_win(id: String, beats: int, par: int, used_hint: bool, solution: Dictionary, map := "") -> Dictionary:
 	var e := entry(id).duplicate()
+	if map != "":
+		e["map"] = map
 	var first := not bool(e.get("done", false))
 	var st := stars_for(beats, par, used_hint)
 	var old := int(e.get("beats", -1))
@@ -116,6 +118,54 @@ func record_win(id: String, beats: int, par: int, used_hint: bool, solution: Dic
 	levels[id] = e
 	save()
 	return {"stars": st, "new_best": new_best and not first, "first": first}
+
+
+## 关卡改过之后，旧记录（通关、星级、最佳解法）对不上新地图：作废。
+## 有指纹的按指纹比；没有指纹的旧存档，把存的解法按现在的规则走一遍，能通关就补上指纹。
+## levels_by_id: id -> LevelData（内置关卡）。返回作废了几关。
+func sync_with_levels(levels_by_id: Dictionary) -> int:
+	var dropped := 0
+	var changed := false
+	for id in levels.keys():
+		var l: LevelData = levels_by_id.get(id)
+		if l == null:
+			continue
+		var e: Dictionary = levels[id]
+		var key := l.map_key()
+		if e.has("map"):
+			if str(e["map"]) != key:
+				levels.erase(id)
+				dropped += 1
+				changed = true
+			continue
+		if _solution_wins(l, e.get("solution", {})):
+			e["map"] = key
+		else:
+			levels.erase(id)
+			dropped += 1
+		changed = true
+	if changed:
+		save()
+	return dropped
+
+
+static func _solution_wins(l: LevelData, sol) -> bool:
+	if not (sol is Dictionary) or not sol.has("player"):
+		return false
+	var s := PlaySession.new(l)
+	var tapes: Array = []
+	for t in sol.get("tapes", []):
+		tapes.append(LevelData.actions_from_string(str(t)))
+	if tapes.size() != l.echoes:
+		return false
+	for k in tapes.size():
+		for a in tapes[k]:
+			s.apply(a)
+		if s.phase == PlaySession.Phase.RECORD and s.recording == k + 1:
+			s.rewind()
+	for a in LevelData.actions_from_string(str(sol["player"])):
+		s.apply(a)
+	return s.won
 
 
 func mark_played(id: String) -> void:

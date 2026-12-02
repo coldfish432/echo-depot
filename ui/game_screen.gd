@@ -678,7 +678,7 @@ func _show_win() -> void:
 	var beats := session.beats()
 	var info := {"stars": Progress.stars_for(beats, level.par, session.used_hint), "new_best": false, "first": true}
 	if mode != "test":
-		info = Progress.record_win(level.id, beats, level.par, session.used_hint, session.solution())
+		info = Progress.record_win(level.id, beats, level.par, session.used_hint, session.solution(), level.map_key())
 	for c in _win_box.get_children():
 		c.queue_free()
 	var t := UI.label("通关", 46, UI.TEXT, 700)
@@ -737,7 +737,8 @@ func _solution_to_play() -> Dictionary:
 	if not _given_solution.is_empty():
 		return _given_solution
 	var e := Progress.entry(level.id)
-	if mode != "test" and e.has("solution"):
+	# 存的最佳解法必须还能在这张图上通关（关卡改过时旧解法作废）
+	if mode != "test" and e.has("solution") and Progress._solution_wins(level, e["solution"]):
 		return e["solution"]
 	if mode == "test" and session.won:
 		return session.solution()
