@@ -54,6 +54,8 @@ var _rec_len: PackedInt32Array = PackedInt32Array()
 var _flag_off := 0
 const FORCED := 1        # 第 k 段：bit k —— 录制者跳坑，录像已结束
 const DROPPED := 1 << 8  # 第 k 段：bit 8+k —— 录制世界已丢掉（不再受限）
+## 同一个节点展开时，录制世界只取决于录像这一拍的输入，和玩家的输入无关：按录像输入缓存
+var _rec_cache: Dictionary = {}
 
 
 func request_cancel() -> void:
@@ -253,6 +255,7 @@ func _expand(idx: int) -> void:
 	var opts: Array = []
 	for i in _order:
 		opts.append(_choices(i, t, flags))
+	_rec_cache.clear()
 	_rec(idx, node, s, opts, 0, 0, live)
 
 
@@ -266,7 +269,12 @@ func _rec(parent: int, node: PackedInt32Array, s: PackedInt32Array, opts: Array,
 		var out := s
 		if _track:
 			out = s.duplicate()
-			out.append_array(_advance_recordings(node, code))
+			var tc := code / 5
+			var w = _rec_cache.get(tc)
+			if w == null:
+				w = _advance_recordings(node, code)
+				_rec_cache[tc] = w
+			out.append_array(w)
 		if _push(out, parent, code) and Rules.is_won(_b, s):
 			_found = _parent.size() - 1
 		return

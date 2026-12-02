@@ -46,6 +46,22 @@ static func matching(elements: Array, size: int) -> Array:
 	return out
 
 
+## 现场生成时拿来变异的种子：同样大小、元素是目标的子集且最多少一种（变异时补上）
+static func seeds_for(elements: Array, size: int) -> Array:
+	var out: Array = []
+	for e in entries():
+		if int(e.get("size", -1)) != size:
+			continue
+		var el: Array = e.get("elements", [])
+		var ok := true
+		for x in el:
+			if not x in elements:
+				ok = false
+		if ok and elements.size() - el.size() <= 1:
+			out.append(to_level(e))
+	return out
+
+
 static func to_level(e: Dictionary) -> LevelData:
 	var l := LevelData.from_rows(PackedStringArray(e["rows"]))
 	l.echoes = int(e["echoes"])

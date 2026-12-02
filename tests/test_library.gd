@@ -41,6 +41,97 @@ func test_pick_skips_owned() -> void:
 	check(l != null and Progress._solution_wins(l, l.solution), "picked level wins")
 
 
+func test_mutate_adds_missing_elements() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 9
+	var src: LevelData = Levels.get_level("c1_03")
+	var made := 0
+	for i in 200:
+		var target: Array = [["pit"], ["gate"], ["multi"], ["echo2"]][i % 4]
+		var l := Generator.mutate(src, target, rng)
+		if l == null:
+			continue
+		made += 1
+		check(not Validator.has_errors(Validator.check(l)), "mutant is a valid level")
+		eq(Generator.elements_of(l), target, "mutant has exactly the asked elements")
+	check(made > 50, "most mutations are valid (%d/200)" % made)
+
+
+func test_seeded_generation_keeps_size() -> void:
+	var e: Dictionary = LevelLibrary.entries()[0]
+	var pool := GenPool.new()
+	pool.max_states = 20000
+	var seeds := LevelLibrary.seeds_for(e["elements"], int(e["size"]))
+	check(seeds.size() > 0, "library gives seeds")
+	var r := pool.run(e["elements"], int(e["size"]), 4, 2, seeds)
+	var l: LevelData = r["level"]
+	eq(LevelLibrary.size_of(l), int(e["size"]), "generated at the asked size")
+	check(LevelLibrary._same(Generator.elements_of(l), e["elements"]), "generated with the asked elements")
+	check(Progress._solution_wins(l, l.solution), "generated level wins")
+
+
+func test_route_first_generation() -> void:
+	# 先有路线再有地图：出来的图一定照存的解法能通关、元素正确
+	var g := Generator.new()
+	g.max_states = 40000
+	var rg := RouteGen.new(g)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 21
+	var got := 0
+	for i in 400:
+		var r := rg.attempt(["gate"], 1, rng)
+		if r.is_empty():
+			continue
+		var l: LevelData = r["level"]
+		check(Progress._solution_wins(l, l.solution), "route level wins")
+		eq(Generator.elements_of(l), ["gate"], "route level has the gate")
+		eq(LevelLibrary.size_of(l), 1, "route level size")
+		got += 1
+		if got >= 3:
+			break
+	check(got >= 3, "route-first finds gate levels quickly (%d)" % got)
+
+
+func test_route_plan_survives_carving() -> void:
+	# 路线没进过的格子改成墙之后，同一套路线结果不变
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5
+	var rg := RouteGen.new(Generator.new())
+	for i in 30:
+		var room := LevelData.create_empty(8, 7)
+		room.player = Vector2i(2, 2)
+		room.boxes = [Vector2i(3, 3)]
+		var plan := rg._random_plan(room, rng)
+		var a := RouteGen.simulate(room, plan)
+		var carved := room.duplicate_level()
+		RouteGen._carve(carved, a["visited"])
+		var b := RouteGen.simulate(carved, plan)
+		eq(b["boxes_end"], a["boxes_end"], "same outcome after carving")
+		eq(b["final"].size(), a["final"].size(), "same beat count after carving")
+
+
+func test_repair_output_is_valid() -> void:
+	# 定向修改：修出来的图要么不出，要么一定通过验证
+	var g := Generator.new()
+	g.max_states = 20000
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 8
+	var tried := 0
+	for i in 300:
+		var spec := Generator.spec_for(["gate"], 1, rng)
+		var l := Generator.random_candidate(rng, spec)
+		if l == null or not g.evaluate(l, spec).is_empty():
+			continue
+		tried += 1
+		var r := Repair.run(g, l, spec, rng, 2)
+		if not r.is_empty():
+			var m: LevelData = r["level"]
+			check(m.verified and Progress._solution_wins(m, m.solution), "repaired level verified (was %s)" % g.last_reject)
+		if tried >= 15:
+			break
+	check(tried > 0, "found rejected candidates to repair")
+
+
 func test_live_generation() -> void:
 	var r := GenPool.new().run([], 0, 3, 2)
 	check(r.has("level"), "live generation finds a small plain level")

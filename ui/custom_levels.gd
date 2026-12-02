@@ -110,10 +110,12 @@ func _start_generate(elements: Array, size: int) -> void:
 	if picked != null:
 		_on_generated("generate", {"level": picked})
 		return
+	# 现场生成：多线程，大部分时间在库里相近的关卡附近变异（补上缺的元素、改几处）
 	var pool := GenPool.new()
 	var seed := randi()
+	var seeds := LevelLibrary.seeds_for(elements, size)
 	_gen_t0 = Time.get_ticks_msec()
-	_job.start_callable("generate", func(): return pool.run(elements, size, seed), pool)
+	_job.start_callable("generate", func(): return pool.run(elements, size, seed, 0, seeds), pool)
 
 
 func _on_generated(_tag: String, res) -> void:

@@ -4,7 +4,16 @@ extends RefCounted
 ## 用法同 SolverJob 的 canceller：run() 在后台线程里调用，request_cancel() 取消全部。
 
 ## 单个候选最多搜多少状态：超过就换下一张图（大状态空间的候选最花时间）
-const MAX_STATES := 80000
+var max_states := 40000
+## 每次尝试用"先有路线再有地图"的比例（其余用变异 / 随机）。实测两者出图速度相近，各一半
+var route_share := 0.5
+## 不合格的候选按拒绝原因定向修改几轮（0 = 不修，-1 = 自动：三种以上元素才修）。
+## 实测：最难的组合修了能多出图，简单组合修了反而慢（修一张坏图的时间不如试一张新图）
+var repair_steps := -1
+
+
+static func auto_repair_steps(elements: Array) -> int:
+	return 2 if elements.size() >= 3 else 0
 
 var _gens: Array = []
 var _mutex := Mutex.new()
@@ -17,30 +26,42 @@ func request_cancel() -> void:
 
 
 static func thread_count() -> int:
-	return clampi(OS.get_processor_count() - 2, 1, 8)
+	# GDScript 多线程有锁竞争：实测 6 个线程吞吐最高（单线程的 3.4 倍），8 个就开始下降，16 个比单线程还慢
+	return clampi(OS.get_processor_count() - 2, 1, 6)
 
 
-func run(elements: Array, size: int, seed: int, threads := 0) -> Dictionary:
+## seeds：变异用的好关卡（LevelLibrary.seeds_for），可以为空
+func run(elements: Array, size: int, seed: int, threads := 0, seeds: Array = []) -> Dictionary:
 	if threads <= 0:
 		threads = thread_count()
 	for i in threads:
 		var g := Generator.new()
-		g.max_states = MAX_STATES
+		g.max_states = max_states
+		g.repair_steps = repair_steps if repair_steps >= 0 else auto_repair_steps(elements)
 		_gens.append(g)
 	var ths: Array = []
 	for i in threads:
 		var th := Thread.new()
-		th.start(_worker.bind(_gens[i], elements, size, seed + i * 7919))
+		th.start(_worker.bind(_gens[i], elements, size, seed + i * 7919, seeds))
 		ths.append(th)
 	for th in ths:
 		th.wait_to_finish()
 	return _result
 
 
-func _worker(g: Generator, elements: Array, size: int, seed: int) -> void:
+func _worker(g: Generator, elements: Array, size: int, seed: int, seeds: Array) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed
-	var r := g.generate_until(elements, size, rng)
+	var rg := RouteGen.new(g)
+	var r := {}
+	while not g.cancel_requested:
+		# 大部分时间"先有路线再有地图"，其余在库里相近的关卡附近变异 / 随机出图
+		var c := rg.attempt(elements, size, rng) if rng.randf() < route_share else g.try_once(elements, size, rng, seeds)
+		if c.is_empty():
+			continue
+		r = g.finalize(c, elements, size, rng)
+		if not r.is_empty():
+			break
 	if r.is_empty():
 		return
 	_mutex.lock()
