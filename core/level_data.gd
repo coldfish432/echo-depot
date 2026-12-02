@@ -33,6 +33,8 @@ var par: int = -1
 ## 最优解：{"player": "UDLR...", "tapes": ["...", "..."]}
 var solution: Dictionary = {}
 var verified: bool = false
+## 教学关：按 solution 显示残影引导和按键提示
+var tutorial: bool = false
 
 
 static func create_empty(w: int, h: int) -> LevelData:
@@ -160,6 +162,8 @@ func to_dict() -> Dictionary:
 	}
 	if title_en != "":
 		d["title_en"] = title_en
+	if tutorial:
+		d["tutorial"] = true
 	if not solution.is_empty():
 		d["solution"] = solution.duplicate(true)
 	return d
@@ -178,6 +182,7 @@ static func from_dict(d: Dictionary) -> LevelData:
 	l.tape = clampi(int(d.get("tape", 8)), MIN_TAPE, MAX_TAPE)
 	l.par = int(d.get("par", -1))
 	l.verified = bool(d.get("verified", false))
+	l.tutorial = bool(d.get("tutorial", false))
 	var sol = d.get("solution", {})
 	if sol is Dictionary:
 		l.solution = sol.duplicate(true)

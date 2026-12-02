@@ -89,6 +89,10 @@ def main():
                 "echoes": d["echoes"], "tape": d["tape"], "rows": d["rows"], "par": d["par"],
                 "verified": True, "solution": d["solution"],
             }
+            if lid == "c1_01":
+                # 第一关做教学关：录像带多留一格，让玩家亲手按 Tab 倒带
+                level["tape"] = max(level["tape"], len(d["solution"]["tapes"][0]) + 1)
+                level["tutorial"] = True
             fn = lid + ".json"
             with open(os.path.join(out_dir, fn), "w", encoding="utf-8", newline="\n") as fh:
                 json.dump(level, fh, ensure_ascii=False, indent="\t")

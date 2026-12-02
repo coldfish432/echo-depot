@@ -167,4 +167,13 @@ const TABLE := {
 	"音乐": "Music",
 	"音效": "Sound effects",
 	"（未验证）": "(unverified)",
+	"走偏了：按 Z 撤销，或按 R 重开": "Off the path: press Z to undo, or R to restart",
+	"录好了，按 Tab 倒带": "Recorded! Press Tab to rewind",
+	"空格": "Space",
+	"跟着残影走": "Follow the afterimages",
+	"录制中：你走的每一步都会录进下方的录像带": "Recording: every step you take goes onto the tape below",
+	"倒带了！青色的是过去的你，它会照录像重演": "Rewound! The cyan one is your past self, replaying the tape",
+	"按空格原地等一拍，让过去的你先走": "Press Space to wait one beat and let your past self go first",
+	"最后一步：和过去的自己一起把箱子推进终点": "Last step: push the crate home together with your past self",
+	"教学": "Tutorial",
 }

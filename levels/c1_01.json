@@ -5,7 +5,7 @@
 	"title_en": "First Rewind",
 	"author": "Echo Depot",
 	"echoes": 1,
-	"tape": 5,
+	"tape": 6,
 	"rows": [
 		"######",
 		"#-@-.#",
@@ -20,5 +20,6 @@
 		"tapes": [
 			"LDRUR"
 		]
-	}
+	},
+	"tutorial": true
 }

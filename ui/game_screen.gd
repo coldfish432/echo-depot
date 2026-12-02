@@ -65,6 +65,11 @@ var _replay_acc := 0.0
 var _replaying := false
 var _toast_t := 0.0
 var _given_solution: Dictionary = {}
+var _guide: TutorialGuide
+var _prompt: KeyPrompt
+var _pulse_btn: Button
+var _pulse_style: StyleBoxFlat
+var _t := 0.0
 
 
 func setup(params: Dictionary) -> void:
@@ -76,10 +81,13 @@ func setup(params: Dictionary) -> void:
 	board_view.bind_session(session)
 	tape_bar.bind(session)
 	_job.finished.connect(_on_job_finished)
+	if level.tutorial and not level.solution.is_empty():
+		_guide = TutorialGuide.new(level)
 	if mode != "test":
 		Progress.mark_played(level.id)
 	_refresh_hud()
 	_maybe_tips()
+	_update_guide()
 	if params.get("replay", false):
 		start_replay.call_deferred()
 
@@ -145,6 +153,10 @@ func _build() -> void:
 
 	var bottom := UI.vbox(8)
 	root.add_child(bottom)
+	_prompt = KeyPrompt.new()
+	_prompt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_prompt.visible = false
+	bottom.add_child(_prompt)
 	tape_bar = TapeBar.new()
 	tape_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bottom.add_child(tape_bar)
@@ -298,7 +310,7 @@ func toast(text: String, dur := 2.4) -> void:
 
 
 func _maybe_tips() -> void:
-	if mode != "chapter":
+	if mode != "chapter" or _guide != null:
 		return
 	var ci := Levels.chapter_index_of(level.id)
 	if ci != 0:
@@ -315,6 +327,58 @@ func _maybe_tips() -> void:
 	elif session.phase == PlaySession.Phase.PLAY and session.beats() >= 1 and not Progress.tip_seen("preview"):
 		toast(tr("按住 Shift 预演"), 3.5)
 		Progress.mark_tip("preview")
+
+
+# ---------------------------------------------------------------- 教学引导
+
+const KEY_NAMES := {Rules.U: ["W", "↑"], Rules.D: ["S", "↓"], Rules.L: ["A", "←"], Rules.R: ["D", "→"]}
+
+
+func _update_guide() -> void:
+	if _guide == null:
+		return
+	board_view.guide = []
+	_set_pulse(null)
+	if session.won or _replaying:
+		_prompt.show_prompt("", [])
+		return
+	var p := _guide.progress(session)
+	if p["off"]:
+		_prompt.show_prompt(tr("走偏了：按 Z 撤销，或按 R 重开"), ["Z"], UI.DANGER)
+		_set_pulse(_btn_undo)
+		return
+	var op := _guide.next_op(session)
+	if op.is_empty():
+		_prompt.show_prompt("", [])
+		return
+	if op["op"] == TutorialGuide.Op.REWIND:
+		_prompt.show_prompt(tr("录好了，按 Tab 倒带"), ["Tab"])
+		_set_pulse(_btn_rewind)
+		return
+	var a: int = op["action"]
+	var keys: Array = [tr("空格")] if a == Rules.W else KEY_NAMES[a]
+	var text := tr("跟着残影走")
+	var is_last: bool = p["index"] == _guide.ops.size() - 1
+	if session.phase == PlaySession.Phase.RECORD and session.inputs.is_empty():
+		text = tr("录制中：你走的每一步都会录进下方的录像带")
+	elif session.phase == PlaySession.Phase.PLAY and session.inputs.is_empty():
+		text = tr("倒带了！青色的是过去的你，它会照录像重演")
+	elif a == Rules.W:
+		text = tr("按空格原地等一拍，让过去的你先走")
+	elif is_last:
+		text = tr("最后一步：和过去的自己一起把箱子推进终点")
+	_prompt.show_prompt(text, keys)
+	board_view.guide = _guide.ghosts(session)
+
+
+func _set_pulse(b: Button) -> void:
+	if _pulse_btn != null and is_instance_valid(_pulse_btn):
+		_pulse_btn.remove_theme_stylebox_override("normal")
+		_pulse_btn.remove_theme_stylebox_override("disabled")
+	_pulse_btn = b
+	if b != null:
+		_pulse_style = UI.box(Color(UI.STAR, 0.12), 10, UI.STAR, 2, 20)
+		b.add_theme_stylebox_override("normal", _pulse_style)
 
 
 # ---------------------------------------------------------------- 输入
@@ -393,6 +457,9 @@ func _enqueue(a: int) -> void:
 
 func _process(delta: float) -> void:
 	_job.poll()
+	_t += delta
+	if _pulse_style != null and _pulse_btn != null:
+		_pulse_style.border_color = Color(UI.STAR, 0.35 + 0.65 * (0.5 + 0.5 * sin(_t * 6.0)))
 	if _toast_t > 0.0:
 		_toast_t -= delta
 		if _toast_t < 0.6:
@@ -453,6 +520,7 @@ func _step(a: int) -> void:
 func _after_change() -> void:
 	_refresh_hud()
 	_maybe_tips()
+	_update_guide()
 	tape_bar.dead = false
 	_beats.add_theme_color_override("font_color", UI.TEXT)
 	if _job.tag() == "dead":
@@ -475,6 +543,7 @@ func _rewind_visual() -> void:
 	board_view.snap(true)
 	_refresh_hud()
 	_maybe_tips()
+	_update_guide()
 	if Settings.rewind_fx and Settings.anim_scale() > 0.0:
 		_fx.visible = true
 		var tw := create_tween()
@@ -684,6 +753,7 @@ func start_replay() -> void:
 	_replaying = true
 	_replay_acc = 0.0
 	_refresh_hud()
+	_update_guide()
 	toast(tr("解法回放中  Esc 退出"), 3.0)
 
 
@@ -725,3 +795,4 @@ func _stop_replay() -> void:
 	tape_bar.bind(session)
 	tape_bar.dead = false
 	_refresh_hud()
+	_update_guide()

@@ -93,6 +93,8 @@ func _tile(l: LevelData, i: int) -> Button:
 	var info := ""
 	if done:
 		info = tr("最佳 %d") % Progress.best_beats(l.id) + "  /  " + str(l.par)
+	elif l.tutorial:
+		info = tr("教学")
 	elif l.echoes > 0:
 		info = tr("回声 ×%d") % l.echoes + "   " + tr("录像 %d") % l.tape
 	var il := UI.label(info, 18, UI.DIM)

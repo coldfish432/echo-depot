@@ -32,6 +32,8 @@ var hover_cell := Vector2i(-1, -1)
 var marks: Dictionary = {}           # Vector2i -> Color（编辑器错误标记）
 var preview_paths: Array = []        # 每个回声的预演格子序列
 var hint: Dictionary = {}
+## 教学残影：TutorialGuide.ghosts() 的结果
+var guide: Array = []
 
 var cell := 64.0
 var origin := Vector2.ZERO
@@ -291,6 +293,7 @@ func _draw() -> void:
 	elif session != null:
 		_draw_preview()
 		_draw_boxes()
+		_draw_guide()
 		_draw_actors()
 		_draw_hint()
 		_draw_win()
@@ -600,6 +603,57 @@ func _draw_preview() -> void:
 			draw_circle(pts[j], cell * 0.07, Color(col, 0.75))
 		if pts.size() >= 1:
 			draw_circle(pts[pts.size() - 1], cell * 0.13, Color(col, 0.5))
+
+
+func _draw_guide() -> void:
+	if guide.is_empty() or session == null or is_animating():
+		return
+	var pulse := 0.5 + 0.5 * sin(_time * 4.0)
+	var prev := cell_to_px(_actor_vis[0]["pos"]) + Vector2(cell, cell) * 0.5
+	for j in guide.size():
+		var g: Dictionary = guide[j]
+		var fade: float = [1.0, 0.55, 0.3][mini(j, 2)]
+		var c := cell_to_px(Vector2(board.cell_pos[g["cell"]])) + Vector2(cell, cell) * 0.5
+		# 箱子落点
+		for bm in g["boxes"]:
+			var br := Rect2(cell_to_px(Vector2(board.cell_pos[bm[1]])), Vector2(cell, cell)).grow(-cell * 0.12)
+			draw_rect(br, Color(BOX_COLOR, 0.12 * fade), true)
+			_dashed_rect(br, Color(BOX_COLOR, 0.75 * fade), maxf(2.0, cell * 0.035))
+		if g["wait"]:
+			var r := cell * (0.40 + 0.06 * pulse)
+			draw_arc(c, r, 0, TAU, 40, Color(UI.STAR, (0.5 + 0.4 * pulse) * fade), maxf(2.0, cell * 0.04), true)
+			var bw := cell * 0.06
+			var bh := cell * 0.2
+			draw_rect(Rect2(c + Vector2(-bw * 1.8, -bh * 0.5 - cell * 0.5), Vector2(bw, bh)), Color(UI.STAR, 0.9 * fade), true)
+			draw_rect(Rect2(c + Vector2(bw * 0.8, -bh * 0.5 - cell * 0.5), Vector2(bw, bh)), Color(UI.STAR, 0.9 * fade), true)
+		else:
+			_dotted_line(prev, c, Color(UI.STAR, 0.5 * fade), cell * 0.05)
+			var a := (0.38 + 0.22 * pulse) * fade if j == 0 else 0.3 * fade
+			draw_circle(c, cell * 0.28, Color(UI.PLAYER, a * 0.45))
+			draw_arc(c, cell * 0.28, 0, TAU, 40, Color(UI.STAR, a + 0.2), maxf(2.0, cell * 0.035), true)
+		prev = c
+
+
+func _dashed_rect(r: Rect2, c: Color, w: float) -> void:
+	var pts := [r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y), r.position]
+	for i in 4:
+		_dotted_line(pts[i], pts[i + 1], c, w, true)
+
+
+func _dotted_line(a: Vector2, b: Vector2, c: Color, w: float, dashes := false) -> void:
+	var dist := a.distance_to(b)
+	if dist < 1.0:
+		return
+	var step := cell * (0.16 if dashes else 0.18)
+	var d := (b - a) / dist
+	var t := cell * 0.32 if not dashes else 0.0
+	var end := dist - (cell * 0.3 if not dashes else 0.0)
+	while t < end:
+		if dashes:
+			draw_line(a + d * t, a + d * minf(t + step * 0.6, dist), c, w)
+		else:
+			draw_circle(a + d * t, w, c)
+		t += step
 
 
 func _draw_hint() -> void:
