@@ -10,6 +10,10 @@ var route_share := 0.5
 ## 不合格的候选按拒绝原因定向修改几轮（0 = 不修，-1 = 自动：三种以上元素才修）。
 ## 实测：最难的组合修了能多出图，简单组合修了反而慢（修一张坏图的时间不如试一张新图）
 var repair_steps := -1
+## 覆盖规格（见 Generator.overrides）
+var overrides := {}
+## 严格尺寸（见 Generator.exact_size）
+var exact_size := Vector2i.ZERO
 
 
 static func auto_repair_steps(elements: Array) -> int:
@@ -37,6 +41,8 @@ func run(elements: Array, size: int, seed: int, threads := 0, seeds: Array = [])
 	for i in threads:
 		var g := Generator.new()
 		g.max_states = max_states
+		g.overrides = overrides
+		g.exact_size = exact_size
 		g.repair_steps = repair_steps if repair_steps >= 0 else auto_repair_steps(elements)
 		_gens.append(g)
 	var ths: Array = []

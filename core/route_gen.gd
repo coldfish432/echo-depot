@@ -26,7 +26,7 @@ func _count(k: String) -> void:
 
 ## 一次尝试。成功返回 {"level", "analysis"}，失败返回 {}
 func attempt(elements: Array, size: int, rng: RandomNumberGenerator) -> Dictionary:
-	var spec := Generator.spec_for(elements, size, rng)
+	var spec := gen.make_spec(elements, size, rng)
 	var iw := int(spec["w"])
 	var ih := int(spec["h"])
 	var room := LevelData.create_empty(iw + 2, ih + 2)
@@ -95,7 +95,10 @@ func attempt(elements: Array, size: int, rng: RandomNumberGenerator) -> Dictiona
 			_count("no_gate")
 			return {}
 	Generator._trim(l)
-	if LevelLibrary.size_of(l) != size:
+	if gen.exact_size != Vector2i.ZERO and Vector2i(l.width, l.height) != gen.exact_size:
+		_count("size")
+		return {}
+	if size >= 0 and LevelLibrary.size_of(l) != size:
 		_count("size")
 		return {}
 	if not LevelLibrary._same(Generator.elements_of(l), elements):

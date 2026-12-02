@@ -11,6 +11,11 @@ extends RefCounted
 var cancel_requested := false
 ## evaluate 不通过时按原因定向修改几轮（Repair）；0 = 不修
 var repair_steps := 0
+## 覆盖 spec_for 给出的规格（编辑器"按当前尺寸生成"：固定尺寸、箱子数、回声数）
+var overrides := {}
+## 严格尺寸（含外圈墙）：结果必须正好这么大，而且每一行、每一列都有可走的格子（不靠补墙凑尺寸）。
+## (0, 0) = 不限，按大小档
+var exact_size := Vector2i.ZERO
 ## 上一次 evaluate 没通过的原因（fewer_limit / main_<状态> / fewer_not_needed / unused / short / long / coop / ratio / jumps）
 var last_reject := ""
 ## evaluate 最近一次的结果（含求解得到的最优解、少一个回声的解），给定向修改用
@@ -232,6 +237,13 @@ static func elements_of(l: LevelData) -> Array:
 	return out
 
 
+## spec_for + overrides
+func make_spec(elements: Array, size: int, rng: RandomNumberGenerator) -> Dictionary:
+	var spec := spec_for(elements, size, rng)
+	spec.merge(overrides, true)
+	return spec
+
+
 ## 按 spec_for 一直生成直到找到为止（或被取消）。seeds：附近找图用的好关卡（LevelData）。返回 {"level", "analysis"} 或 {}
 func generate_until(elements: Array, size: int, rng: RandomNumberGenerator, seeds: Array = []) -> Dictionary:
 	while not cancel_requested:
@@ -245,16 +257,17 @@ func generate_until(elements: Array, size: int, rng: RandomNumberGenerator, seed
 
 
 ## 试一张候选：有种子时大部分在种子附近变异，否则随机出图。通过返回 {"level", "analysis"}
+## size = -1：不限大小档（尺寸由 overrides 给定）
 func try_once(elements: Array, size: int, rng: RandomNumberGenerator, seeds: Array = []) -> Dictionary:
-	var spec := spec_for(elements, size, rng)
+	var spec := make_spec(elements, size, rng)
 	var l: LevelData = null
 	if not seeds.is_empty() and rng.randf() < 0.8:
 		l = mutate(seeds[rng.randi_range(0, seeds.size() - 1)], elements, rng)
-		if l != null and LevelLibrary.size_of(l) != size:
+		if l != null and size >= 0 and LevelLibrary.size_of(l) != size:
 			l = null
 	else:
 		l = random_candidate(rng, spec)
-	if l == null:
+	if l == null or not fits_exact(l):
 		return {}
 	return evaluate_or_repair(l, spec, rng)
 
@@ -269,9 +282,11 @@ func evaluate_or_repair(l: LevelData, spec: Dictionary, rng: RandomNumberGenerat
 
 ## 通过的候选做地图最小化；结果的大小必须正好是 size（缩到更小一档就用没缩的）。不合格返回 {}
 func finalize(r: Dictionary, elements: Array, size: int, rng: RandomNumberGenerator) -> Dictionary:
-	var spec := spec_for(elements, size, rng)
+	var spec := make_spec(elements, size, rng)
 	var m := minimize(r["level"], spec, 8000)
-	if LevelLibrary.size_of(m) != size:
+	if exact_size != Vector2i.ZERO:
+		return {"level": m, "analysis": r["analysis"]} if Vector2i(m.width, m.height) == exact_size else {}
+	if size >= 0 and LevelLibrary.size_of(m) != size:
 		m = r["level"]
 		_trim(m)
 		if LevelLibrary.size_of(m) != size:
@@ -535,6 +550,9 @@ func minimize(l: LevelData, spec: Dictionary, budget_ms := 20000) -> LevelData:
 					continue
 				cur.set_tile(p, LevelData.Tile.WALL)
 				var ok := _connected(cur)
+				# 严格尺寸：不能把某一行 / 某一列变成全是墙（那样地图就缩了）
+				if ok and exact_size != Vector2i.ZERO:
+					ok = _line_open(cur, Vector2i(x, -1)) and _line_open(cur, Vector2i(-1, y))
 				var a: Dictionary = {}
 				if ok:
 					a = analyze(cur)
@@ -552,6 +570,28 @@ func minimize(l: LevelData, spec: Dictionary, budget_ms := 20000) -> LevelData:
 	cur.par = beats
 	cur.verified = true
 	return cur
+
+
+## 第 x 列（p.y < 0）或第 y 行（p.x < 0）上还有不是墙的格子
+static func _line_open(l: LevelData, p: Vector2i) -> bool:
+	if p.y < 0:
+		for y in l.height:
+			if l.get_tile(Vector2i(p.x, y)) != LevelData.Tile.WALL:
+				return true
+		return false
+	for x in l.width:
+		if l.get_tile(Vector2i(x, p.y)) != LevelData.Tile.WALL:
+			return true
+	return false
+
+
+## 裁掉多余的墙之后正好是 exact_size（每行每列都用上）
+func fits_exact(l: LevelData) -> bool:
+	if exact_size == Vector2i.ZERO:
+		return true
+	var t := l.duplicate_level()
+	_trim(t)
+	return Vector2i(t.width, t.height) == exact_size
 
 
 ## 去掉四周多余的整行整列墙（保留一圈）

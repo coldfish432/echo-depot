@@ -132,6 +132,21 @@ func test_repair_output_is_valid() -> void:
 	check(tried > 0, "found rejected candidates to repair")
 
 
+func test_exact_size_generation() -> void:
+	# 编辑器"按当前尺寸生成"：正好是设定的尺寸，每一行、每一列都有可走的格子
+	var pool := GenPool.new()
+	pool.overrides = {"w": 5, "h": 5, "boxes": 1, "echoes": 1, "min_beats": 6, "min_coop": 1, "min_ratio": 0.4}
+	pool.exact_size = Vector2i(7, 7)
+	var r := pool.run(["gate"], -1, 3, 2)
+	var l: LevelData = r["level"]
+	eq(Vector2i(l.width, l.height), Vector2i(7, 7), "exact size")
+	for x in range(1, 6):
+		check(Generator._line_open(l, Vector2i(x, -1)), "column %d used" % x)
+	for y in range(1, 6):
+		check(Generator._line_open(l, Vector2i(-1, y)), "row %d used" % y)
+	check(Progress._solution_wins(l, l.solution), "exact-size level wins")
+
+
 func test_live_generation() -> void:
 	var r := GenPool.new().run([], 0, 3, 2)
 	check(r.has("level"), "live generation finds a small plain level")

@@ -50,6 +50,7 @@ var _stroke_open := false
 var _rect_start := Vector2i(-1, -1)
 var _rect_button := 0
 var _job := SolverJob.new()
+var _gen_t0 := 0
 var _autosave_t := 0.0
 var _suppress_ui := false
 
@@ -392,6 +393,8 @@ func _process(delta: float) -> void:
 	if _job.running() and _job.tag() == "solve":
 		_solve_status.text = tr("求解中… %d") % _job.explored()
 		_solve_status.add_theme_color_override("font_color", UI.DIM)
+	elif _job.running() and _job.tag() == "generate":
+		_solve_status.text = tr("生成中… %d 秒") % ((Time.get_ticks_msec() - _gen_t0) / 1000)
 	if _toast_t > 0.0:
 		_toast_t -= delta
 		if _toast_t < 0.6:
@@ -640,25 +643,33 @@ func _minimize() -> void:
 
 
 func _generate() -> void:
-	var spec := {
-		"w": clampi(level.width - 2, 3, 8), "h": clampi(level.height - 2, 3, 8),
-		"boxes": int(_gen_boxes.value), "pits": 1 if _gen_pit.button_pressed else 0,
-		"gates": 1 if _gen_gate.button_pressed else 0, "echoes": level.echoes,
-		"plates_per_color": 2 if level.echoes >= 2 and _gen_gate.button_pressed else 1,
-		"min_beats": 6, "min_coop": 1 if level.echoes > 0 else 0, "min_ratio": 0.5 if level.echoes > 0 else 0.0,
+	# 和自制关卡页的自动生成同一套方法（多线程：先有路线再有地图 / 变异 / 随机），只是尺寸、箱子数、回声数用编辑器当前的
+	if level.width < 5 or level.height < 5:
+		toast(tr("地图太小，至少 5×5 才能生成"))
+		return
+	var boxes := int(_gen_boxes.value)
+	var elements: Array = []
+	if _gen_pit.button_pressed:
+		elements.append("pit")
+	if _gen_gate.button_pressed:
+		elements.append("gate")
+	if boxes >= 2:
+		elements.append("multi")
+	if level.echoes >= 2:
+		elements.append("echo2")
+	var pool := GenPool.new()
+	pool.overrides = {
+		"w": level.width - 2, "h": level.height - 2,
+		"boxes": boxes, "echoes": level.echoes, "min_beats": 6,
+		"min_coop": 1 if level.echoes > 0 else 0, "min_ratio": 0.4 if level.echoes > 0 else 0.0,
 	}
-	var gen := Generator.new()
-	gen.max_states = 300000
-	var rng := RandomNumberGenerator.new()
-	rng.randomize()
-	_solve_status.text = tr("生成中…")
+	# 严格按当前尺寸：结果正好这么大、每行每列都用上（不补墙凑尺寸）
+	pool.exact_size = Vector2i(level.width, level.height)
+	var seed := randi()
+	_gen_t0 = Time.get_ticks_msec()
+	_solve_status.text = tr("生成中… %d 秒") % 0
 	_solve_status.add_theme_color_override("font_color", UI.DIM)
-	var task := func():
-		var r := gen.generate(spec, rng, 12000)
-		if r.is_empty():
-			return {}
-		return {"level": gen.minimize(r["level"], spec, 8000), "analysis": r["analysis"]}
-	_job.start_callable("generate", task, gen)
+	_job.start_callable("generate", func(): return pool.run(elements, -1, seed), pool)
 	_update_buttons()
 
 

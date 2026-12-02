@@ -3,6 +3,7 @@ extends RefCounted
 ## 维护：python tools/extract_strings.py --missing
 
 const TABLE := {
+	"地图太小，至少 5×5 才能生成": "The map is too small: it needs at least 5×5 to generate",
 	"中": "Medium",
 	"元素": "Elements",
 	"双回声": "Two echoes",
