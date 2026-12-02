@@ -1,0 +1,26 @@
+{
+	"format": 1,
+	"id": "c5_02",
+	"title": "合奏",
+	"title_en": "Ensemble",
+	"author": "Echo Depot",
+	"echoes": 2,
+	"tape": 4,
+	"rows": [
+		"######",
+		"#.#a##",
+		"#A#-##",
+		"#$#-a#",
+		"#---@#",
+		"######"
+	],
+	"par": 6,
+	"verified": true,
+	"solution": {
+		"player": "WLLLUU",
+		"tapes": [
+			"ULUU",
+			"WWWU"
+		]
+	}
+}

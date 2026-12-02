@@ -1,0 +1,25 @@
+{
+	"format": 1,
+	"id": "c4_06",
+	"title": "锁扣",
+	"title_en": "Latch",
+	"author": "Echo Depot",
+	"echoes": 1,
+	"tape": 6,
+	"rows": [
+		"########",
+		"##.###a#",
+		"#@$^---#",
+		"##A$--##",
+		"####--##",
+		"########"
+	],
+	"par": 22,
+	"verified": true,
+	"solution": {
+		"player": "WWWWWRDRURRDDLURULLDLU",
+		"tapes": [
+			"RRRRRU"
+		]
+	}
+}

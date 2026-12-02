@@ -1,0 +1,32 @@
+{
+	"author": "",
+	"echoes": 2,
+	"format": 1,
+	"id": "c5_gate_22_2",
+	"meta": {
+		"coop": 2,
+		"ratio": 0.833333333333333,
+		"seed": 22,
+		"spec": "c5_gate",
+		"states": 717
+	},
+	"par": 8,
+	"rows": [
+		"######",
+		"##--##",
+		"#@-$##",
+		"##a-##",
+		"##aA.#",
+		"######"
+	],
+	"solution": {
+		"player": "RURDDLDR",
+		"tapes": [
+			"RDD",
+			"WRD"
+		]
+	},
+	"tape": 3,
+	"title": "",
+	"verified": true
+}

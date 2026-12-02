@@ -1,0 +1,33 @@
+{
+	"author": "",
+	"echoes": 2,
+	"format": 1,
+	"id": "c5_gate_pit_66_0",
+	"meta": {
+		"coop": 3,
+		"ratio": 0.75,
+		"seed": 66,
+		"spec": "c5_gate_pit",
+		"states": 2727
+	},
+	"par": 24,
+	"rows": [
+		"######",
+		"#-a--#",
+		"#a##.#",
+		"#-@-$#",
+		"#--$A#",
+		"#--#^#",
+		"######"
+	],
+	"solution": {
+		"player": "LUURRRDDDLULLDDRULURRDRU",
+		"tapes": [
+			"LUUR",
+			"WWLU"
+		]
+	},
+	"tape": 4,
+	"title": "",
+	"verified": true
+}

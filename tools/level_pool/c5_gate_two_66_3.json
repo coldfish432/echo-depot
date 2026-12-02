@@ -1,0 +1,32 @@
+{
+	"author": "",
+	"echoes": 2,
+	"format": 1,
+	"id": "c5_gate_two_66_3",
+	"meta": {
+		"coop": 3,
+		"ratio": 0.625,
+		"seed": 66,
+		"spec": "c5_gate_two",
+		"states": 8023
+	},
+	"par": 10,
+	"rows": [
+		"######",
+		"#.A--#",
+		"##-$-#",
+		"##-$a#",
+		"##.@a#",
+		"######"
+	],
+	"solution": {
+		"player": "LUUDRURULL",
+		"tapes": [
+			"RULR",
+			"WWWR"
+		]
+	},
+	"tape": 4,
+	"title": "",
+	"verified": true
+}

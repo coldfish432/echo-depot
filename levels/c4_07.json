@@ -1,0 +1,24 @@
+{
+	"format": 1,
+	"id": "c4_07",
+	"title": "闸口",
+	"title_en": "Sluice",
+	"author": "Echo Depot",
+	"echoes": 1,
+	"tape": 8,
+	"rows": [
+		"########",
+		"#A-@--##",
+		"#---$a-#",
+		"#.#.-$-#",
+		"########"
+	],
+	"par": 13,
+	"verified": true,
+	"solution": {
+		"player": "RRDRDLLULLULD",
+		"tapes": [
+			"WWWRRDLR"
+		]
+	}
+}

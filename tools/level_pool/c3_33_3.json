@@ -1,0 +1,31 @@
+{
+	"author": "",
+	"echoes": 1,
+	"format": 1,
+	"id": "c3_33_3",
+	"meta": {
+		"coop": 3,
+		"ratio": 1.0,
+		"seed": 33,
+		"spec": "c3",
+		"states": 1990
+	},
+	"par": 8,
+	"rows": [
+		"######",
+		"##.-##",
+		"#--$-#",
+		"#@$-##",
+		"##^-##",
+		"######"
+	],
+	"solution": {
+		"player": "URURDRWL",
+		"tapes": [
+			"URDDRULU"
+		]
+	},
+	"tape": 9,
+	"title": "",
+	"verified": true
+}

@@ -1,0 +1,32 @@
+{
+	"author": "",
+	"echoes": 1,
+	"format": 1,
+	"id": "c4_two_11_4",
+	"meta": {
+		"coop": 2,
+		"ratio": 0.625,
+		"seed": 11,
+		"spec": "c4_two",
+		"states": 18445
+	},
+	"par": 22,
+	"rows": [
+		"########",
+		"##A---@#",
+		"##$--.-#",
+		"#----#-#",
+		"#-$--#a#",
+		"#--.---#",
+		"########"
+	],
+	"solution": {
+		"player": "WDDDDLLLLLURLURRDRULUR",
+		"tapes": [
+			"LLLLWWWD"
+		]
+	},
+	"tape": 8,
+	"title": "",
+	"verified": true
+}

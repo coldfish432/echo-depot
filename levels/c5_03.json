@@ -1,0 +1,26 @@
+{
+	"format": 1,
+	"id": "c5_03",
+	"title": "轮班",
+	"title_en": "Rotation",
+	"author": "Echo Depot",
+	"echoes": 2,
+	"tape": 5,
+	"rows": [
+		"#######",
+		"##a##.#",
+		"#@-##-#",
+		"#-$--A#",
+		"###a--#",
+		"#######"
+	],
+	"par": 8,
+	"verified": true,
+	"solution": {
+		"player": "DRRDRRUU",
+		"tapes": [
+			"DRRR",
+			"WWRU"
+		]
+	}
+}

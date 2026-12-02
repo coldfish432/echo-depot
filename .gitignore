@@ -1,0 +1,18 @@
+# Godot 缓存与导出产物
+.godot/
+/android/
+*.translation
+export_presets.cfg
+/build/
+/export/
+*.exe
+*.pck
+*.zip
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+*.tmp
+__pycache__/
+.vscode/
+.idea/

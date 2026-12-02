@@ -1,0 +1,30 @@
+{
+	"author": "",
+	"echoes": 1,
+	"format": 1,
+	"id": "c3_11_2",
+	"meta": {
+		"coop": 1,
+		"ratio": 1.0,
+		"seed": 11,
+		"spec": "c3",
+		"states": 545
+	},
+	"par": 8,
+	"rows": [
+		"#######",
+		"#####-#",
+		"#@$^$-#",
+		"###--.#",
+		"#######"
+	],
+	"solution": {
+		"player": "WWWWWRRR",
+		"tapes": [
+			"RRDRRUUD"
+		]
+	},
+	"tape": 10,
+	"title": "",
+	"verified": true
+}

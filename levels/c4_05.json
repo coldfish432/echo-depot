@@ -1,0 +1,25 @@
+{
+	"format": 1,
+	"id": "c4_05",
+	"title": "门槛",
+	"title_en": "Threshold",
+	"author": "Echo Depot",
+	"echoes": 1,
+	"tape": 6,
+	"rows": [
+		"######",
+		"#a@.-#",
+		"#.-$-#",
+		"#A$--#",
+		"###--#",
+		"######"
+	],
+	"par": 15,
+	"verified": true,
+	"solution": {
+		"player": "WWLRRRDLRDDLUUL",
+		"tapes": [
+			"DLDWWR"
+		]
+	}
+}

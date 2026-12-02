@@ -1,0 +1,26 @@
+{
+	"format": 1,
+	"id": "c1_04",
+	"title": "拐角",
+	"title_en": "Corner",
+	"author": "Echo Depot",
+	"echoes": 1,
+	"tape": 6,
+	"rows": [
+		"######",
+		"#.####",
+		"#----#",
+		"#-@-##",
+		"##-$##",
+		"##--##",
+		"######"
+	],
+	"par": 8,
+	"verified": true,
+	"solution": {
+		"player": "DDRUULLU",
+		"tapes": [
+			"WURRLL"
+		]
+	}
+}

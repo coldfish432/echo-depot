@@ -1,0 +1,26 @@
+{
+	"format": 1,
+	"id": "c2_05",
+	"title": "三只箱子",
+	"title_en": "Three Crates",
+	"author": "Echo Depot",
+	"echoes": 1,
+	"tape": 8,
+	"rows": [
+		"#######",
+		"#..-$@#",
+		"##-#$-#",
+		"##---.#",
+		"##-$-##",
+		"##-####",
+		"#######"
+	],
+	"par": 13,
+	"verified": true,
+	"solution": {
+		"player": "LLLDDDDUUUDRR",
+		"tapes": [
+			"LDRDLDL"
+		]
+	}
+}

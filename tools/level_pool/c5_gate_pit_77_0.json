@@ -1,0 +1,32 @@
+{
+	"author": "",
+	"echoes": 2,
+	"format": 1,
+	"id": "c5_gate_pit_77_0",
+	"meta": {
+		"coop": 3,
+		"ratio": 1.0,
+		"seed": 77,
+		"spec": "c5_gate_pit",
+		"states": 1887
+	},
+	"par": 8,
+	"rows": [
+		"#######",
+		"#-^$a##",
+		"#-#a-##",
+		"#A-$-@#",
+		"#.#####",
+		"#######"
+	],
+	"solution": {
+		"player": "LUULLLDD",
+		"tapes": [
+			"LLL",
+			"LUL"
+		]
+	},
+	"tape": 4,
+	"title": "",
+	"verified": true
+}

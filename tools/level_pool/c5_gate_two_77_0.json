@@ -1,0 +1,32 @@
+{
+	"author": "",
+	"echoes": 2,
+	"format": 1,
+	"id": "c5_gate_two_77_0",
+	"meta": {
+		"coop": 3,
+		"ratio": 1.0,
+		"seed": 77,
+		"spec": "c5_gate_two",
+		"states": 3104
+	},
+	"par": 10,
+	"rows": [
+		"#######",
+		"#--#.##",
+		"#@$$A-#",
+		"#a----#",
+		"###a#.#",
+		"#######"
+	],
+	"solution": {
+		"player": "WWWDRRRURD",
+		"tapes": [
+			"URDR",
+			"DRRD"
+		]
+	},
+	"tape": 4,
+	"title": "",
+	"verified": true
+}

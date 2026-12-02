@@ -1,0 +1,26 @@
+{
+	"format": 1,
+	"id": "c5_08",
+	"title": "回声仓库",
+	"title_en": "Echo Depot",
+	"author": "Echo Depot",
+	"echoes": 2,
+	"tape": 4,
+	"rows": [
+		"#######",
+		"###-.##",
+		"#A$$.-#",
+		"#--a@a#",
+		"####--#",
+		"#######"
+	],
+	"par": 18,
+	"verified": true,
+	"solution": {
+		"player": "UULDRRDDLUUDLLLURR",
+		"tapes": [
+			"WLLR",
+			"WWWR"
+		]
+	}
+}

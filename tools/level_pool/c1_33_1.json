@@ -1,0 +1,31 @@
+{
+	"author": "",
+	"echoes": 1,
+	"format": 1,
+	"id": "c1_33_1",
+	"meta": {
+		"coop": 2,
+		"ratio": 0.75,
+		"seed": 33,
+		"spec": "c1",
+		"states": 1093
+	},
+	"par": 12,
+	"rows": [
+		"######",
+		"###-##",
+		"#@$-##",
+		"#-.--#",
+		"##---#",
+		"######"
+	],
+	"solution": {
+		"player": "WWWWWRDDRRUL",
+		"tapes": [
+			"DRRUUWWD"
+		]
+	},
+	"tape": 8,
+	"title": "",
+	"verified": true
+}

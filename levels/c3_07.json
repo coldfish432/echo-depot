@@ -1,0 +1,25 @@
+{
+	"format": 1,
+	"id": "c3_07",
+	"title": "塌陷",
+	"title_en": "Collapse",
+	"author": "Echo Depot",
+	"echoes": 1,
+	"tape": 10,
+	"rows": [
+		"#######",
+		"#####-#",
+		"#.$-^-#",
+		"#-$$#-#",
+		"#-@-#.#",
+		"#######"
+	],
+	"par": 20,
+	"verified": true,
+	"solution": {
+		"player": "LUURRRWWRUDDULLDDLLU",
+		"tapes": [
+			"WWWWRULURR"
+		]
+	}
+}

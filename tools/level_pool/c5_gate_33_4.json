@@ -1,0 +1,32 @@
+{
+	"author": "",
+	"echoes": 2,
+	"format": 1,
+	"id": "c5_gate_33_4",
+	"meta": {
+		"coop": 4,
+		"ratio": 0.75,
+		"seed": 33,
+		"spec": "c5_gate",
+		"states": 1969
+	},
+	"par": 8,
+	"rows": [
+		"#######",
+		"##a##.#",
+		"#@-##-#",
+		"#-$--A#",
+		"###a--#",
+		"#######"
+	],
+	"solution": {
+		"player": "DRRDRRUU",
+		"tapes": [
+			"DRRR",
+			"WWRU"
+		]
+	},
+	"tape": 5,
+	"title": "",
+	"verified": true
+}

@@ -1,0 +1,31 @@
+{
+	"author": "",
+	"echoes": 1,
+	"format": 1,
+	"id": "c3_22_5",
+	"meta": {
+		"coop": 2,
+		"ratio": 0.714285714285714,
+		"seed": 22,
+		"spec": "c3",
+		"states": 1239
+	},
+	"par": 8,
+	"rows": [
+		"######",
+		"#---.#",
+		"#$@-##",
+		"#-$-##",
+		"#^#-##",
+		"######"
+	],
+	"solution": {
+		"player": "ULDDRUUR",
+		"tapes": [
+			"WRDDWUU"
+		]
+	},
+	"tape": 7,
+	"title": "",
+	"verified": true
+}

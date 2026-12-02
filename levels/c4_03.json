@@ -1,0 +1,24 @@
+{
+	"format": 1,
+	"id": "c4_03",
+	"title": "守门人",
+	"title_en": "Gatekeeper",
+	"author": "Echo Depot",
+	"echoes": 1,
+	"tape": 8,
+	"rows": [
+		"########",
+		"#.-A---#",
+		"####-$-#",
+		"####a#@#",
+		"########"
+	],
+	"par": 11,
+	"verified": true,
+	"solution": {
+		"player": "WWWWWULULLL",
+		"tapes": [
+			"UULLDDUD"
+		]
+	}
+}

@@ -1,0 +1,25 @@
+{
+	"format": 1,
+	"id": "c3_02",
+	"title": "垫脚石",
+	"title_en": "Stepping Stone",
+	"author": "Echo Depot",
+	"echoes": 1,
+	"tape": 9,
+	"rows": [
+		"######",
+		"#^-$.#",
+		"##$#-#",
+		"##-#-#",
+		"##-@-#",
+		"######"
+	],
+	"par": 9,
+	"verified": true,
+	"solution": {
+		"player": "WWWWWLUUW",
+		"tapes": [
+			"RUUULLLRR"
+		]
+	}
+}

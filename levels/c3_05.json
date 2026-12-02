@@ -1,0 +1,25 @@
+{
+	"format": 1,
+	"id": "c3_05",
+	"title": "落差",
+	"title_en": "The Drop",
+	"author": "Echo Depot",
+	"echoes": 1,
+	"tape": 10,
+	"rows": [
+		"#######",
+		"#.$-###",
+		"#--@###",
+		"##$-.-#",
+		"##-^$-#",
+		"#######"
+	],
+	"par": 15,
+	"verified": true,
+	"solution": {
+		"player": "WWWWULDLRURDLDR",
+		"tapes": [
+			"DRRDLLLU"
+		]
+	}
+}

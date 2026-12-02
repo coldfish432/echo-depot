@@ -1,0 +1,31 @@
+{
+	"author": "",
+	"echoes": 2,
+	"format": 1,
+	"id": "c5_gate_11_1",
+	"meta": {
+		"coop": 3,
+		"ratio": 0.7,
+		"seed": 11,
+		"spec": "c5_gate",
+		"states": 675
+	},
+	"par": 6,
+	"rows": [
+		"######",
+		"#a--a#",
+		"##-$A#",
+		"#@-#.#",
+		"######"
+	],
+	"solution": {
+		"player": "RUURRD",
+		"tapes": [
+			"WWRUR",
+			"WRUUL"
+		]
+	},
+	"tape": 5,
+	"title": "",
+	"verified": true
+}

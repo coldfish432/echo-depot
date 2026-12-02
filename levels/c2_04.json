@@ -1,0 +1,25 @@
+{
+	"format": 1,
+	"id": "c2_04",
+	"title": "夹道",
+	"title_en": "Narrow Pass",
+	"author": "Echo Depot",
+	"echoes": 1,
+	"tape": 10,
+	"rows": [
+		"#######",
+		"##-.-##",
+		"#-$$-##",
+		"##---@#",
+		"##-#.##",
+		"#######"
+	],
+	"par": 14,
+	"verified": true,
+	"solution": {
+		"player": "WWLLLWWDWURURD",
+		"tapes": [
+			"LUULDULDLR"
+		]
+	}
+}

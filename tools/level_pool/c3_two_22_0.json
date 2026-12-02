@@ -1,0 +1,31 @@
+{
+	"author": "",
+	"echoes": 1,
+	"format": 1,
+	"id": "c3_two_22_0",
+	"meta": {
+		"coop": 2,
+		"ratio": 1.0,
+		"seed": 22,
+		"spec": "c3_two",
+		"states": 1579
+	},
+	"par": 11,
+	"rows": [
+		"#######",
+		"##-.###",
+		"##$-###",
+		"#^$-###",
+		"##@-$.#",
+		"#######"
+	],
+	"solution": {
+		"player": "RRLULLRDRUU",
+		"tapes": [
+			"RUUULD"
+		]
+	},
+	"tape": 8,
+	"title": "",
+	"verified": true
+}

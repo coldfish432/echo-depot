@@ -1,0 +1,24 @@
+{
+	"format": 1,
+	"id": "c1_01",
+	"title": "初次倒带",
+	"title_en": "First Rewind",
+	"author": "Echo Depot",
+	"echoes": 1,
+	"tape": 5,
+	"rows": [
+		"######",
+		"#-@-.#",
+		"#-$-##",
+		"###-##",
+		"######"
+	],
+	"par": 5,
+	"verified": true,
+	"solution": {
+		"player": "RDDWU",
+		"tapes": [
+			"LDRUR"
+		]
+	}
+}

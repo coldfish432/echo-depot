@@ -1,0 +1,25 @@
+{
+	"format": 1,
+	"id": "c4_01",
+	"title": "撑门",
+	"title_en": "Hold the Door",
+	"author": "Echo Depot",
+	"echoes": 1,
+	"tape": 7,
+	"rows": [
+		"#######",
+		"####--#",
+		"####$-#",
+		"#@-.-A#",
+		"###a###",
+		"#######"
+	],
+	"par": 11,
+	"verified": true,
+	"solution": {
+		"player": "RRRRUULDRDL",
+		"tapes": [
+			"RRD"
+		]
+	}
+}

@@ -1,0 +1,26 @@
+{
+	"format": 1,
+	"id": "c4_08",
+	"title": "机关",
+	"title_en": "Mechanism",
+	"author": "Echo Depot",
+	"echoes": 1,
+	"tape": 9,
+	"rows": [
+		"#######",
+		"###---#",
+		"##--$A#",
+		"##-$###",
+		"#.--.##",
+		"#a@####",
+		"#######"
+	],
+	"par": 18,
+	"verified": true,
+	"solution": {
+		"player": "UUURDUURRDLULDDLDR",
+		"tapes": [
+			"WURRWLLDL"
+		]
+	}
+}

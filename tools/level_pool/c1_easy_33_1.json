@@ -1,0 +1,30 @@
+{
+	"author": "",
+	"echoes": 1,
+	"format": 1,
+	"id": "c1_easy_33_1",
+	"meta": {
+		"coop": 1,
+		"ratio": 1.0,
+		"seed": 33,
+		"spec": "c1_easy",
+		"states": 535
+	},
+	"par": 9,
+	"rows": [
+		"######",
+		"##-###",
+		"#--$-#",
+		"#@-.-#",
+		"######"
+	],
+	"solution": {
+		"player": "WWURUDLDR",
+		"tapes": [
+			"RRRUL"
+		]
+	},
+	"tape": 7,
+	"title": "",
+	"verified": true
+}

@@ -1,0 +1,32 @@
+{
+	"author": "",
+	"echoes": 1,
+	"format": 1,
+	"id": "c4_pit_33_4",
+	"meta": {
+		"coop": 2,
+		"ratio": 0.777777777777778,
+		"seed": 33,
+		"spec": "c4_pit",
+		"states": 3668
+	},
+	"par": 17,
+	"rows": [
+		"########",
+		"#####^-#",
+		"#-$A-$-#",
+		"#-##-.-#",
+		"#-###-##",
+		"#-@-a-##",
+		"########"
+	],
+	"solution": {
+		"player": "LUUURWWWRRDRRUULD",
+		"tapes": [
+			"WWRRRUUUU"
+		]
+	},
+	"tape": 9,
+	"title": "",
+	"verified": true
+}

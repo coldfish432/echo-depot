@@ -1,0 +1,6587 @@
+{
+  "schemaVersion": 1,
+  "options": {
+    "seed": 7,
+    "count": 30,
+    "width": 6,
+    "height": 6,
+    "recordLimit": 8,
+    "minHandoffs": 2,
+    "maxAttempts": 200000,
+    "maxStates": 500000
+  },
+  "rules": {
+    "actors": 2,
+    "boxes": 1,
+    "order": "current-then-past",
+    "overlapPlayers": true,
+    "boxMayEnterPlayer": false,
+    "failedInputConsumesTurn": true,
+    "pastReplays": "inputs",
+    "pastStopsAfterTape": true,
+    "solidOuterWall": true
+  },
+  "levels": [
+    {
+      "id": 1,
+      "map": [
+        "######",
+        "#G..##",
+        "#..B.#",
+        "##.#P#",
+        "#..###",
+        "######"
+      ],
+      "solution": {
+        "current": "ULULLDRDURUL",
+        "past": "WWWWWWUL",
+        "beats": 12,
+        "handoffs": 2
+      },
+      "verification": {
+        "singlePlayerSolvable": false,
+        "singlePlayerStates": 53,
+        "minHandoffs": 2,
+        "lowerHandoffSearchStates": 1952,
+        "solutionSearchStates": 3449,
+        "recordingLength": 8,
+        "replayVerified": true
+      },
+      "trace": [
+        {
+          "beat": 1,
+          "current": [
+            4,
+            2
+          ],
+          "past": [
+            4,
+            3
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 2,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            4,
+            3
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 3,
+          "current": [
+            3,
+            1
+          ],
+          "past": [
+            4,
+            3
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 4,
+          "current": [
+            2,
+            1
+          ],
+          "past": [
+            4,
+            3
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 5,
+          "current": [
+            1,
+            1
+          ],
+          "past": [
+            4,
+            3
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 6,
+          "current": [
+            1,
+            2
+          ],
+          "past": [
+            4,
+            3
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 7,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            4,
+            2
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 8,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": true
+        },
+        {
+          "beat": 9,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            2,
+            1
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 10,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            2,
+            1
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 11,
+          "current": [
+            3,
+            1
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            2,
+            1
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 12,
+          "current": [
+            2,
+            1
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            1,
+            1
+          ],
+          "currentPush": true,
+          "pastPush": false
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "map": [
+        "######",
+        "#....#",
+        "#G..##",
+        "#..B.#",
+        "##.#P#",
+        "######"
+      ],
+      "solution": {
+        "current": "ULULLDRDURUL",
+        "past": "WWWWWWUL",
+        "beats": 12,
+        "handoffs": 2
+      },
+      "verification": {
+        "singlePlayerSolvable": false,
+        "singlePlayerStates": 58,
+        "minHandoffs": 2,
+        "lowerHandoffSearchStates": 2670,
+        "solutionSearchStates": 4836,
+        "recordingLength": 8,
+        "replayVerified": true
+      },
+      "trace": [
+        {
+          "beat": 1,
+          "current": [
+            4,
+            3
+          ],
+          "past": [
+            4,
+            4
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 2,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            4,
+            4
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 3,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            4,
+            4
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 4,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            4,
+            4
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 5,
+          "current": [
+            1,
+            2
+          ],
+          "past": [
+            4,
+            4
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 6,
+          "current": [
+            1,
+            3
+          ],
+          "past": [
+            4,
+            4
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 7,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            4,
+            3
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 8,
+          "current": [
+            2,
+            4
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": true
+        },
+        {
+          "beat": 9,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 10,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 11,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 12,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            1,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": false
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "map": [
+        "######",
+        "#.#P##",
+        "#...##",
+        "##B.##",
+        "##.G##",
+        "######"
+      ],
+      "solution": {
+        "current": "DDDLURUUDD",
+        "past": "WDLLWWWR",
+        "beats": 10,
+        "handoffs": 2
+      },
+      "verification": {
+        "singlePlayerSolvable": false,
+        "singlePlayerStates": 29,
+        "minHandoffs": 2,
+        "lowerHandoffSearchStates": 738,
+        "solutionSearchStates": 1717,
+        "recordingLength": 8,
+        "replayVerified": true
+      },
+      "trace": [
+        {
+          "beat": 1,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            3,
+            1
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 2,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 3,
+          "current": [
+            3,
+            4
+          ],
+          "past": [
+            2,
+            2
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 4,
+          "current": [
+            2,
+            4
+          ],
+          "past": [
+            1,
+            2
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 5,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            1,
+            2
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 6,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            1,
+            2
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 7,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            1,
+            2
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 8,
+          "current": [
+            3,
+            1
+          ],
+          "past": [
+            2,
+            2
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": true
+        },
+        {
+          "beat": 9,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            2,
+            2
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 10,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            2,
+            2
+          ],
+          "box": [
+            3,
+            4
+          ],
+          "currentPush": true,
+          "pastPush": false
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "map": [
+        "######",
+        "##.#P#",
+        "#..B.#",
+        "#...##",
+        "#..G##",
+        "######"
+      ],
+      "solution": {
+        "current": "DLDLLURUDDLDR",
+        "past": "WWWWWWDL",
+        "beats": 13,
+        "handoffs": 2
+      },
+      "verification": {
+        "singlePlayerSolvable": false,
+        "singlePlayerStates": 53,
+        "minHandoffs": 2,
+        "lowerHandoffSearchStates": 2228,
+        "solutionSearchStates": 4261,
+        "recordingLength": 8,
+        "replayVerified": true
+      },
+      "trace": [
+        {
+          "beat": 1,
+          "current": [
+            4,
+            2
+          ],
+          "past": [
+            4,
+            1
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 2,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            4,
+            1
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 3,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            4,
+            1
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 4,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            4,
+            1
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 5,
+          "current": [
+            1,
+            3
+          ],
+          "past": [
+            4,
+            1
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 6,
+          "current": [
+            1,
+            2
+          ],
+          "past": [
+            4,
+            1
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 7,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            4,
+            2
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 8,
+          "current": [
+            2,
+            1
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": true
+        },
+        {
+          "beat": 9,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 10,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            2,
+            4
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 11,
+          "current": [
+            1,
+            3
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            2,
+            4
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 12,
+          "current": [
+            1,
+            4
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            2,
+            4
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 13,
+          "current": [
+            2,
+            4
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            3,
+            4
+          ],
+          "currentPush": true,
+          "pastPush": false
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "map": [
+        "######",
+        "#...P#",
+        "#G..##",
+        "#.B..#",
+        "##.#.#",
+        "######"
+      ],
+      "solution": {
+        "current": "LDLLDRDURUL",
+        "past": "WLDDRWL",
+        "beats": 11,
+        "handoffs": 2
+      },
+      "verification": {
+        "singlePlayerSolvable": false,
+        "singlePlayerStates": 56,
+        "minHandoffs": 2,
+        "lowerHandoffSearchStates": 2545,
+        "solutionSearchStates": 3378,
+        "recordingLength": 7,
+        "replayVerified": true
+      },
+      "trace": [
+        {
+          "beat": 1,
+          "current": [
+            3,
+            1
+          ],
+          "past": [
+            4,
+            1
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 2,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            3,
+            1
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 3,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 4,
+          "current": [
+            1,
+            2
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 5,
+          "current": [
+            1,
+            3
+          ],
+          "past": [
+            4,
+            3
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 6,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            4,
+            3
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 7,
+          "current": [
+            2,
+            4
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": true
+        },
+        {
+          "beat": 8,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 9,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 10,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 11,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            1,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": false
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "map": [
+        "######",
+        "#...##",
+        "##.B.#",
+        "#G..##",
+        "###.P#",
+        "######"
+      ],
+      "solution": {
+        "current": "LULUURDRLULDRDL",
+        "past": "WWWWWWLU",
+        "beats": 15,
+        "handoffs": 2
+      },
+      "verification": {
+        "singlePlayerSolvable": false,
+        "singlePlayerStates": 46,
+        "minHandoffs": 2,
+        "lowerHandoffSearchStates": 1741,
+        "solutionSearchStates": 2014,
+        "recordingLength": 8,
+        "replayVerified": true
+      },
+      "trace": [
+        {
+          "beat": 1,
+          "current": [
+            3,
+            4
+          ],
+          "past": [
+            4,
+            4
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 2,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            4,
+            4
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 3,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            4,
+            4
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 4,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            4,
+            4
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 5,
+          "current": [
+            2,
+            1
+          ],
+          "past": [
+            4,
+            4
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 6,
+          "current": [
+            3,
+            1
+          ],
+          "past": [
+            4,
+            4
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 7,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            3,
+            4
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 8,
+          "current": [
+            4,
+            2
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": true
+        },
+        {
+          "beat": 9,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 10,
+          "current": [
+            3,
+            1
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 11,
+          "current": [
+            2,
+            1
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 12,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 13,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 14,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 15,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            1,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "map": [
+        "######",
+        "##..##",
+        "##B.G#",
+        "#....#",
+        "#.#P##",
+        "######"
+      ],
+      "solution": {
+        "current": "UUULDRDDULUR",
+        "past": "WULLWWWR",
+        "beats": 12,
+        "handoffs": 2
+      },
+      "verification": {
+        "singlePlayerSolvable": false,
+        "singlePlayerStates": 37,
+        "minHandoffs": 2,
+        "lowerHandoffSearchStates": 1560,
+        "solutionSearchStates": 3164,
+        "recordingLength": 8,
+        "replayVerified": true
+      },
+      "trace": [
+        {
+          "beat": 1,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            3,
+            4
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 2,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 3,
+          "current": [
+            3,
+            1
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 4,
+          "current": [
+            2,
+            1
+          ],
+          "past": [
+            1,
+            3
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 5,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            1,
+            3
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 6,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            1,
+            3
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 7,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            1,
+            3
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 8,
+          "current": [
+            3,
+            4
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": true
+        },
+        {
+          "beat": 9,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 10,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 11,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 12,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            4,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": false
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "map": [
+        "######",
+        "##P###",
+        "#.G..#",
+        "#.B.##",
+        "#.#.##",
+        "######"
+      ],
+      "solution": {
+        "current": "DRDDWWWU",
+        "past": "DLDRURRL",
+        "beats": 8,
+        "handoffs": 2
+      },
+      "verification": {
+        "singlePlayerSolvable": false,
+        "singlePlayerStates": 43,
+        "minHandoffs": 2,
+        "lowerHandoffSearchStates": 1485,
+        "solutionSearchStates": 3067,
+        "recordingLength": 8,
+        "replayVerified": true
+      },
+      "trace": [
+        {
+          "beat": 1,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            2,
+            2
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 2,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            1,
+            2
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 3,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            1,
+            3
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 4,
+          "current": [
+            3,
+            4
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": true
+        },
+        {
+          "beat": 5,
+          "current": [
+            3,
+            4
+          ],
+          "past": [
+            2,
+            2
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 6,
+          "current": [
+            3,
+            4
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 7,
+          "current": [
+            3,
+            4
+          ],
+          "past": [
+            4,
+            2
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 8,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": true
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "map": [
+        "######",
+        "#.#P##",
+        "#....#",
+        "##B.G#",
+        "#...##",
+        "######"
+      ],
+      "solution": {
+        "current": "DDDLURUUDLDR",
+        "past": "WDLLWWWR",
+        "beats": 12,
+        "handoffs": 2
+      },
+      "verification": {
+        "singlePlayerSolvable": false,
+        "singlePlayerStates": 51,
+        "minHandoffs": 2,
+        "lowerHandoffSearchStates": 2607,
+        "solutionSearchStates": 4671,
+        "recordingLength": 8,
+        "replayVerified": true
+      },
+      "trace": [
+        {
+          "beat": 1,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            3,
+            1
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 2,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 3,
+          "current": [
+            3,
+            4
+          ],
+          "past": [
+            2,
+            2
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 4,
+          "current": [
+            2,
+            4
+          ],
+          "past": [
+            1,
+            2
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 5,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            1,
+            2
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 6,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            1,
+            2
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 7,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            1,
+            2
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 8,
+          "current": [
+            3,
+            1
+          ],
+          "past": [
+            2,
+            2
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": true
+        },
+        {
+          "beat": 9,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            2,
+            2
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 10,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            2,
+            2
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 11,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            2,
+            2
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 12,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            2,
+            2
+          ],
+          "box": [
+            4,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "map": [
+        "######",
+        "#.#.P#",
+        "#..B##",
+        "#.G..#",
+        "#...##",
+        "######"
+      ],
+      "solution": {
+        "current": "LDLDDRURL",
+        "past": "WWWWWWLD",
+        "beats": 9,
+        "handoffs": 2
+      },
+      "verification": {
+        "singlePlayerSolvable": false,
+        "singlePlayerStates": 58,
+        "minHandoffs": 2,
+        "lowerHandoffSearchStates": 2670,
+        "solutionSearchStates": 4441,
+        "recordingLength": 8,
+        "replayVerified": true
+      },
+      "trace": [
+        {
+          "beat": 1,
+          "current": [
+            3,
+            1
+          ],
+          "past": [
+            4,
+            1
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 2,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            4,
+            1
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 3,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            4,
+            1
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 4,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            4,
+            1
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 5,
+          "current": [
+            2,
+            4
+          ],
+          "past": [
+            4,
+            1
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 6,
+          "current": [
+            3,
+            4
+          ],
+          "past": [
+            4,
+            1
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 7,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            3,
+            1
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 8,
+          "current": [
+            4,
+            3
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": true
+        },
+        {
+          "beat": 9,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "map": [
+        "######",
+        "##P#.#",
+        "#....#",
+        "#.GB##",
+        "##..##",
+        "######"
+      ],
+      "solution": {
+        "current": "DDDRULUUD",
+        "past": "WDRRWWWL",
+        "beats": 9,
+        "handoffs": 2
+      },
+      "verification": {
+        "singlePlayerSolvable": false,
+        "singlePlayerStates": 37,
+        "minHandoffs": 2,
+        "lowerHandoffSearchStates": 1560,
+        "solutionSearchStates": 2870,
+        "recordingLength": 8,
+        "replayVerified": true
+      },
+      "trace": [
+        {
+          "beat": 1,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            2,
+            1
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 2,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            2,
+            2
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 3,
+          "current": [
+            2,
+            4
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 4,
+          "current": [
+            3,
+            4
+          ],
+          "past": [
+            4,
+            2
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 5,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            4,
+            2
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 6,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            4,
+            2
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 7,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            4,
+            2
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 8,
+          "current": [
+            2,
+            1
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": true
+        },
+        {
+          "beat": 9,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "map": [
+        "######",
+        "#G...#",
+        "##...#",
+        "#PB..#",
+        "###.##",
+        "######"
+      ],
+      "solution": {
+        "current": "RURRDLDUURULL",
+        "past": "WWWWWWR",
+        "beats": 13,
+        "handoffs": 2
+      },
+      "verification": {
+        "singlePlayerSolvable": false,
+        "singlePlayerStates": 54,
+        "minHandoffs": 2,
+        "lowerHandoffSearchStates": 2313,
+        "solutionSearchStates": 6034,
+        "recordingLength": 7,
+        "replayVerified": true
+      },
+      "trace": [
+        {
+          "beat": 1,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            1,
+            3
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 2,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            1,
+            3
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 3,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            1,
+            3
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 4,
+          "current": [
+            4,
+            2
+          ],
+          "past": [
+            1,
+            3
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 5,
+          "current": [
+            4,
+            3
+          ],
+          "past": [
+            1,
+            3
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 6,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            1,
+            3
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 7,
+          "current": [
+            3,
+            4
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": true
+        },
+        {
+          "beat": 8,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 9,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            3,
+            1
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 10,
+          "current": [
+            4,
+            2
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            3,
+            1
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 11,
+          "current": [
+            4,
+            1
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            3,
+            1
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 12,
+          "current": [
+            3,
+            1
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            2,
+            1
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 13,
+          "current": [
+            2,
+            1
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            1,
+            1
+          ],
+          "currentPush": true,
+          "pastPush": false
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "map": [
+        "######",
+        "#P#.##",
+        "#..B.#",
+        "##..G#",
+        "#....#",
+        "######"
+      ],
+      "solution": {
+        "current": "DRDRRULUDLDR",
+        "past": "WWWWWWDR",
+        "beats": 12,
+        "handoffs": 2
+      },
+      "verification": {
+        "singlePlayerSolvable": false,
+        "singlePlayerStates": 56,
+        "minHandoffs": 2,
+        "lowerHandoffSearchStates": 2545,
+        "solutionSearchStates": 2683,
+        "recordingLength": 8,
+        "replayVerified": true
+      },
+      "trace": [
+        {
+          "beat": 1,
+          "current": [
+            1,
+            2
+          ],
+          "past": [
+            1,
+            1
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 2,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            1,
+            1
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 3,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            1,
+            1
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 4,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            1,
+            1
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 5,
+          "current": [
+            4,
+            3
+          ],
+          "past": [
+            1,
+            1
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 6,
+          "current": [
+            4,
+            2
+          ],
+          "past": [
+            1,
+            1
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 7,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            1,
+            2
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 8,
+          "current": [
+            3,
+            1
+          ],
+          "past": [
+            2,
+            2
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": true
+        },
+        {
+          "beat": 9,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            2,
+            2
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 10,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            2,
+            2
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 11,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            2,
+            2
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 12,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            2,
+            2
+          ],
+          "box": [
+            4,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "map": [
+        "######",
+        "##.G.#",
+        "#P...#",
+        "##.B.#",
+        "#..###",
+        "######"
+      ],
+      "solution": {
+        "current": "RRRDLULLRDRU",
+        "past": "WRDDWWWU",
+        "beats": 12,
+        "handoffs": 2
+      },
+      "verification": {
+        "singlePlayerSolvable": false,
+        "singlePlayerStates": 41,
+        "minHandoffs": 2,
+        "lowerHandoffSearchStates": 1903,
+        "solutionSearchStates": 3648,
+        "recordingLength": 8,
+        "replayVerified": true
+      },
+      "trace": [
+        {
+          "beat": 1,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            1,
+            2
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 2,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            2,
+            2
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 3,
+          "current": [
+            4,
+            2
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 4,
+          "current": [
+            4,
+            3
+          ],
+          "past": [
+            2,
+            4
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 5,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            2,
+            4
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 6,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            2,
+            4
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 7,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            2,
+            4
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 8,
+          "current": [
+            1,
+            2
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": true
+        },
+        {
+          "beat": 9,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 10,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 11,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 12,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            3,
+            1
+          ],
+          "currentPush": true,
+          "pastPush": false
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "map": [
+        "######",
+        "##...#",
+        "###BG#",
+        "##...#",
+        "#..#P#",
+        "######"
+      ],
+      "solution": {
+        "current": "UUULDRDDU",
+        "past": "WULLWWWR",
+        "beats": 9,
+        "handoffs": 2
+      },
+      "verification": {
+        "singlePlayerSolvable": false,
+        "singlePlayerStates": 44,
+        "minHandoffs": 2,
+        "lowerHandoffSearchStates": 1688,
+        "solutionSearchStates": 3009,
+        "recordingLength": 8,
+        "replayVerified": true
+      },
+      "trace": [
+        {
+          "beat": 1,
+          "current": [
+            4,
+            3
+          ],
+          "past": [
+            4,
+            4
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 2,
+          "current": [
+            4,
+            2
+          ],
+          "past": [
+            4,
+            3
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 3,
+          "current": [
+            4,
+            1
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 4,
+          "current": [
+            3,
+            1
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 5,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 6,
+          "current": [
+            4,
+            2
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 7,
+          "current": [
+            4,
+            3
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 8,
+          "current": [
+            4,
+            4
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            4,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": true
+        },
+        {
+          "beat": 9,
+          "current": [
+            4,
+            3
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            4,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": false
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "map": [
+        "######",
+        "##.#P#",
+        "#.B..#",
+        "#.G.##",
+        "##..##",
+        "######"
+      ],
+      "solution": {
+        "current": "DLDLLURUD",
+        "past": "WWWWWWDL",
+        "beats": 9,
+        "handoffs": 2
+      },
+      "verification": {
+        "singlePlayerSolvable": false,
+        "singlePlayerStates": 46,
+        "minHandoffs": 2,
+        "lowerHandoffSearchStates": 1741,
+        "solutionSearchStates": 1871,
+        "recordingLength": 8,
+        "replayVerified": true
+      },
+      "trace": [
+        {
+          "beat": 1,
+          "current": [
+            4,
+            2
+          ],
+          "past": [
+            4,
+            1
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 2,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            4,
+            1
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 3,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            4,
+            1
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 4,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            4,
+            1
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 5,
+          "current": [
+            1,
+            3
+          ],
+          "past": [
+            4,
+            1
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 6,
+          "current": [
+            1,
+            2
+          ],
+          "past": [
+            4,
+            1
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 7,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            4,
+            2
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 8,
+          "current": [
+            2,
+            1
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": true
+        },
+        {
+          "beat": 9,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "map": [
+        "######",
+        "###.P#",
+        "#..B##",
+        "#....#",
+        "#G..##",
+        "######"
+      ],
+      "solution": {
+        "current": "LDLDDRURLLULD",
+        "past": "WWWWWWLD",
+        "beats": 13,
+        "handoffs": 2
+      },
+      "verification": {
+        "singlePlayerSolvable": false,
+        "singlePlayerStates": 53,
+        "minHandoffs": 2,
+        "lowerHandoffSearchStates": 2228,
+        "solutionSearchStates": 4274,
+        "recordingLength": 8,
+        "replayVerified": true
+      },
+      "trace": [
+        {
+          "beat": 1,
+          "current": [
+            3,
+            1
+          ],
+          "past": [
+            4,
+            1
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 2,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            4,
+            1
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 3,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            4,
+            1
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 4,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            4,
+            1
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 5,
+          "current": [
+            2,
+            4
+          ],
+          "past": [
+            4,
+            1
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 6,
+          "current": [
+            3,
+            4
+          ],
+          "past": [
+            4,
+            1
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 7,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            3,
+            1
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 8,
+          "current": [
+            4,
+            3
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": true
+        },
+        {
+          "beat": 9,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 10,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            1,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 11,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            1,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 12,
+          "current": [
+            1,
+            2
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            1,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 13,
+          "current": [
+            1,
+            3
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            1,
+            4
+          ],
+          "currentPush": true,
+          "pastPush": false
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "map": [
+        "######",
+        "##...#",
+        "#.BG.#",
+        "##...#",
+        "#..#P#",
+        "######"
+      ],
+      "solution": {
+        "current": "WWULLDWU",
+        "past": "UUULLDLR",
+        "beats": 8,
+        "handoffs": 2
+      },
+      "verification": {
+        "singlePlayerSolvable": false,
+        "singlePlayerStates": 56,
+        "minHandoffs": 2,
+        "lowerHandoffSearchStates": 2545,
+        "solutionSearchStates": 2826,
+        "recordingLength": 8,
+        "replayVerified": true
+      },
+      "trace": [
+        {
+          "beat": 1,
+          "current": [
+            4,
+            4
+          ],
+          "past": [
+            4,
+            3
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 2,
+          "current": [
+            4,
+            4
+          ],
+          "past": [
+            4,
+            2
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 3,
+          "current": [
+            4,
+            3
+          ],
+          "past": [
+            4,
+            1
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 4,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            3,
+            1
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 5,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            2,
+            1
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 6,
+          "current": [
+            2,
+            4
+          ],
+          "past": [
+            2,
+            2
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": true
+        },
+        {
+          "beat": 7,
+          "current": [
+            2,
+            4
+          ],
+          "past": [
+            1,
+            2
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 8,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            2,
+            2
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": true
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "map": [
+        "######",
+        "#G..##",
+        "#..B##",
+        "##...#",
+        "##P###",
+        "######"
+      ],
+      "solution": {
+        "current": "UUURDLDDUURUL",
+        "past": "WURRWWWL",
+        "beats": 13,
+        "handoffs": 2
+      },
+      "verification": {
+        "singlePlayerSolvable": false,
+        "singlePlayerStates": 35,
+        "minHandoffs": 2,
+        "lowerHandoffSearchStates": 1017,
+        "solutionSearchStates": 2217,
+        "recordingLength": 8,
+        "replayVerified": true
+      },
+      "trace": [
+        {
+          "beat": 1,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            2,
+            4
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 2,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 3,
+          "current": [
+            2,
+            1
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 4,
+          "current": [
+            3,
+            1
+          ],
+          "past": [
+            4,
+            3
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 5,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            4,
+            3
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 6,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            4,
+            3
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 7,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            4,
+            3
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 8,
+          "current": [
+            2,
+            4
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": true
+        },
+        {
+          "beat": 9,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 10,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            2,
+            1
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 11,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            2,
+            1
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 12,
+          "current": [
+            3,
+            1
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            2,
+            1
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 13,
+          "current": [
+            2,
+            1
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            1,
+            1
+          ],
+          "currentPush": true,
+          "pastPush": false
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "map": [
+        "######",
+        "##...#",
+        "#.B..#",
+        "##.G.#",
+        "#..#P#",
+        "######"
+      ],
+      "solution": {
+        "current": "UUULLDLRURD",
+        "past": "WULLDWU",
+        "beats": 11,
+        "handoffs": 2
+      },
+      "verification": {
+        "singlePlayerSolvable": false,
+        "singlePlayerStates": 56,
+        "minHandoffs": 2,
+        "lowerHandoffSearchStates": 2545,
+        "solutionSearchStates": 3361,
+        "recordingLength": 7,
+        "replayVerified": true
+      },
+      "trace": [
+        {
+          "beat": 1,
+          "current": [
+            4,
+            3
+          ],
+          "past": [
+            4,
+            4
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 2,
+          "current": [
+            4,
+            2
+          ],
+          "past": [
+            4,
+            3
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 3,
+          "current": [
+            4,
+            1
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 4,
+          "current": [
+            3,
+            1
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 5,
+          "current": [
+            2,
+            1
+          ],
+          "past": [
+            2,
+            4
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 6,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            2,
+            4
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 7,
+          "current": [
+            1,
+            2
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": true
+        },
+        {
+          "beat": 8,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 9,
+          "current": [
+            2,
+            1
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 10,
+          "current": [
+            3,
+            1
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 11,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "map": [
+        "######",
+        "##P###",
+        "##B.G#",
+        "#....#",
+        "##...#",
+        "######"
+      ],
+      "solution": {
+        "current": "DRDDLULRRDRU",
+        "past": "WWWWWWD",
+        "beats": 12,
+        "handoffs": 2
+      },
+      "verification": {
+        "singlePlayerSolvable": false,
+        "singlePlayerStates": 49,
+        "minHandoffs": 2,
+        "lowerHandoffSearchStates": 1903,
+        "solutionSearchStates": 5155,
+        "recordingLength": 7,
+        "replayVerified": true
+      },
+      "trace": [
+        {
+          "beat": 1,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            2,
+            1
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 2,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            2,
+            1
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 3,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            2,
+            1
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 4,
+          "current": [
+            3,
+            4
+          ],
+          "past": [
+            2,
+            1
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 5,
+          "current": [
+            2,
+            4
+          ],
+          "past": [
+            2,
+            1
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 6,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            2,
+            1
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 7,
+          "current": [
+            1,
+            3
+          ],
+          "past": [
+            2,
+            2
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": true
+        },
+        {
+          "beat": 8,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            2,
+            2
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 9,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            2,
+            2
+          ],
+          "box": [
+            4,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 10,
+          "current": [
+            3,
+            4
+          ],
+          "past": [
+            2,
+            2
+          ],
+          "box": [
+            4,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 11,
+          "current": [
+            4,
+            4
+          ],
+          "past": [
+            2,
+            2
+          ],
+          "box": [
+            4,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 12,
+          "current": [
+            4,
+            3
+          ],
+          "past": [
+            2,
+            2
+          ],
+          "box": [
+            4,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": false
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "map": [
+        "######",
+        "###.##",
+        "#P#.##",
+        "#.B..#",
+        "##.G.#",
+        "######"
+      ],
+      "solution": {
+        "current": "DRDRRULUD",
+        "past": "WWWWWWDR",
+        "beats": 9,
+        "handoffs": 2
+      },
+      "verification": {
+        "singlePlayerSolvable": false,
+        "singlePlayerStates": 50,
+        "minHandoffs": 2,
+        "lowerHandoffSearchStates": 1688,
+        "solutionSearchStates": 2993,
+        "recordingLength": 8,
+        "replayVerified": true
+      },
+      "trace": [
+        {
+          "beat": 1,
+          "current": [
+            1,
+            3
+          ],
+          "past": [
+            1,
+            2
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 2,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            1,
+            2
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 3,
+          "current": [
+            2,
+            4
+          ],
+          "past": [
+            1,
+            2
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 4,
+          "current": [
+            3,
+            4
+          ],
+          "past": [
+            1,
+            2
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 5,
+          "current": [
+            4,
+            4
+          ],
+          "past": [
+            1,
+            2
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 6,
+          "current": [
+            4,
+            3
+          ],
+          "past": [
+            1,
+            2
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 7,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            1,
+            3
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 8,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": true
+        },
+        {
+          "beat": 9,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            3,
+            4
+          ],
+          "currentPush": true,
+          "pastPush": false
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "map": [
+        "######",
+        "##..##",
+        "##...#",
+        "##GB##",
+        "###.P#",
+        "######"
+      ],
+      "solution": {
+        "current": "LULUURDRLULD",
+        "past": "WWWWWWLU",
+        "beats": 12,
+        "handoffs": 2
+      },
+      "verification": {
+        "singlePlayerSolvable": false,
+        "singlePlayerStates": 38,
+        "minHandoffs": 2,
+        "lowerHandoffSearchStates": 1142,
+        "solutionSearchStates": 2483,
+        "recordingLength": 8,
+        "replayVerified": true
+      },
+      "trace": [
+        {
+          "beat": 1,
+          "current": [
+            3,
+            4
+          ],
+          "past": [
+            4,
+            4
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 2,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            4,
+            4
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 3,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            4,
+            4
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 4,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            4,
+            4
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 5,
+          "current": [
+            2,
+            1
+          ],
+          "past": [
+            4,
+            4
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 6,
+          "current": [
+            3,
+            1
+          ],
+          "past": [
+            4,
+            4
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 7,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            3,
+            4
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 8,
+          "current": [
+            4,
+            2
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": true
+        },
+        {
+          "beat": 9,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 10,
+          "current": [
+            3,
+            1
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 11,
+          "current": [
+            2,
+            1
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 12,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "map": [
+        "######",
+        "#..#.#",
+        "#.B..#",
+        "#G.###",
+        "##.P##",
+        "######"
+      ],
+      "solution": {
+        "current": "LULUURDRLULD",
+        "past": "WWWWWWLU",
+        "beats": 12,
+        "handoffs": 2
+      },
+      "verification": {
+        "singlePlayerSolvable": false,
+        "singlePlayerStates": 51,
+        "minHandoffs": 2,
+        "lowerHandoffSearchStates": 1899,
+        "solutionSearchStates": 2014,
+        "recordingLength": 8,
+        "replayVerified": true
+      },
+      "trace": [
+        {
+          "beat": 1,
+          "current": [
+            2,
+            4
+          ],
+          "past": [
+            3,
+            4
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 2,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            3,
+            4
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 3,
+          "current": [
+            1,
+            3
+          ],
+          "past": [
+            3,
+            4
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 4,
+          "current": [
+            1,
+            2
+          ],
+          "past": [
+            3,
+            4
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 5,
+          "current": [
+            1,
+            1
+          ],
+          "past": [
+            3,
+            4
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 6,
+          "current": [
+            2,
+            1
+          ],
+          "past": [
+            3,
+            4
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 7,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            2,
+            4
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 8,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": true
+        },
+        {
+          "beat": 9,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            1,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 10,
+          "current": [
+            2,
+            1
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            1,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 11,
+          "current": [
+            1,
+            1
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            1,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 12,
+          "current": [
+            1,
+            2
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            1,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "map": [
+        "######",
+        "##P###",
+        "#....#",
+        "##GB##",
+        "##...#",
+        "######"
+      ],
+      "solution": {
+        "current": "DDDRULUUD",
+        "past": "WDRRWWWL",
+        "beats": 9,
+        "handoffs": 2
+      },
+      "verification": {
+        "singlePlayerSolvable": false,
+        "singlePlayerStates": 43,
+        "minHandoffs": 2,
+        "lowerHandoffSearchStates": 1629,
+        "solutionSearchStates": 3065,
+        "recordingLength": 8,
+        "replayVerified": true
+      },
+      "trace": [
+        {
+          "beat": 1,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            2,
+            1
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 2,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            2,
+            2
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 3,
+          "current": [
+            2,
+            4
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 4,
+          "current": [
+            3,
+            4
+          ],
+          "past": [
+            4,
+            2
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 5,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            4,
+            2
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 6,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            4,
+            2
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 7,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            4,
+            2
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 8,
+          "current": [
+            2,
+            1
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": true
+        },
+        {
+          "beat": 9,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "map": [
+        "######",
+        "####.#",
+        "#P.G.#",
+        "##.B.#",
+        "#..#.#",
+        "######"
+      ],
+      "solution": {
+        "current": "RRRDLULLR",
+        "past": "WRDDWWWU",
+        "beats": 9,
+        "handoffs": 2
+      },
+      "verification": {
+        "singlePlayerSolvable": false,
+        "singlePlayerStates": 46,
+        "minHandoffs": 2,
+        "lowerHandoffSearchStates": 1942,
+        "solutionSearchStates": 3385,
+        "recordingLength": 8,
+        "replayVerified": true
+      },
+      "trace": [
+        {
+          "beat": 1,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            1,
+            2
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 2,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            2,
+            2
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 3,
+          "current": [
+            4,
+            2
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 4,
+          "current": [
+            4,
+            3
+          ],
+          "past": [
+            2,
+            4
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 5,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            2,
+            4
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 6,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            2,
+            4
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 7,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            2,
+            4
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 8,
+          "current": [
+            1,
+            2
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": true
+        },
+        {
+          "beat": 9,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            2,
+            3
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": false
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "map": [
+        "######",
+        "#P#.##",
+        "#.B..#",
+        "##.G.#",
+        "##.#.#",
+        "######"
+      ],
+      "solution": {
+        "current": "DRDRRULUD",
+        "past": "WWWWWWDR",
+        "beats": 9,
+        "handoffs": 2
+      },
+      "verification": {
+        "singlePlayerSolvable": false,
+        "singlePlayerStates": 48,
+        "minHandoffs": 2,
+        "lowerHandoffSearchStates": 1826,
+        "solutionSearchStates": 3274,
+        "recordingLength": 8,
+        "replayVerified": true
+      },
+      "trace": [
+        {
+          "beat": 1,
+          "current": [
+            1,
+            2
+          ],
+          "past": [
+            1,
+            1
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 2,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            1,
+            1
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 3,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            1,
+            1
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 4,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            1,
+            1
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 5,
+          "current": [
+            4,
+            3
+          ],
+          "past": [
+            1,
+            1
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 6,
+          "current": [
+            4,
+            2
+          ],
+          "past": [
+            1,
+            1
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 7,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            1,
+            2
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 8,
+          "current": [
+            3,
+            1
+          ],
+          "past": [
+            2,
+            2
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": true
+        },
+        {
+          "beat": 9,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            2,
+            2
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "map": [
+        "######",
+        "#G#P##",
+        "#...##",
+        "#..B.#",
+        "#...##",
+        "######"
+      ],
+      "solution": {
+        "current": "DLDDRURLLDLUU",
+        "past": "WWWWWWD",
+        "beats": 13,
+        "handoffs": 2
+      },
+      "verification": {
+        "singlePlayerSolvable": false,
+        "singlePlayerStates": 53,
+        "minHandoffs": 2,
+        "lowerHandoffSearchStates": 2212,
+        "solutionSearchStates": 3560,
+        "recordingLength": 7,
+        "replayVerified": true
+      },
+      "trace": [
+        {
+          "beat": 1,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            3,
+            1
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 2,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            3,
+            1
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 3,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            3,
+            1
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 4,
+          "current": [
+            2,
+            4
+          ],
+          "past": [
+            3,
+            1
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 5,
+          "current": [
+            3,
+            4
+          ],
+          "past": [
+            3,
+            1
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 6,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            3,
+            1
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 7,
+          "current": [
+            4,
+            3
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": true
+        },
+        {
+          "beat": 8,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 9,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            1,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 10,
+          "current": [
+            2,
+            4
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            1,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 11,
+          "current": [
+            1,
+            4
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            1,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 12,
+          "current": [
+            1,
+            3
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            1,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 13,
+          "current": [
+            1,
+            2
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            1,
+            1
+          ],
+          "currentPush": true,
+          "pastPush": false
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "map": [
+        "######",
+        "##.#P#",
+        "#.B..#",
+        "#...##",
+        "#G...#",
+        "######"
+      ],
+      "solution": {
+        "current": "DLDLLURUDDRDL",
+        "past": "WWWWWWDL",
+        "beats": 13,
+        "handoffs": 2
+      },
+      "verification": {
+        "singlePlayerSolvable": false,
+        "singlePlayerStates": 56,
+        "minHandoffs": 2,
+        "lowerHandoffSearchStates": 2545,
+        "solutionSearchStates": 2711,
+        "recordingLength": 8,
+        "replayVerified": true
+      },
+      "trace": [
+        {
+          "beat": 1,
+          "current": [
+            4,
+            2
+          ],
+          "past": [
+            4,
+            1
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 2,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            4,
+            1
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 3,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            4,
+            1
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 4,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            4,
+            1
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 5,
+          "current": [
+            1,
+            3
+          ],
+          "past": [
+            4,
+            1
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 6,
+          "current": [
+            1,
+            2
+          ],
+          "past": [
+            4,
+            1
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 7,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            4,
+            2
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 8,
+          "current": [
+            2,
+            1
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": true
+        },
+        {
+          "beat": 9,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 10,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            2,
+            4
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 11,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            2,
+            4
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 12,
+          "current": [
+            3,
+            4
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            2,
+            4
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 13,
+          "current": [
+            2,
+            4
+          ],
+          "past": [
+            3,
+            2
+          ],
+          "box": [
+            1,
+            4
+          ],
+          "currentPush": true,
+          "pastPush": false
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "map": [
+        "######",
+        "##.G.#",
+        "#...##",
+        "#.B..#",
+        "##.#P#",
+        "######"
+      ],
+      "solution": {
+        "current": "ULULLDRDULURDRU",
+        "past": "WWWWWWUL",
+        "beats": 15,
+        "handoffs": 2
+      },
+      "verification": {
+        "singlePlayerSolvable": false,
+        "singlePlayerStates": 51,
+        "minHandoffs": 2,
+        "lowerHandoffSearchStates": 2124,
+        "solutionSearchStates": 2418,
+        "recordingLength": 8,
+        "replayVerified": true
+      },
+      "trace": [
+        {
+          "beat": 1,
+          "current": [
+            4,
+            3
+          ],
+          "past": [
+            4,
+            4
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 2,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            4,
+            4
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 3,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            4,
+            4
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 4,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            4,
+            4
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 5,
+          "current": [
+            1,
+            2
+          ],
+          "past": [
+            4,
+            4
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 6,
+          "current": [
+            1,
+            3
+          ],
+          "past": [
+            4,
+            4
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 7,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            4,
+            3
+          ],
+          "box": [
+            3,
+            3
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 8,
+          "current": [
+            2,
+            4
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            2,
+            3
+          ],
+          "currentPush": false,
+          "pastPush": true
+        },
+        {
+          "beat": 9,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 10,
+          "current": [
+            1,
+            3
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 11,
+          "current": [
+            1,
+            2
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            2,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 12,
+          "current": [
+            2,
+            2
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": true,
+          "pastPush": false
+        },
+        {
+          "beat": 13,
+          "current": [
+            2,
+            3
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 14,
+          "current": [
+            3,
+            3
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            3,
+            2
+          ],
+          "currentPush": false,
+          "pastPush": false
+        },
+        {
+          "beat": 15,
+          "current": [
+            3,
+            2
+          ],
+          "past": [
+            3,
+            3
+          ],
+          "box": [
+            3,
+            1
+          ],
+          "currentPush": true,
+          "pastPush": false
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "attempts": 48273,
+    "structural": 12986,
+    "soloRejected": 2200,
+    "easyRejected": 334,
+    "unsolved": 10422,
+    "inconclusive": 0
+  },
+  "complete": true
+}

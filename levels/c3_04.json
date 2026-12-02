@@ -1,0 +1,25 @@
+{
+	"format": 1,
+	"id": "c3_04",
+	"title": "缺口",
+	"title_en": "The Gap",
+	"author": "Echo Depot",
+	"echoes": 1,
+	"tape": 10,
+	"rows": [
+		"#######",
+		"##^##-#",
+		"##$$--#",
+		"#@-##-#",
+		"##---.#",
+		"#######"
+	],
+	"par": 10,
+	"verified": true,
+	"solution": {
+		"player": "WWWWWRURRW",
+		"tapes": [
+			"RDRRRUUUDD"
+		]
+	}
+}

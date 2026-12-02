@@ -1,0 +1,25 @@
+{
+	"format": 1,
+	"id": "c4_02",
+	"title": "门后",
+	"title_en": "Behind the Gate",
+	"author": "Echo Depot",
+	"echoes": 1,
+	"tape": 7,
+	"rows": [
+		"######",
+		"###-##",
+		"#-$-##",
+		"#a--##",
+		"##@A.#",
+		"######"
+	],
+	"par": 10,
+	"verified": true,
+	"solution": {
+		"player": "WULURDLRDR",
+		"tapes": [
+			"URUUWDD"
+		]
+	}
+}

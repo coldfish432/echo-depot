@@ -1,0 +1,25 @@
+{
+	"format": 1,
+	"id": "c3_01",
+	"title": "填坑",
+	"title_en": "Fill the Hole",
+	"author": "Echo Depot",
+	"echoes": 1,
+	"tape": 8,
+	"rows": [
+		"#######",
+		"##.--##",
+		"#@#---#",
+		"#---$##",
+		"##-$^##",
+		"#######"
+	],
+	"par": 9,
+	"verified": true,
+	"solution": {
+		"player": "DRRURRLUL",
+		"tapes": [
+			"DRDRRULU"
+		]
+	}
+}

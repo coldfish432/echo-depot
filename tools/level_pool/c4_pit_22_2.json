@@ -1,0 +1,31 @@
+{
+	"author": "",
+	"echoes": 1,
+	"format": 1,
+	"id": "c4_pit_22_2",
+	"meta": {
+		"coop": 3,
+		"ratio": 0.5,
+		"seed": 22,
+		"spec": "c4_pit",
+		"states": 439
+	},
+	"par": 13,
+	"rows": [
+		"#######",
+		"#^$A.-#",
+		"#$--#-#",
+		"#--##-#",
+		"###a-@#",
+		"#######"
+	],
+	"solution": {
+		"player": "UUULLDLDLUURR",
+		"tapes": [
+			"WWLL"
+		]
+	},
+	"tape": 8,
+	"title": "",
+	"verified": true
+}

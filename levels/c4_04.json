@@ -1,0 +1,25 @@
+{
+	"format": 1,
+	"id": "c4_04",
+	"title": "换岗",
+	"title_en": "Shift Change",
+	"author": "Echo Depot",
+	"echoes": 1,
+	"tape": 10,
+	"rows": [
+		"#######",
+		"##----#",
+		"#-$^$A#",
+		"#@a-###",
+		"#.--###",
+		"#######"
+	],
+	"par": 12,
+	"verified": true,
+	"solution": {
+		"player": "URURRRDLLDDL",
+		"tapes": [
+			"WWWWWRUUDD"
+		]
+	}
+}

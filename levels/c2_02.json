@@ -1,0 +1,25 @@
+{
+	"format": 1,
+	"id": "c2_02",
+	"title": "分工",
+	"title_en": "Division of Labor",
+	"author": "Echo Depot",
+	"echoes": 1,
+	"tape": 10,
+	"rows": [
+		"#######",
+		"#@--###",
+		"##$.###",
+		"#---$.#",
+		"###-###",
+		"#######"
+	],
+	"par": 12,
+	"verified": true,
+	"solution": {
+		"player": "WWWWWRDRDDUR",
+		"tapes": [
+			"RRDDLLWWWR"
+		]
+	}
+}

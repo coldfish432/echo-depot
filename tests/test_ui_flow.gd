@@ -1,0 +1,147 @@
+extends TestCase
+## 界面流程（无界面模式下真实创建各画面）：
+## 标题 → 章节 → 选关 → 游戏通关 → 结算 → 下一关；暂停；编辑器绘制/撤销/保存/试玩/返回；自制关卡；分享码导入。
+## 使用单独的存档和关卡目录，不碰玩家的真实数据。
+
+var tree: SceneTree
+var nav: Node
+var main: Control
+
+
+func _frames(n := 4) -> void:
+	for i in n:
+		await tree.process_frame
+
+
+func _until(cond: Callable, max_frames := 600) -> bool:
+	for i in max_frames:
+		if cond.call():
+			return true
+		await tree.process_frame
+	return false
+
+
+func _goto(name: String, params := {}) -> bool:
+	nav.goto(name, params)
+	return await _until(func(): return nav.current_name == name and not nav._busy)
+
+
+func _setup() -> void:
+	tree = Engine.get_main_loop()
+	nav = tree.root.get_node("Nav")
+	var progress := tree.root.get_node("Progress")
+	progress.path = "user://test_ui_save.json"
+	progress.reset_all()
+	var levels := tree.root.get_node("Levels")
+	levels.custom_dir = "user://test_ui_levels"
+	DirAccess.make_dir_recursive_absolute(levels.custom_dir)
+	for f in DirAccess.get_files_at(levels.custom_dir):
+		DirAccess.remove_absolute(levels.custom_dir.path_join(f))
+	load("res://editor/editor_screen.gd").DRAFT_PATH = "user://test_ui_draft.json"
+	tree.root.get_node("Settings").anim_speed = 2
+	main = load("res://main.tscn").instantiate()
+	tree.root.add_child(main)
+	await _until(func(): return nav.current_name == "title" and not nav._busy)
+
+
+func _teardown() -> void:
+	main.queue_free()
+	await _frames(2)
+	var progress := tree.root.get_node("Progress")
+	progress.reset_all()
+	DirAccess.remove_absolute(progress.path)
+	tree.root.get_node("Settings").load_settings()
+
+
+func _play_solution(screen: Node, l: LevelData) -> void:
+	for tp in l.solution.get("tapes", []):
+		for a in LevelData.actions_from_string(tp):
+			screen._step(a)
+		if screen.session.phase == PlaySession.Phase.RECORD and screen.session.recording > 0 and (tp as String).length() < l.tape:
+			screen._do_rewind()
+	for a in LevelData.actions_from_string(l.solution["player"]):
+		screen._step(a)
+
+
+func test_full_flow() -> void:
+	await _setup()
+	var levels := tree.root.get_node("Levels")
+	var progress := tree.root.get_node("Progress")
+	check(await _goto("chapters"), "chapters screen")
+	check(await _goto("levels", {"chapter": 0}), "level select")
+	eq(levels.is_level_unlocked("c1_01"), true)
+	eq(levels.is_level_unlocked("c1_02"), true, "two levels open at once")
+	eq(levels.is_level_unlocked("c1_03"), false)
+	eq(levels.is_chapter_unlocked(1), false)
+
+	var l1: LevelData = levels.get_level("c1_01")
+	check(await _goto("game", {"level": l1, "mode": "chapter"}), "game screen")
+	var g = nav.current
+	_play_solution(g, l1)
+	check(g.session.won, "solution wins in the real game screen")
+	check(await _until(func(): return g._win_panel.visible), "win panel shown")
+	check(progress.is_done("c1_01"), "progress recorded")
+	eq(progress.stars("c1_01"), 3, "optimal = 3 stars")
+	eq(progress.best_beats("c1_01"), l1.par)
+	eq(levels.is_level_unlocked("c1_03"), true, "next window unlocked")
+
+	check(await _goto("game", {"level": levels.next_level("c1_01"), "mode": "chapter"}), "next level")
+	g = nav.current
+	eq(g.level.id, "c1_02")
+	g._step(Rules.R)
+	g._toggle_pause()
+	check(g._overlay.visible, "pause overlay")
+	var ev := InputEventAction.new()
+	ev.action = "move_right"
+	ev.pressed = true
+	g._unhandled_input(ev)
+	eq(g._queue.size(), 0, "input ignored while paused")
+	g._toggle_pause()
+	g._unhandled_input(ev)
+	eq(g._queue.size(), 1, "input accepted after resume")
+	g._queue.clear()
+	g._undo()
+	eq(g.session.inputs.size(), 0, "undo")
+
+	# 编辑器
+	check(await _goto("editor", {"new": true}), "editor")
+	var ed = nav.current
+	ed._set_tool(ed.Tool.BOX)
+	ed._on_press(Vector2i(5, 2), MOUSE_BUTTON_LEFT)
+	ed._on_release(Vector2i(5, 2), MOUSE_BUTTON_LEFT)
+	eq(ed.level.boxes.size(), 2, "painted a box")
+	check(not Validator.has_errors(Validator.check(ed.level)), "more crates than goals is allowed")
+	ed._do_undo()
+	eq(ed.level.boxes.size(), 1, "undo paint")
+	ed._do_redo()
+	ed._do_undo()
+	ed.level.title = "流程测试"
+	ed._save()
+	eq(levels.list_custom().size(), 1, "saved to custom levels")
+	ed._solve()
+	check(await _until(func(): return not ed._job.running(), 1200), "solve finishes")
+	ed._job.poll()
+	check(ed.level.verified, "default level verified")
+	ed._test_play()
+	check(await _until(func(): return nav.current_name == "game" and not nav._busy), "test play")
+	g = nav.current
+	eq(g.mode, "test")
+	g._leave()
+	check(await _until(func(): return nav.current_name == "editor" and not nav._busy), "back to editor")
+	eq(nav.current.level.title, "流程测试", "editor state kept after test play")
+
+	# 自制关卡 + 分享码
+	var code: String = nav.current.level.to_share_code()
+	nav.current.dirty = false
+	check(await _goto("custom"), "custom screen")
+	var imported := LevelData.from_share_code(code)
+	imported.id = ""
+	levels.save_custom(imported)
+	eq(levels.list_custom().size(), 2, "imported")
+	for l in levels.list_custom():
+		levels.delete_custom(l.id)
+	eq(levels.list_custom().size(), 0, "deleted")
+
+	check(await _goto("settings"), "settings screen")
+	check(await _goto("title"), "back to title")
+	await _teardown()
