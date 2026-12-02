@@ -33,6 +33,21 @@ func _ready() -> void:
 func _exit_tree() -> void:
 	if _music_thread != null and _music_thread.is_started():
 		_music_thread.wait_to_finish()
+	_music_thread = null
+	_music.stream = null
+	for p in _players:
+		p.stream = null
+	_streams.clear()
+
+
+## 音乐在后台线程合成；完成后在主线程取回并播放（不用 call_deferred，退出时不会留下悬空对象）
+func _process(_delta: float) -> void:
+	if _music_thread == null or _music_thread.is_alive():
+		return
+	var stream: AudioStreamWAV = _music_thread.wait_to_finish()
+	_music_thread = null
+	_music.stream = stream
+	_music.play()
 
 
 func play(name: String, pitch := 1.0) -> void:
@@ -122,7 +137,7 @@ func _build_effects() -> void:
 
 
 ## 慢速和弦铺底：Am – F – C – G，每个和弦 4 秒，循环 16 秒
-func _build_music() -> void:
+func _build_music() -> AudioStreamWAV:
 	var dur := 16.0
 	var n := int(dur * RATE)
 	var out := PackedFloat32Array()
@@ -139,10 +154,4 @@ func _build_music() -> void:
 				var v := sin(TAU * f * (float(gi) / RATE)) * 0.6 + sin(TAU * f * 0.5 * (float(gi) / RATE)) * 0.4
 				v *= 1.0 + 0.15 * sin(TAU * 0.25 * t)
 				out[gi] += v * env * 0.06
-	var stream := _wav(out, true)
-	call_deferred("_start_music", stream)
-
-
-func _start_music(stream: AudioStreamWAV) -> void:
-	_music.stream = stream
-	_music.play()
+	return _wav(out, true)
