@@ -1,0 +1,30 @@
+{
+	"author": "",
+	"echoes": 1,
+	"format": 1,
+	"id": "c3_jump_1003_0",
+	"meta": {
+		"coop": 1,
+		"ratio": 1.0,
+		"seed": 1003,
+		"spec": "c3_jump",
+		"states": 352
+	},
+	"par": 18,
+	"rows": [
+		"#######",
+		"#-$---#",
+		"#--#-^#",
+		"#@--$-#",
+		"##.####",
+		"#######"
+	],
+	"solution": {
+		"player": "WUURRRDRDLLRUULLDD",
+		"tapes": [
+			"UURRRDR"
+		]
+	},
+	"title": "",
+	"verified": true
+}

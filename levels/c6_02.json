@@ -4,23 +4,22 @@
 	"title": "大仓库",
 	"title_en": "Big Warehouse",
 	"author": "Echo Depot",
-	"echoes": 2,
+	"echoes": 1,
 	"rows": [
 		"########",
-		"###@##-#",
-		"#-A-#--#",
-		"##$--.-#",
-		"#a-----#",
-		"##-a.$-#",
+		"####--##",
+		"#.@--$##",
+		"##-#a$^#",
+		"##A$--##",
+		"##.#####",
 		"########"
 	],
-	"par": 11,
+	"par": 15,
 	"verified": true,
 	"solution": {
-		"player": "WDDDDURRRDL",
+		"player": "RRDRRLDLUDLWWWW",
 		"tapes": [
-			"WWWDLDWWWRR",
-			"DDDLLWRDRU"
+			"RRURDWWWLDULLDD"
 		]
 	}
 }

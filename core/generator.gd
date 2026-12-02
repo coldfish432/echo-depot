@@ -74,6 +74,7 @@ func _metrics(b: Board, r: Dictionary, out: Dictionary) -> void:
 		tape_used += (t as PackedInt32Array).size()
 	var uses_gate := false
 	var uses_pit := false
+	var jumps := 0
 	for i in player.size():
 		var acts := PackedInt32Array([player[i]])
 		for k in tapes.size():
@@ -96,8 +97,10 @@ func _metrics(b: Board, r: Dictionary, out: Dictionary) -> void:
 				pushers.append(e["actor"])
 				if b.gate_index[e["box_to"]] >= 0:
 					gate_entries.append([e["box_to"], e["actor"]])
-			if kind == "fall":
+			if kind == "fall" or kind == "jump":
 				uses_pit = true
+			if kind == "jump":
+				jumps += 1
 		if not gate_entries.is_empty():
 			uses_gate = true
 		if not pushers.is_empty():
@@ -115,6 +118,7 @@ func _metrics(b: Board, r: Dictionary, out: Dictionary) -> void:
 		if held:
 			coop += 1
 	out["coop"] = coop
+	out["jumps"] = jumps
 	out["echo_ratio"] = float(effective) / maxf(1.0, float(tape_used))
 	out["uses_gate"] = uses_gate or b.gate_cells.is_empty()
 	out["uses_pit"] = uses_pit or b.pits.is_empty()
@@ -132,7 +136,7 @@ static func fewer_ok(a: Dictionary, echoes: int) -> bool:
 	return false
 
 
-## 质量门槛（内置关卡用）。spec: min_beats, min_coop, min_ratio, max_ratio_fewer
+## 质量门槛（内置关卡用）。spec: min_beats, min_coop, min_ratio, min_jumps（最优解里回声跳坑的次数）
 static func passes(a: Dictionary, spec: Dictionary, echoes: int) -> bool:
 	if not a.get("ok", false):
 		return false
@@ -143,6 +147,8 @@ static func passes(a: Dictionary, spec: Dictionary, echoes: int) -> bool:
 	if int(a["coop"]) < int(spec.get("min_coop", 1)):
 		return false
 	if echoes > 0 and float(a["echo_ratio"]) < float(spec.get("min_ratio", 0.5)):
+		return false
+	if int(a.get("jumps", 0)) < int(spec.get("min_jumps", 0)):
 		return false
 	return a["uses_gate"] and a["uses_pit"]
 

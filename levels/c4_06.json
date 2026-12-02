@@ -6,19 +6,19 @@
 	"author": "Echo Depot",
 	"echoes": 1,
 	"rows": [
-		"######",
-		"#a@.-#",
-		"#.-$-#",
-		"#A$--#",
-		"###--#",
-		"######"
+		"#######",
+		"#.$-###",
+		"#--@###",
+		"##$-.-#",
+		"##-^$-#",
+		"#######"
 	],
 	"par": 12,
 	"verified": true,
 	"solution": {
-		"player": "DLDRUURRDLLW",
+		"player": "WWWWULDLRURD",
 		"tapes": [
-			"WLWRRRDDDLUU"
+			"DRRDLLLUWWWR"
 		]
 	}
 }

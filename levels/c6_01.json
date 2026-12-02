@@ -14,13 +14,13 @@
 		"##--#--#",
 		"########"
 	],
-	"par": 11,
+	"par": 8,
 	"verified": true,
 	"solution": {
-		"player": "WWURURRRDDU",
+		"player": "WDRURUWW",
 		"tapes": [
-			"DRURUWWUWRR",
-			"WWWWWURRWR"
+			"URURR",
+			"WWURURRR"
 		]
 	}
 }

@@ -8,6 +8,9 @@ const SPECS := {
 	"c1": {"w": [4, 5], "h": [4, 5], "boxes": 1, "echoes": 1, "min_beats": 8, "max_beats": 22, "min_coop": 2, "min_ratio": 0.5},
 	"c2": {"w": [5, 6], "h": [4, 5], "boxes": 2, "echoes": 1, "min_beats": 10, "max_beats": 30, "min_coop": 2, "min_ratio": 0.5},
 	"c2_three": {"w": [5, 6], "h": [5, 5], "boxes": 3, "echoes": 1, "min_beats": 12, "max_beats": 36, "min_coop": 2, "min_ratio": 0.5},
+	# 塌陷区：最优解里回声要跳坑垫路
+	"c3_jump": {"w": [5, 6], "h": [4, 5], "boxes": 1, "pits": 1, "echoes": 1, "min_beats": 7, "max_beats": 30, "min_coop": 1, "min_ratio": 0.5, "min_jumps": 1},
+	"c3_jump2": {"w": [5, 6], "h": [4, 5], "boxes": 1, "pits": 2, "echoes": 1, "min_beats": 8, "max_beats": 30, "min_coop": 1, "min_ratio": 0.5, "min_jumps": 1},
 	"c3": {"w": [5, 6], "h": [4, 5], "boxes": 1, "pits": 1, "echoes": 1, "min_beats": 8, "max_beats": 30, "min_coop": 1, "min_ratio": 0.5},
 	"c3_two": {"w": [5, 6], "h": [4, 5], "boxes": 2, "pits": 1, "echoes": 1, "min_beats": 10, "max_beats": 34, "min_coop": 2, "min_ratio": 0.5},
 	"c4": {"w": [5, 6], "h": [4, 5], "boxes": 1, "gates": 1, "echoes": 1, "min_beats": 7, "max_beats": 30, "min_coop": 1, "min_ratio": 0.5},

@@ -114,6 +114,26 @@ func test_pits() -> void:
 	eq(_actor(b, s, 0), Vector2i(4, 1), "walk over filled pit")
 
 
+func test_echo_jumps_into_pit() -> void:
+	var b := Board.new(level(["######", "#@^--#", "######"], 1))
+	var pit := b.index_of(Vector2i(2, 1))
+	var ev: Array = []
+	var s := Rules.beat(b, Rules.make_initial(b, 2), PackedInt32Array([Rules.R, Rules.R]), ev)
+	eq(_actor(b, s, 0), Vector2i(1, 1), "player still cannot enter the pit (moves before the echo)")
+	eq(Rules.actor_pos(s, 1), -1, "echo jumped in and left the board")
+	check(not Rules.is_pit_open(b, s, pit), "echo filled the pit")
+	var kinds: Array = []
+	for e in ev:
+		kinds.append(e["kind"])
+	check(kinds.has("jump"), "jump event")
+	s = run(b, "WRR", ["RRR"])
+	eq(_actor(b, s, 0), Vector2i(3, 1), "player walks over the pit the echo filled")
+	eq(Rules.actor_pos(s, 1), -1, "rest of the tape is ignored")
+	# 跳坑的回声不再压板
+	b = Board.new(level(["#######", "#@^a-A#", "#######"], 1))
+	check(Rules.is_pit_open(b, Rules.make_initial(b, 2), b.index_of(Vector2i(2, 1))))
+
+
 func test_echo_replays_inputs_not_positions() -> void:
 	# 录制时回声第 1 拍向右会推箱子；回放时玩家已先把箱子推走，回声只是走一格
 	var b := Board.new(level(["######", "#@$--#", "#----#", "######"], 1))

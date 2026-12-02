@@ -143,7 +143,8 @@ func _key(s: PackedInt32Array) -> Variant:
 		k = (k << _b.pits.size()) | s[Rules.PITS]
 		k = (k << _b.gate_cells.size()) | s[Rules.GATES]
 		for i in _A:
-			k = (k << _cell_bits) | s[Rules.HEAD + i]
+			var a := s[Rules.HEAD + i]
+			k = (k << _cell_bits) | (a if a >= 0 else _b.n)
 		for v in bx:
 			k = (k << _cell_bits) | v
 		return k

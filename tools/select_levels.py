@@ -8,7 +8,7 @@
 前五章每关最多两种元素，元素不早于它的章节出现，每关都带本章的新元素；
 第六章是挑战：三种以上元素，关卡更多，优先大地图。
 每章先放只含本章元素的关，再放组合关；组内按难度（最少拍数 + 搜索状态数）均匀取分位并排序。
-第一章保留现有的六关（1-1 是教学关）。最终由 tests/test_project.gd 再验证一遍。
+第一章保留现有的六关（1-1 是教学关）。塌陷区先教推箱填坑，约一半的关最优解要让回声跳坑。最终由 tests/test_project.gd 再验证一遍。
 """
 import glob
 import json
@@ -115,7 +115,17 @@ def main():
             combo = [r for r in mine if len(r["elements"]) == 2]
             # 一半只含本章元素、一半组合；组合关不够时用单元素关补
             n_single = min(len(single), max((ch["count"] + 1) // 2, ch["count"] - len(combo)))
-            a = sorted(spread(single, n_single), key=score)
+            if new == "pit":
+                # 塌陷区：先教推箱填坑，再教回声跳坑垫路（约一半的关最优解要用到）
+                jump = [r for r in single if r.get("jumps", 0) > 0]
+                plain = [r for r in single if r.get("jumps", 0) == 0]
+                n_jump = min(len(jump), n_single // 2)
+                pj = sorted(spread(jump, n_jump), key=score)
+                pp = sorted(spread(plain, n_single - n_jump), key=score)
+                a = sorted(pp[1:] + pj, key=score)
+                a = pp[:1] + a
+            else:
+                a = sorted(spread(single, n_single), key=score)
             b = sorted(spread(combo, ch["count"] - n_single), key=score)
             picked = a + b
         if len(picked) < ch["count"]:
@@ -139,7 +149,7 @@ def main():
                 json.dump(level, fh, ensure_ascii=False, indent="\t")
                 fh.write("\n")
             files.append(fn)
-            print(f"{lid} {'+'.join(r['elements']) or '-':18s} {r['w']}x{r['h']} par={r['beats']:2d} states={r['states']:6d} coop={r['coop']} from {os.path.basename(r['file'])}")
+            print(f"{lid} {'+'.join(r['elements']) or '-':18s} jump={r.get('jumps', 0)} {r['w']}x{r['h']} par={r['beats']:2d} states={r['states']:6d} coop={r['coop']} from {os.path.basename(r['file'])}")
         entry = {"id": ch["id"], "title": ch["title"], "title_en": ch["title_en"], "levels": files}
         if ch.get("challenge"):
             entry["challenge"] = True

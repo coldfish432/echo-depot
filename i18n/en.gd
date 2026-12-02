@@ -57,6 +57,7 @@ const TABLE := {
 	"导入分享码": "Import share code",
 	"少一个回声也能解": "Also solvable with one echo fewer",
 	"挑战": "Challenge",
+	"这一步录下了：回放时回声会跳进坑里把它填平": "Recorded: on playback your echo will jump in and fill the pit",
 	"少一个回声：最少 %d 拍（拿不到三星）": "One echo fewer: %d beats at best (no 3 stars)",
 	"少一个回声：无解（回声是必需的）": "One echo fewer: unsolvable (every echo is needed)",
 	"少一个回声：未能确定": "One echo fewer: undetermined",

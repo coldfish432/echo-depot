@@ -1,0 +1,30 @@
+{
+	"author": "",
+	"echoes": 1,
+	"format": 1,
+	"id": "c3_jump_1006_2",
+	"meta": {
+		"coop": 1,
+		"ratio": 1.0,
+		"seed": 1006,
+		"spec": "c3_jump",
+		"states": 139
+	},
+	"par": 11,
+	"rows": [
+		"######",
+		"#.--##",
+		"##-@##",
+		"##$$^#",
+		"#----#",
+		"######"
+	],
+	"solution": {
+		"player": "WDRDLLUURUL",
+		"tapes": [
+			"DR"
+		]
+	},
+	"title": "",
+	"verified": true
+}

@@ -4,22 +4,23 @@
 	"title": "夜班",
 	"title_en": "Night Shift",
 	"author": "Echo Depot",
-	"echoes": 1,
+	"echoes": 2,
 	"rows": [
-		"#########",
-		"##.A-##a#",
-		"#-#--#--#",
-		"#-$^-.--#",
-		"#--$$---#",
-		"#-@----##",
-		"#########"
+		"########",
+		"#--$-.-#",
+		"#-#--a-#",
+		"#-#$a###",
+		"#--@A-.#",
+		"###--#-#",
+		"########"
 	],
-	"par": 14,
+	"par": 12,
 	"verified": true,
 	"solution": {
-		"player": "RURDRURUURUWWW",
+		"player": "URUULDWWDRWW",
 		"tapes": [
-			"WWWULURDRUURUL"
+			"WWWWWWWLWRRR",
+			"LLUUURRRDR"
 		]
 	}
 }

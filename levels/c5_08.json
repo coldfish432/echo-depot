@@ -6,21 +6,21 @@
 	"author": "Echo Depot",
 	"echoes": 2,
 	"rows": [
-		"######",
-		"#^-.-#",
-		"##-$-#",
-		"#--#-#",
-		"##@$-#",
-		"##-#-#",
-		"######"
+		"#######",
+		"####^-#",
+		"#-$-$-#",
+		"#--.-##",
+		"#-----#",
+		"##-@#-#",
+		"#######"
 	],
-	"par": 13,
+	"par": 11,
 	"verified": true,
 	"solution": {
-		"player": "UUURRDDDLRUUL",
+		"player": "WWWWWWWURRL",
 		"tapes": [
-			"WWWWWWUUURLLR",
-			"WWWWWWWDUUUDU"
+			"UULLURRDDDU",
+			"WWUURUUWDD"
 		]
 	}
 }

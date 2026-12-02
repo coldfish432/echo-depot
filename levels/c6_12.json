@@ -14,12 +14,12 @@
 		"####a-#.#",
 		"#########"
 	],
-	"par": 32,
+	"par": 27,
 	"verified": true,
 	"solution": {
-		"player": "WWWWWWWWWRDDLLLUULLDLDRRDRRRWURD",
+		"player": "RDDLLLLDRRRURDULLLUULLLDDRR",
 		"tapes": [
-			"RDDLDLDLUUUULLLDDRRWWRUWDDDURRUL"
+			"WWRDDLLLDDWWWWWUUUU"
 		]
 	}
 }

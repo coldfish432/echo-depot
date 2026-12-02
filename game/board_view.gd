@@ -85,7 +85,11 @@ func snap(spawn := false) -> void:
 	_actor_vis = []
 	for i in Rules.actor_count(s):
 		var c := Rules.actor_pos(s, i)
-		_actor_vis.append({"pos": Vector2(board.cell_pos[c]), "face": 1, "trail": [], "bump": Vector2.ZERO})
+		if c < 0:
+			# 已经跳进坑的回声
+			_actor_vis.append({"pos": Vector2(-10, -10), "face": 1, "trail": [], "bump": Vector2.ZERO, "alpha": 0.0, "scale": 1.0})
+		else:
+			_actor_vis.append({"pos": Vector2(board.cell_pos[c]), "face": 1, "trail": [], "bump": Vector2.ZERO, "alpha": 1.0, "scale": 1.0})
 	_box_vis = []
 	var off := Rules.box_offset(s)
 	for i in Rules.box_count(s):
@@ -157,6 +161,10 @@ func play_events(events: Array) -> void:
 				_anims.append({"type": "bump", "i": e["actor"], "dir": Vector2(Board.DIRS[e["dir"]]), "t0": _time + delay, "dur": dur * 1.2})
 				if e["actor"] == 0:
 					Sfx.play("bump")
+			"jump":
+				_anims.append({"type": "jump", "i": e["actor"], "t0": _time + delay + dur * 0.7, "dur": dur * 2.2})
+				_anims.append({"type": "pit", "i": board.pit_index[e["pit"]], "t0": _time + delay + dur * 1.6, "dur": dur * 1.5})
+				Sfx.play("fall", 0.8)
 			"fall":
 				_anims.append({"type": "fall", "i": e["box"], "t0": _time + delay + dur * 0.7, "dur": dur * 2.2})
 				_anims.append({"type": "pit", "i": board.pit_index[e["pit"]], "t0": _time + delay + dur * 1.6, "dur": dur * 1.5})
@@ -213,6 +221,9 @@ func _process(delta: float) -> void:
 			"fall":
 				_box_vis[a["i"]]["scale"] = lerpf(1.0, 0.25, k)
 				_box_vis[a["i"]]["alpha"] = 1.0 - k
+			"jump":
+				_actor_vis[a["i"]]["scale"] = lerpf(1.0, 0.3, k)
+				_actor_vis[a["i"]]["alpha"] = 1.0 - k
 			"pit":
 				_pit_fill[a["i"]] = k
 			"gate":
@@ -543,6 +554,8 @@ func _draw_actors() -> void:
 	# 回声先画（在下面），玩家最后画
 	for i in range(n - 1, -1, -1):
 		var a: Dictionary = _actor_vis[i]
+		if a["alpha"] <= 0.0:
+			continue
 		var col := actor_color(i)
 		var center := cell_to_px(a["pos"] + a["bump"]) + Vector2(cell, cell) * 0.5
 		if i > 0:
@@ -552,8 +565,13 @@ func _draw_actors() -> void:
 				if fade > 0.0:
 					draw_circle(cell_to_px(tp["pos"]) + Vector2(cell, cell) * 0.5, cell * 0.22, Color(col, 0.18 * fade))
 			var pulse := 0.72 + 0.06 * sin(_time * 3.0 + i)
-			_draw_actor_body(center, col, a["face"], pulse * spawn, str(i))
-			_draw_echo_next(i, center, col)
+			if a["scale"] < 1.0:
+				# 跳坑：缩小、淡出
+				draw_set_transform(center * (1.0 - a["scale"]), 0.0, Vector2.ONE * a["scale"])
+			_draw_actor_body(center, col, a["face"], pulse * spawn * a["alpha"], str(i))
+			draw_set_transform(Vector2.ZERO)
+			if a["alpha"] >= 1.0:
+				_draw_echo_next(i, center, col)
 		else:
 			_draw_actor_body(center, col, a["face"], 1.0)
 
@@ -575,6 +593,8 @@ func _draw_echo_next(i: int, center: Vector2, col: Color) -> void:
 	var d := Vector2(Board.DIRS[act - 1])
 	var pushes := false
 	var me := Rules.actor_pos(session.state, i)
+	if me < 0:
+		return
 	var q := board.nb[me * 4 + act - 1]
 	if q >= 0 and Rules.box_at(session.state, q) >= 0:
 		pushes = true

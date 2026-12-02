@@ -7,10 +7,12 @@ extends RefCounted
 ##   [1] PITS    已填平的坑（位掩码，按 Board.pits 顺序）
 ##   [2] GATES   开着的闸门（位掩码，按 Board.gate_cells 顺序）
 ##   [3] A       人的数量：1 个玩家 + 在场的回声
-##   [4 .. 4+A)  人的位置：下标 0 是玩家，1 是回声 1（最早录的），2 是回声 2
+##   [4 .. 4+A)  人的位置：下标 0 是玩家，1 是回声 1（最早录的），2 是回声 2；-1 表示回声已经跳进坑
 ##   [4+A .. )   箱子位置，-1 表示已经掉进坑
 ##
 ## 一拍的顺序：玩家 → 最新的回声 → … → 回声 1，每个人动完都重算闸门。
+##
+## 坑：玩家走不进开着的坑（算撞墙，按键照样录下）；回声照录像走进坑会跳下去把坑填平，自己离场。
 
 enum { W, U, D, L, R }
 
@@ -118,7 +120,18 @@ static func step_actor(b: Board, s: PackedInt32Array, i: int, action: int, event
 		return Step.NONE
 	var d := action - 1
 	var p := s[HEAD + i]
+	if p < 0:
+		return Step.NONE
 	var q := b.nb[p * 4 + d]
+	if q >= 0 and i > 0 and is_pit_open(b, s, q) and not is_gate_closed(b, s, q):
+		# 回声跳坑：坑填平，回声离场
+		s[HEAD + i] = -1
+		s[PITS] |= 1 << b.pit_index[q]
+		if events != null:
+			events.append({"kind": "move", "actor": i, "from": p, "to": q})
+			events.append({"kind": "jump", "actor": i, "pit": q})
+		recompute_gates(b, s, events)
+		return Step.MOVED
 	if q < 0 or is_gate_closed(b, s, q) or is_pit_open(b, s, q):
 		if events != null:
 			events.append({"kind": "bump", "actor": i, "dir": d})

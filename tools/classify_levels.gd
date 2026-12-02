@@ -31,7 +31,7 @@ func _initialize() -> void:
 		var r := {"file": files[i], "id": l.id, "title": l.title, "title_en": l.title_en, "elements": el, "w": l.width, "h": l.height,
 			"echoes": l.echoes, "ok": an.get("ok", false), "status": an.get("status", ""), "beats": an.get("beats", -1),
 			"fewer": an.get("fewer", ""), "fewer_beats": an.get("fewer_beats", -1), "fewer_ok": an.get("fewer_ok", false),
-			"coop": an.get("coop", 0), "ratio": an.get("echo_ratio", 0.0), "states": an.get("states", 0),
+			"coop": an.get("coop", 0), "jumps": an.get("jumps", 0), "ratio": an.get("echo_ratio", 0.0), "states": an.get("states", 0),
 			"solution": an.get("solution", {}), "rows": d["rows"], "tutorial": l.tutorial}
 		res.append(r)
 	var fa := FileAccess.open(out, FileAccess.WRITE)

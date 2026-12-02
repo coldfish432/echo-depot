@@ -132,6 +132,21 @@ func test_full_flow() -> void:
 	g._undo()
 	eq(g.session.inputs.size(), 0, "undo")
 
+	# 塌陷区 2-2：最优解要让回声跳坑；走真实游戏画面，跳坑动画、离场的回声都不能出错
+	var jl: LevelData = levels.get_level("c2_02")
+	check(await _goto("game", {"level": jl, "mode": "test"}), "pit level")
+	g = nav.current
+	_play_solution(g, jl)
+	await _frames(20)
+	check(g.session.won, "echo-jump solution wins in the game screen")
+	var gone := false
+	for i in range(1, Rules.actor_count(g.session.state)):
+		if Rules.actor_pos(g.session.state, i) < 0:
+			gone = true
+	check(gone, "the echo that jumped is off the board")
+	g._leave()
+	await _until(func(): return not nav._busy)
+
 	# 编辑器
 	check(await _goto("editor", {"new": true}), "editor")
 	var ed = nav.current

@@ -97,6 +97,21 @@ func _run() -> void:
 	nav.goto("settings")
 	await _wait(30)
 	await _shot("12_settings")
+	# 塌陷区 2-2：回声跳坑垫路
+	var pl = levels.get_level("c2_02")
+	nav.goto("game", {"level": pl, "mode": "chapter"})
+	await _wait(30)
+	var keys := {"W": "wait", "U": "move_up", "D": "move_down", "L": "move_left", "R": "move_right"}
+	for ch in pl.solution["tapes"][0]:
+		await _press(keys[ch])
+	await _shot("15_pit_recorded")
+	await _press("rewind")
+	await _wait(30)
+	var bi := 0
+	for ch in pl.solution["player"]:
+		await _press(keys[ch])
+		bi += 1
+		await _shot("16_pit_beat_%d" % bi)
 	root.get_node("Settings").set_value("locale", "en")
 	nav.goto("title")
 	await _wait(30)

@@ -515,6 +515,21 @@ func _step(a: int) -> void:
 	if Input.is_action_pressed("preview"):
 		board_view.preview_paths = session.preview_paths()
 	_after_change()
+	_maybe_pit_tip(events)
+
+
+## 录制时朝坑走：你下不去，但这一步录进去了，回放时回声会跳下去填坑。第一次遇到时提示。
+func _maybe_pit_tip(events: Array) -> void:
+	if session.phase != PlaySession.Phase.RECORD or Progress.tip_seen("echo_pit"):
+		return
+	for e in events:
+		if e["kind"] == "bump" and e.get("actor", -1) == 0 and not e.has("box"):
+			var p := Rules.actor_pos(session.state, 0)
+			var q := session.board.nb[p * 4 + int(e["dir"])]
+			if q >= 0 and Rules.is_pit_open(session.board, session.state, q):
+				toast(tr("这一步录下了：回放时回声会跳进坑里把它填平"), 4.0)
+				Progress.mark_tip("echo_pit")
+				return
 
 
 func _after_change() -> void:

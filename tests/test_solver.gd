@@ -20,6 +20,23 @@ func _replay_ok(b: Board, res: Dictionary) -> bool:
 	return Rules.is_won(b, s)
 
 
+## 解法里有没有回声跳坑（JS 参考数据是在加这条规则之前算的）
+func _uses_jump(b: Board, res: Dictionary) -> bool:
+	var tapes: Array = res["tapes"]
+	var player: PackedInt32Array = res["player"]
+	var s := Rules.make_initial(b, 1 + tapes.size())
+	for i in player.size():
+		var acts := PackedInt32Array([player[i]])
+		for tp in tapes:
+			acts.append(tp[i] if i < (tp as PackedInt32Array).size() else Rules.W)
+		var ev: Array = []
+		s = Rules.beat(b, s, acts, ev)
+		for e in ev:
+			if e["kind"] == "jump":
+				return true
+	return false
+
+
 func test_classic_sokoban_optimal() -> void:
 	var b := Board.new(level([
 		"######",
@@ -48,6 +65,7 @@ func test_matches_js_reference() -> void:
 		return
 	var data: Array = JSON.parse_string(f.get_as_text())
 	var mismatches := 0
+	var jumps := 0
 	for item in data:
 		# 参考数据是按固定录像长度算的，这里传同样的上限做对照
 		var l := level(item["rows"], 1)
@@ -56,13 +74,27 @@ func test_matches_js_reference() -> void:
 		var echo := Solver.new().solve(b, {"tape": int(item["tape"])})
 		var solo_ok: bool = solo["status"] == "solved"
 		var beats: int = echo["beats"] if echo["status"] == "solved" else -1
-		if solo_ok != bool(item["solo"]) or beats != int(item["echo_beats"]):
+		if echo["status"] == "solved" and beats != int(item["echo_beats"]) and _uses_jump(b, echo):
+			# 回声跳坑是后加的规则：只允许它让解法更短或变得可解
+			jumps += 1
+			check(int(item["echo_beats"]) < 0 or beats < int(item["echo_beats"]), "jump only helps " + str(item["rows"]))
+		elif solo_ok != bool(item["solo"]) or beats != int(item["echo_beats"]):
 			mismatches += 1
 			failures.append("%s %s: solo %s/%s beats %d/%d" % [item["tag"], str(item["rows"]), solo_ok, item["solo"], beats, item["echo_beats"]])
 		elif echo["status"] == "solved" and not _replay_ok(b, echo):
 			failures.append("replay failed " + str(item["rows"]))
 		check(echo["status"] != "limit", "search limit hit")
-	print("       js reference: %d levels, %d mismatches" % [data.size(), mismatches])
+	print("       js reference: %d levels, %d mismatches, %d differ only by echo jumps" % [data.size(), mismatches, jumps])
+
+
+func test_echo_jump_bridges_a_pit() -> void:
+	# 玩家过不去坑，只能让回声跳下去垫路
+	var b := Board.new(level(["#######", "#@^$-.#", "#######"], 1))
+	eq(Solver.new().solve(b, {"echoes": 0})["status"], "unsolvable", "no way across alone")
+	var r := Solver.new().solve(b)
+	eq(r["status"], "solved")
+	eq(r["beats"], 4, "wait while the echo jumps, then cross and push twice")
+	check(_replay_ok(b, r), "replays")
 
 
 func test_two_echoes_required() -> void:

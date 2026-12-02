@@ -221,7 +221,8 @@ func preview_paths() -> Array:
 	var paths: Array = []
 	var n := Rules.actor_count(state)
 	for i in range(1, n):
-		paths.append([Rules.actor_pos(state, i)])
+		var c0 := Rules.actor_pos(state, i)
+		paths.append([c0] if c0 >= 0 else [])
 	var s := state
 	var longest := 0
 	for t in tapes:
@@ -235,5 +236,7 @@ func preview_paths() -> Array:
 			acts.append(tp[tt] if tt < tp.size() else Rules.W)
 		s = Rules.beat(board, s, acts)
 		for i in range(1, n):
-			paths[i - 1].append(Rules.actor_pos(s, i))
+			var c := Rules.actor_pos(s, i)
+			if c >= 0:
+				paths[i - 1].append(c)
 	return paths
