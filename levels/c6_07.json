@@ -4,23 +4,24 @@
 	"title": "满载",
 	"title_en": "Full Load",
 	"author": "Echo Depot",
-	"echoes": 1,
+	"echoes": 2,
 	"rows": [
 		"#######",
-		"#---A##",
-		"#-#-$##",
-		"#-#$$^#",
-		"#..--@#",
-		"#####-#",
-		"#####a#",
+		"#-Aa-##",
+		"##$--.#",
+		"#--@-.#",
+		"#---$##",
+		"#-#---#",
+		"#a#---#",
 		"#######"
 	],
-	"par": 19,
+	"par": 10,
 	"verified": true,
 	"solution": {
-		"player": "LLLLUUURRDURDDWWULD",
+		"player": "DLLDDUUURW",
 		"tapes": [
-			"WWWLLURDRDDUULLLRRL"
+			"WWUULWWDRR",
+			"WWWDDRULUR"
 		]
 	}
 }

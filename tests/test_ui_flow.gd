@@ -62,10 +62,14 @@ func _teardown() -> void:
 
 
 func _play_solution(screen: Node, l: LevelData) -> void:
+	var tapes: Array = []
 	for tp in l.solution.get("tapes", []):
-		for a in LevelData.actions_from_string(tp):
+		tapes.append(LevelData.actions_from_string(tp))
+	for k in tapes.size():
+		for a in tapes[k]:
 			screen._step(a)
-		screen._do_rewind()
+		if not PlaySession.recording_ends_in_pit(screen.session.board, tapes, k + 1):
+			screen._do_rewind()
 	for a in LevelData.actions_from_string(l.solution["player"]):
 		screen._step(a)
 

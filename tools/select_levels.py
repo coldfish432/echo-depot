@@ -96,6 +96,9 @@ def main():
             continue
         if r["beats"] < 6 or r["beats"] > 40:
             continue
+        # 求解太重的不要：游戏里的提示要从起点在后台搜得完
+        if r["states"] > 300000:
+            continue
         usable[chapter_of(r["elements"])].append(r)
 
     for f in glob.glob(os.path.join(out_dir, "c*_*.json")):

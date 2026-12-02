@@ -129,6 +129,11 @@ func test_echo_jumps_into_pit() -> void:
 	s = run(b, "WRR", ["RRR"])
 	eq(_actor(b, s, 0), Vector2i(3, 1), "player walks over the pit the echo filled")
 	eq(Rules.actor_pos(s, 1), -1, "rest of the tape is ignored")
+	# 录制阶段，玩家（录制者）走进坑也会跳
+	s = Rules.beat(b, Rules.make_initial(b, 1), PackedInt32Array([Rules.R]), null, true)
+	eq(Rules.actor_pos(s, 0), -1, "recorder jumps in while recording")
+	s = Rules.beat(b, Rules.make_initial(b, 1), PackedInt32Array([Rules.R]))
+	eq(_actor(b, s, 0), Vector2i(1, 1), "player cannot enter a pit during playback")
 	# 跳坑的回声不再压板
 	b = Board.new(level(["#######", "#@^a-A#", "#######"], 1))
 	check(Rules.is_pit_open(b, Rules.make_initial(b, 2), b.index_of(Vector2i(2, 1))))

@@ -92,21 +92,40 @@ func _restore(snap: Dictionary) -> void:
 	won = snap["won"]
 
 
-## 玩家执行一个动作（0=等待，1–4=上下左右）。返回本拍事件。录像不限长，按 Tab 才结束录制。
+## 玩家执行一个动作（0=等待，1–4=上下左右）。返回本拍事件。录像不限长，按 Tab 结束录制；
+## 录制时跳进坑，这段录像到此为止，自动倒带（事件里带 rewind）。
 func apply(action: int) -> Array:
 	if won:
 		return []
 	_undo.append(_snapshot())
 	_redo.clear()
 	var events: Array = []
-	state = Rules.beat(board, state, _actions_for(action), events)
+	state = Rules.beat(board, state, _actions_for(action), events, phase == Phase.RECORD)
 	inputs.append(action)
 	total_inputs += 1
 	if Rules.is_won(board, state):
 		won = true
 		events.append({"kind": "won"})
+	elif phase == Phase.RECORD and Rules.actor_pos(state, 0) < 0:
+		_do_rewind()
+		events.append({"kind": "rewind", "auto": true, "jump": true})
 	changed.emit()
 	return events
+
+
+## 第 k 段录像（1 起）录制时，最后一步是不是跳进了坑（跳了就自动倒带，不用再按 Tab）
+static func recording_ends_in_pit(b: Board, tapes: Array, k: int) -> bool:
+	var tp: PackedInt32Array = tapes[k - 1]
+	var s := Rules.make_initial(b, k)
+	for i in tp.size():
+		var acts := PackedInt32Array([tp[i]])
+		for j in range(1, k):
+			var e: PackedInt32Array = tapes[j - 1]
+			acts.append(e[i] if i < e.size() else Rules.W)
+		s = Rules.beat(b, s, acts, null, true)
+		if Rules.actor_pos(s, 0) < 0:
+			return i == tp.size() - 1
+	return false
 
 
 ## 结束当前这段录制，回到起点进入下一段 / 正式回放

@@ -518,18 +518,15 @@ func _step(a: int) -> void:
 	_maybe_pit_tip(events)
 
 
-## 录制时朝坑走：你下不去，但这一步录进去了，回放时回声会跳下去填坑。第一次遇到时提示。
+## 录制时跳进坑：录像到此为止、自动倒带，回放时回声会在这一步跳下去填坑。第一次遇到时提示。
 func _maybe_pit_tip(events: Array) -> void:
-	if session.phase != PlaySession.Phase.RECORD or Progress.tip_seen("echo_pit"):
+	if Progress.tip_seen("echo_pit"):
 		return
 	for e in events:
-		if e["kind"] == "bump" and e.get("actor", -1) == 0 and not e.has("box"):
-			var p := Rules.actor_pos(session.state, 0)
-			var q := session.board.nb[p * 4 + int(e["dir"])]
-			if q >= 0 and Rules.is_pit_open(session.board, session.state, q):
-				toast(tr("这一步录下了：回放时回声会跳进坑里把它填平"), 4.0)
-				Progress.mark_tip("echo_pit")
-				return
+		if e["kind"] == "rewind" and e.get("jump", false):
+			toast(tr("跳进坑了：录像到此为止，回放时回声会在这一步跳下去填坑"), 4.5)
+			Progress.mark_tip("echo_pit")
+			return
 
 
 func _after_change() -> void:
@@ -753,11 +750,16 @@ func start_replay() -> void:
 		toast(tr("没有可回放的解法"))
 		return
 	_replay_ops = []
+	var tapes: Array = []
 	for tp in sol.get("tapes", []):
-		var acts := LevelData.actions_from_string(str(tp))
-		for a in acts:
+		tapes.append(LevelData.actions_from_string(str(tp)))
+	var rb := Board.new(level)
+	for k in tapes.size():
+		for a in tapes[k]:
 			_replay_ops.append(a)
-		_replay_ops.append("rewind")
+		# 以跳坑结束的录像会自动倒带
+		if not PlaySession.recording_ends_in_pit(rb, tapes, k + 1):
+			_replay_ops.append("rewind")
 	for a in LevelData.actions_from_string(str(sol["player"])):
 		_replay_ops.append(a)
 	session = PlaySession.new(level)

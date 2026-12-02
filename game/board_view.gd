@@ -573,7 +573,11 @@ func _draw_actors() -> void:
 			if a["alpha"] >= 1.0:
 				_draw_echo_next(i, center, col)
 		else:
-			_draw_actor_body(center, col, a["face"], 1.0)
+			# 录制时跳坑：缩小、淡出（随后自动倒带）
+			if a["scale"] < 1.0:
+				draw_set_transform(center * (1.0 - a["scale"]), 0.0, Vector2.ONE * a["scale"])
+			_draw_actor_body(center, col, a["face"], a["alpha"])
+			draw_set_transform(Vector2.ZERO)
 
 
 func _draw_echo_next(i: int, center: Vector2, col: Color) -> void:

@@ -45,10 +45,21 @@ func test_builtin_levels_valid_and_solved() -> void:
 			var sol := l.solution
 			if not check(sol.has("player"), "no solution " + l.id):
 				continue
-			var b := Board.new(l)
-			var s := run(b, sol["player"], sol.get("tapes", []))
-			check(Rules.is_won(b, s), "stored solution does not win " + l.id)
-			eq(s[Rules.T], l.par, "par matches stored solution " + l.id)
+			# 走真实的录制流程（录制时跳坑会自动倒带），证明录像录得出来
+			var ps := PlaySession.new(l)
+			var tapes: Array = []
+			for t in sol.get("tapes", []):
+				tapes.append(LevelData.actions_from_string(t))
+			for k in tapes.size():
+				for a in tapes[k]:
+					ps.apply(a)
+				if ps.phase == PlaySession.Phase.RECORD and ps.recording == k + 1:
+					ps.rewind()
+				check(LevelData.actions_to_string(ps.tapes[k]) == LevelData.actions_to_string(tapes[k]), "tape %d records as stored %s" % [k + 1, l.id])
+			for a in LevelData.actions_from_string(sol["player"]):
+				ps.apply(a)
+			check(ps.won, "stored solution does not win " + l.id)
+			eq(ps.beats(), l.par, "par matches stored solution " + l.id)
 	check(count > 0, "has levels")
 
 

@@ -7,20 +7,20 @@
 	"echoes": 2,
 	"rows": [
 		"########",
-		"#--$-.-#",
-		"#-#--a-#",
-		"#-#$a###",
-		"#--@A-.#",
-		"###--#-#",
+		"###@##-#",
+		"#-A-#--#",
+		"##$--.-#",
+		"#a-----#",
+		"##-a.$-#",
 		"########"
 	],
-	"par": 12,
+	"par": 11,
 	"verified": true,
 	"solution": {
-		"player": "URUULDWWDRWW",
+		"player": "WDDDDURRRDL",
 		"tapes": [
-			"WWWWWWWLWRRR",
-			"LLUUURRRDR"
+			"WWWDLDWWWRR",
+			"DDDLLWRDRU"
 		]
 	}
 }

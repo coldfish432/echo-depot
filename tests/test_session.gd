@@ -42,6 +42,26 @@ func test_tape_has_no_length_limit() -> void:
 	eq((s.tapes[0] as PackedInt32Array).size(), 21, "whole recording kept")
 
 
+func test_jumping_into_pit_while_recording_rewinds() -> void:
+	var s := PlaySession.new(level(["#######", "#@^$-.#", "#######"], 1))
+	var ev := s.apply(Rules.R)
+	eq(s.phase, PlaySession.Phase.PLAY, "jumping in ends the recording")
+	eq(LevelData.actions_to_string(s.tapes[0]), "R", "the jump is the last step of the tape")
+	var kinds: Array = []
+	for e in ev:
+		kinds.append(e["kind"])
+	check(kinds.has("jump") and kinds.has("rewind"), "jump then auto rewind")
+	check(PlaySession.recording_ends_in_pit(s.board, s.tapes, 1))
+	_apply(s, "WRRR")
+	check(s.won, "echo fills the pit, player crosses and pushes")
+	s.undo()
+	s.undo()
+	s.undo()
+	s.undo()
+	s.undo()
+	eq(s.phase, PlaySession.Phase.RECORD, "undo goes back across the auto rewind")
+
+
 func test_two_echo_flow() -> void:
 	var s := _session(2)
 	_apply(s, "RR")

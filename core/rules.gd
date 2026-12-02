@@ -12,7 +12,8 @@ extends RefCounted
 ##
 ## 一拍的顺序：玩家 → 最新的回声 → … → 回声 1，每个人动完都重算闸门。
 ##
-## 坑：玩家走不进开着的坑（算撞墙，按键照样录下）；回声照录像走进坑会跳下去把坑填平，自己离场。
+## 坑：走进开着的坑会跳下去把坑填平，自己离场。回声照录像走进坑就跳；录制时的玩家（录制者）也会跳，
+## 跳了这段录像就到此为止、自动倒带；正式回放时玩家走不进坑（算撞墙）。
 
 enum { W, U, D, L, R }
 
@@ -115,7 +116,8 @@ static func recompute_gates(b: Board, s: PackedInt32Array, events) -> void:
 
 
 ## 让第 i 个人执行一个动作，原地修改 s。返回 Step。
-static func step_actor(b: Board, s: PackedInt32Array, i: int, action: int, events) -> int:
+## recorder_jumps：录制阶段，玩家（下标 0）走进坑也会跳下去
+static func step_actor(b: Board, s: PackedInt32Array, i: int, action: int, events, recorder_jumps := false) -> int:
 	if action == W:
 		return Step.NONE
 	var d := action - 1
@@ -123,8 +125,8 @@ static func step_actor(b: Board, s: PackedInt32Array, i: int, action: int, event
 	if p < 0:
 		return Step.NONE
 	var q := b.nb[p * 4 + d]
-	if q >= 0 and i > 0 and is_pit_open(b, s, q) and not is_gate_closed(b, s, q):
-		# 回声跳坑：坑填平，回声离场
+	if q >= 0 and (i > 0 or recorder_jumps) and is_pit_open(b, s, q) and not is_gate_closed(b, s, q):
+		# 跳坑：坑填平，这个人离场
 		s[HEAD + i] = -1
 		s[PITS] |= 1 << b.pit_index[q]
 		if events != null:
@@ -164,10 +166,11 @@ static func step_actor(b: Board, s: PackedInt32Array, i: int, action: int, event
 
 
 ## 一拍。actions[i] 是第 i 个人的动作。返回新局面，不修改输入。
-static func beat(b: Board, s: PackedInt32Array, actions: PackedInt32Array, events = null) -> PackedInt32Array:
+## recorder_jumps：录制阶段（玩家走进坑也会跳）
+static func beat(b: Board, s: PackedInt32Array, actions: PackedInt32Array, events = null, recorder_jumps := false) -> PackedInt32Array:
 	var ns := s.duplicate()
 	var a := ns[ACOUNT]
-	step_actor(b, ns, 0, actions[0], events)
+	step_actor(b, ns, 0, actions[0], events, recorder_jumps)
 	for i in range(a - 1, 0, -1):
 		step_actor(b, ns, i, actions[i], events)
 	ns[T] += 1

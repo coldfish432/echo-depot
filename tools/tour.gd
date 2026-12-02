@@ -105,7 +105,8 @@ func _run() -> void:
 	for ch in pl.solution["tapes"][0]:
 		await _press(keys[ch])
 	await _shot("15_pit_recorded")
-	await _press("rewind")
+	if not PlaySession.recording_ends_in_pit(Board.new(pl), [LevelData.actions_from_string(pl.solution["tapes"][0])], 1):
+		await _press("rewind")
 	await _wait(30)
 	var bi := 0
 	for ch in pl.solution["player"]:

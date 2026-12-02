@@ -10,6 +10,8 @@ var level: LevelData
 var ops: Array = []
 var _tapes: Array = []
 var _player: PackedInt32Array
+## 每段录像是不是以跳坑结束（自动倒带，没有 REWIND 这一步）
+var _auto: Array = []
 
 
 func _init(l: LevelData) -> void:
@@ -17,11 +19,14 @@ func _init(l: LevelData) -> void:
 	for t in l.solution.get("tapes", []):
 		_tapes.append(LevelData.actions_from_string(str(t)))
 	_player = LevelData.actions_from_string(str(l.solution.get("player", "")))
+	var b := Board.new(l)
 	for k in _tapes.size():
 		var tp: PackedInt32Array = _tapes[k]
 		for a in tp:
 			ops.append({"op": Op.INPUT, "action": a, "phase": k + 1})
-		ops.append({"op": Op.REWIND, "action": -1, "phase": k + 1})
+		_auto.append(PlaySession.recording_ends_in_pit(b, _tapes, k + 1))
+		if not _auto[k]:
+			ops.append({"op": Op.REWIND, "action": -1, "phase": k + 1})
 	for a in _player:
 		ops.append({"op": Op.INPUT, "action": a, "phase": 0})
 
@@ -41,7 +46,7 @@ func progress(s: PlaySession) -> Dictionary:
 	for k in s.tapes.size():
 		if k >= _tapes.size() or s.tapes[k] != _tapes[k]:
 			return {"index": index, "off": true}
-		index += (_tapes[k] as PackedInt32Array).size() + 1
+		index += (_tapes[k] as PackedInt32Array).size() + (0 if _auto[k] else 1)
 	var script: PackedInt32Array = _player if s.phase == PlaySession.Phase.PLAY else (_tapes[s.recording - 1] if s.recording - 1 < _tapes.size() else PackedInt32Array())
 	if not _is_prefix(s.inputs, script):
 		return {"index": index, "off": true}
@@ -73,7 +78,7 @@ func ghosts(s: PlaySession, count := 3) -> Array:
 			var t := st[Rules.T]
 			acts.append(tp[t] if t < tp.size() else Rules.W)
 		var ev: Array = []
-		var ns := Rules.beat(s.board, st, acts, ev)
+		var ns := Rules.beat(s.board, st, acts, ev, s.phase == PlaySession.Phase.RECORD)
 		var boxes: Array = []
 		var falls: Array = []
 		for e in ev:

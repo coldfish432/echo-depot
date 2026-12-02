@@ -4,23 +4,24 @@
 	"title": "交响",
 	"title_en": "Symphony",
 	"author": "Echo Depot",
-	"echoes": 1,
+	"echoes": 2,
 	"rows": [
-		"########",
-		"####--##",
-		"#A$-@--#",
-		"#---.--#",
-		"#-$#$--#",
-		"##a--^-#",
-		"##-.--##",
-		"########"
+		"#######",
+		"#-#---#",
+		"#A-a-@#",
+		"#-$-#-#",
+		"#-#---#",
+		"#-#.-a#",
+		"#-$--.#",
+		"#######"
 	],
-	"par": 15,
+	"par": 12,
 	"verified": true,
 	"solution": {
-		"player": "WDDDRDLULLULURR",
+		"player": "WWLLLLDRURDD",
 		"tapes": [
-			"DDDR"
+			"LLLLWDDDDRRR",
+			"WDDD"
 		]
 	}
 }
