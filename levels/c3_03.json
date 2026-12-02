@@ -2,10 +2,8 @@
 	"format": 1,
 	"id": "c3_03",
 	"title": "取舍",
-	"title_en": "Trade-off",
 	"author": "Echo Depot",
 	"echoes": 1,
-	"tape": 8,
 	"rows": [
 		"#######",
 		"#.--###",
@@ -13,12 +11,13 @@
 		"#^$@.-#",
 		"#######"
 	],
-	"par": 11,
+	"par": 10,
 	"verified": true,
+	"title_en": "Trade-off",
 	"solution": {
-		"player": "LUURDLDRLLU",
+		"player": "WWWRRULLUL",
 		"tapes": [
-			"WWRRULLL"
+			"LUURDLDUDR"
 		]
 	}
 }

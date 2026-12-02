@@ -86,19 +86,18 @@ def main():
             zh, en = NAMES[cid][i]
             level = {
                 "format": 1, "id": lid, "title": zh, "title_en": en, "author": "Echo Depot",
-                "echoes": d["echoes"], "tape": d["tape"], "rows": d["rows"], "par": d["par"],
+                "echoes": d["echoes"], "rows": d["rows"], "par": d["par"],
                 "verified": True, "solution": d["solution"],
             }
             if lid == "c1_01":
-                # 第一关做教学关：录像带多留一格，让玩家亲手按 Tab 倒带
-                level["tape"] = max(level["tape"], len(d["solution"]["tapes"][0]) + 1)
+                # 第一关做教学关
                 level["tutorial"] = True
             fn = lid + ".json"
             with open(os.path.join(out_dir, fn), "w", encoding="utf-8", newline="\n") as fh:
                 json.dump(level, fh, ensure_ascii=False, indent="\t")
                 fh.write("\n")
             files.append(fn)
-            print(f"{lid} {zh:6s} par={d['par']:2d} states={d['meta']['states']:6d} coop={d['meta']['coop']} tape={d['tape']} from {d['id']}")
+            print(f"{lid} {zh:6s} par={d['par']:2d} states={d['meta']['states']:6d} coop={d['meta']['coop']} from {d['id']}")
         chapters.append({"id": cid, "title": title, "title_en": title_en, "levels": files})
     with open(os.path.join(out_dir, "chapters.json"), "w", encoding="utf-8", newline="\n") as fh:
         json.dump({"chapters": chapters}, fh, ensure_ascii=False, indent="\t")

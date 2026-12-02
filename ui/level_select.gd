@@ -96,7 +96,7 @@ func _tile(l: LevelData, i: int) -> Button:
 	elif l.tutorial:
 		info = tr("教学")
 	elif l.echoes > 0:
-		info = tr("回声 ×%d") % l.echoes + "   " + tr("录像 %d") % l.tape
+		info = tr("回声 ×%d") % l.echoes
 	var il := UI.label(info, 18, UI.DIM)
 	il.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bottom.add_child(il)

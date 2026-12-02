@@ -2,10 +2,8 @@
 	"format": 1,
 	"id": "c2_03",
 	"title": "交接",
-	"title_en": "Handoff",
 	"author": "Echo Depot",
 	"echoes": 1,
-	"tape": 10,
 	"rows": [
 		"#######",
 		"###.###",
@@ -17,6 +15,7 @@
 	],
 	"par": 10,
 	"verified": true,
+	"title_en": "Handoff",
 	"solution": {
 		"player": "LUURDLDRRR",
 		"tapes": [

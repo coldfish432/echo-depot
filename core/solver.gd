@@ -9,7 +9,7 @@ extends RefCounted
 ##
 ## opts:
 ##   echoes       回声数（默认 = 关卡设定）
-##   tape         录像带长度（默认 = 关卡设定）
+##   tape         录像带长度上限（默认不限；只给对照测试用）
 ##   tape_prefix  Array[PackedInt32Array]，每段录像已经录好的开头（下标 0 = 回声 1）
 ##   tape_closed  Array[bool]，这段录像已经录完（开头之后全是等待）
 ##   start_state  从这个局面开始搜（正式回放中途求提示）；此时所有录像都应 closed
@@ -23,7 +23,9 @@ var explored := 0
 
 var _b: Board
 var _E := 0
-var _L := 0
+## 录像带不限长：录满开头之后回声每拍都可以任意走，所以拍数 ≥ 最长开头后，t 不影响后续
+var _tmax := 0
+var _L := -1
 var _A := 1
 var _prefix: Array = []
 var _closed: Array = []
@@ -49,7 +51,8 @@ func solve(b: Board, opts: Dictionary = {}) -> Dictionary:
 	var t0 := Time.get_ticks_msec()
 	_b = b
 	_E = int(opts.get("echoes", b.echoes))
-	_L = int(opts.get("tape", b.tape)) if _E > 0 else 0
+	_tmax = 0
+	_L = int(opts.get("tape", -1)) if _E > 0 else -1
 	_A = 1 + _E
 	_max_states = int(opts.get("max_states", DEFAULT_MAX_STATES))
 	var max_ms := int(opts.get("max_ms", 0))
@@ -60,6 +63,9 @@ func solve(b: Board, opts: Dictionary = {}) -> Dictionary:
 	for k in _E:
 		_prefix.append(tp[k] if k < tp.size() else PackedInt32Array())
 		_closed.append(bool(tc[k]) if k < tc.size() else false)
+		_tmax = maxi(_tmax, (_prefix[k] as PackedInt32Array).size())
+	if _L >= 0:
+		_tmax = maxi(_tmax, _L)
 	_order = PackedInt32Array([0])
 	for k in range(_E, 0, -1):
 		_order.append(k)
@@ -111,7 +117,7 @@ func solve(b: Board, opts: Dictionary = {}) -> Dictionary:
 
 func _setup_keys(root: PackedInt32Array) -> void:
 	_cell_bits = _bits_for(_b.n + 1)
-	_t_bits = _bits_for(_L + 1)
+	_t_bits = _bits_for(_tmax + 1)
 	var boxes := root.size() - Rules.HEAD - _A
 	var total := _t_bits + _b.pits.size() + _b.gate_cells.size() + (_A + boxes) * _cell_bits
 	_int_keys = total <= 62
@@ -131,7 +137,7 @@ func _key(s: PackedInt32Array) -> Variant:
 		if bx[i] < 0:
 			bx[i] = _b.n
 	bx.sort()
-	var t := mini(s[Rules.T], _L)
+	var t := mini(s[Rules.T], _tmax)
 	if _int_keys:
 		var k := t
 		k = (k << _b.pits.size()) | s[Rules.PITS]
@@ -170,7 +176,7 @@ func _choices(actor: int, t: int) -> PackedInt32Array:
 	var pre: PackedInt32Array = _prefix[k]
 	if t < pre.size():
 		return PackedInt32Array([pre[t]])
-	if _closed[k] or t >= _L:
+	if _closed[k] or (_L >= 0 and t >= _L):
 		return PackedInt32Array([0])
 	return PackedInt32Array([0, 1, 2, 3, 4])
 
@@ -229,8 +235,6 @@ func _reconstruct(result: Dictionary) -> void:
 			rest /= 5
 	for k in _E:
 		var tp: PackedInt32Array = tapes[k]
-		if tp.size() > _L:
-			tp = tp.slice(0, _L)
 		while tp.size() > 0 and tp[tp.size() - 1] == Rules.W:
 			tp.resize(tp.size() - 1)
 		# 已固定的开头必须原样保留（哪怕是等待）

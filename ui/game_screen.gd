@@ -742,8 +742,7 @@ func start_replay() -> void:
 		var acts := LevelData.actions_from_string(str(tp))
 		for a in acts:
 			_replay_ops.append(a)
-		if acts.size() < level.tape:
-			_replay_ops.append("rewind")
+		_replay_ops.append("rewind")
 	for a in LevelData.actions_from_string(str(sol["player"])):
 		_replay_ops.append(a)
 	session = PlaySession.new(level)

@@ -2,10 +2,8 @@
 	"format": 1,
 	"id": "c5_06",
 	"title": "同步",
-	"title_en": "In Sync",
 	"author": "Echo Depot",
 	"echoes": 2,
-	"tape": 4,
 	"rows": [
 		"######",
 		"#.A--#",
@@ -14,13 +12,14 @@
 		"##.@a#",
 		"######"
 	],
-	"par": 10,
+	"par": 8,
 	"verified": true,
+	"title_en": "In Sync",
 	"solution": {
-		"player": "LUUDRURULL",
+		"player": "WRULUDRW",
 		"tapes": [
-			"RULR",
-			"WWWR"
+			"WWRUUULL",
+			"LUUDRDR"
 		]
 	}
 }

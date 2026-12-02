@@ -90,7 +90,7 @@ func test_gate_held_open_while_occupied() -> void:
 
 
 func test_frozen_echo_keeps_plate_pressed() -> void:
-	var b := Board.new(level(["########", "#@a--A-#", "########"], 1, 1))
+	var b := Board.new(level(["########", "#@a--A-#", "########"], 1))
 	var s := run(b, "WRRRRR", ["R"])
 	eq(_actor(b, s, 1), Vector2i(2, 1), "echo stopped after tape")
 	eq(_actor(b, s, 0), Vector2i(6, 1), "player walked through the held gate")

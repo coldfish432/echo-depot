@@ -4,20 +4,20 @@ extends SceneTree
 ## 规格见 SPECS。多开几个进程用不同种子并行跑，再人工挑选放进 levels/。
 
 const SPECS := {
-	"c1_easy": {"w": [4, 4], "h": [3, 4], "boxes": 1, "echoes": 1, "tape": [5, 7], "min_beats": 5, "max_beats": 14, "min_coop": 1, "min_ratio": 0.5},
-	"c1": {"w": [4, 5], "h": [4, 5], "boxes": 1, "echoes": 1, "tape": [6, 8], "min_beats": 8, "max_beats": 22, "min_coop": 2, "min_ratio": 0.5},
-	"c2": {"w": [5, 6], "h": [4, 5], "boxes": 2, "echoes": 1, "tape": [8, 10], "min_beats": 10, "max_beats": 30, "min_coop": 2, "min_ratio": 0.5},
-	"c2_three": {"w": [5, 6], "h": [5, 5], "boxes": 3, "echoes": 1, "tape": [8, 10], "min_beats": 12, "max_beats": 36, "min_coop": 2, "min_ratio": 0.5},
-	"c3": {"w": [5, 6], "h": [4, 5], "boxes": 1, "pits": 1, "echoes": 1, "tape": [6, 10], "min_beats": 8, "max_beats": 30, "min_coop": 1, "min_ratio": 0.5},
-	"c3_two": {"w": [5, 6], "h": [4, 5], "boxes": 2, "pits": 1, "echoes": 1, "tape": [8, 10], "min_beats": 10, "max_beats": 34, "min_coop": 2, "min_ratio": 0.5},
-	"c4": {"w": [5, 6], "h": [4, 5], "boxes": 1, "gates": 1, "echoes": 1, "tape": [5, 9], "min_beats": 7, "max_beats": 30, "min_coop": 1, "min_ratio": 0.5},
-	"c4_two": {"w": [5, 6], "h": [4, 5], "boxes": 2, "gates": 1, "echoes": 1, "tape": [6, 10], "min_beats": 10, "max_beats": 34, "min_coop": 2, "min_ratio": 0.5},
-	"c4_pit": {"w": [5, 6], "h": [4, 5], "boxes": 1, "pits": 1, "gates": 1, "echoes": 1, "tape": [6, 10], "min_beats": 10, "max_beats": 34, "min_coop": 2, "min_ratio": 0.5},
-	"c5": {"w": [4, 5], "h": [3, 4], "boxes": 1, "echoes": 2, "tape": [3, 5], "min_beats": 6, "max_beats": 24, "min_coop": 2, "min_ratio": 0.5},
-	"c5_gate": {"w": [4, 5], "h": [4, 4], "boxes": 1, "gates": 1, "plates_per_color": 2, "echoes": 2, "tape": [3, 5], "min_beats": 6, "max_beats": 24, "min_coop": 2, "min_ratio": 0.5},
-	"c5_gate_two": {"w": [4, 5], "h": [4, 5], "boxes": 2, "gates": 1, "plates_per_color": 2, "echoes": 2, "tape": [4, 6], "min_beats": 8, "max_beats": 30, "min_coop": 2, "min_ratio": 0.5},
-	"c5_gate_pit": {"w": [4, 5], "h": [4, 5], "boxes": 1, "pits": 1, "gates": 1, "plates_per_color": 2, "echoes": 2, "tape": [4, 6], "min_beats": 8, "max_beats": 30, "min_coop": 2, "min_ratio": 0.5},
-	"c5_two": {"w": [4, 5], "h": [4, 4], "boxes": 2, "echoes": 2, "tape": [4, 5], "min_beats": 8, "max_beats": 28, "min_coop": 2, "min_ratio": 0.5},
+	"c1_easy": {"w": [4, 4], "h": [3, 4], "boxes": 1, "echoes": 1, "min_beats": 5, "max_beats": 14, "min_coop": 1, "min_ratio": 0.5},
+	"c1": {"w": [4, 5], "h": [4, 5], "boxes": 1, "echoes": 1, "min_beats": 8, "max_beats": 22, "min_coop": 2, "min_ratio": 0.5},
+	"c2": {"w": [5, 6], "h": [4, 5], "boxes": 2, "echoes": 1, "min_beats": 10, "max_beats": 30, "min_coop": 2, "min_ratio": 0.5},
+	"c2_three": {"w": [5, 6], "h": [5, 5], "boxes": 3, "echoes": 1, "min_beats": 12, "max_beats": 36, "min_coop": 2, "min_ratio": 0.5},
+	"c3": {"w": [5, 6], "h": [4, 5], "boxes": 1, "pits": 1, "echoes": 1, "min_beats": 8, "max_beats": 30, "min_coop": 1, "min_ratio": 0.5},
+	"c3_two": {"w": [5, 6], "h": [4, 5], "boxes": 2, "pits": 1, "echoes": 1, "min_beats": 10, "max_beats": 34, "min_coop": 2, "min_ratio": 0.5},
+	"c4": {"w": [5, 6], "h": [4, 5], "boxes": 1, "gates": 1, "echoes": 1, "min_beats": 7, "max_beats": 30, "min_coop": 1, "min_ratio": 0.5},
+	"c4_two": {"w": [5, 6], "h": [4, 5], "boxes": 2, "gates": 1, "echoes": 1, "min_beats": 10, "max_beats": 34, "min_coop": 2, "min_ratio": 0.5},
+	"c4_pit": {"w": [5, 6], "h": [4, 5], "boxes": 1, "pits": 1, "gates": 1, "echoes": 1, "min_beats": 10, "max_beats": 34, "min_coop": 2, "min_ratio": 0.5},
+	"c5": {"w": [4, 5], "h": [3, 4], "boxes": 1, "echoes": 2, "min_beats": 6, "max_beats": 24, "min_coop": 2, "min_ratio": 0.5},
+	"c5_gate": {"w": [4, 5], "h": [4, 4], "boxes": 1, "gates": 1, "plates_per_color": 2, "echoes": 2, "min_beats": 6, "max_beats": 24, "min_coop": 2, "min_ratio": 0.5},
+	"c5_gate_two": {"w": [4, 5], "h": [4, 5], "boxes": 2, "gates": 1, "plates_per_color": 2, "echoes": 2, "min_beats": 8, "max_beats": 30, "min_coop": 2, "min_ratio": 0.5},
+	"c5_gate_pit": {"w": [4, 5], "h": [4, 5], "boxes": 1, "pits": 1, "gates": 1, "plates_per_color": 2, "echoes": 2, "min_beats": 8, "max_beats": 30, "min_coop": 2, "min_ratio": 0.5},
+	"c5_two": {"w": [4, 5], "h": [4, 4], "boxes": 2, "echoes": 2, "min_beats": 8, "max_beats": 28, "min_coop": 2, "min_ratio": 0.5},
 }
 
 
@@ -39,7 +39,7 @@ func _initialize() -> void:
 	var seen := {}
 	while made < count and Time.get_ticks_msec() - t0 < budget:
 		var spec := base.duplicate()
-		for k in ["w", "h", "tape"]:
+		for k in ["w", "h"]:
 			var r: Array = base[k]
 			spec[k] = rng.randi_range(r[0], r[1])
 		var res := gen.generate(spec, rng, 30000)
@@ -63,6 +63,8 @@ func _initialize() -> void:
 		f.store_string(JSON.stringify(d, "\t"))
 		f.close()
 		made += 1
-		print("%s beats=%d coop=%d ratio=%.2f states=%d tape=%d\n%s\n" % [l.id, a2["beats"], a2["coop"], a2["echo_ratio"], a2["states"], l.tape, key])
+		print("%s beats=%d coop=%d ratio=%.2f states=%d
+%s
+" % [l.id, a2["beats"], a2["coop"], a2["echo_ratio"], a2["states"], key])
 	print("done %d in %d s" % [made, (Time.get_ticks_msec() - t0) / 1000])
 	quit()

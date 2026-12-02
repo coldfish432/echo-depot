@@ -134,13 +134,12 @@ static func passes(a: Dictionary, spec: Dictionary, echoes: int) -> bool:
 
 # ---------------------------------------------------------------- 随机候选
 
-## spec: w, h（内部尺寸）, boxes, pits, gates（压力板颜色数 0–2）, plates_per_color, echoes, tape, density
+## spec: w, h（内部尺寸）, boxes, pits, gates（压力板颜色数 0–2）, plates_per_color, echoes, density
 static func random_candidate(rng: RandomNumberGenerator, spec: Dictionary) -> LevelData:
 	var iw := int(spec.get("w", 5))
 	var ih := int(spec.get("h", 5))
 	var l := LevelData.create_empty(iw + 2, ih + 2)
 	l.echoes = int(spec.get("echoes", 1))
-	l.tape = int(spec.get("tape", 8))
 	var density := float(spec.get("density", rng.randf_range(0.62, 0.85)))
 	var cells: Array[Vector2i] = []
 	for y in range(1, ih + 1):

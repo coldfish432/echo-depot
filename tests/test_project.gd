@@ -63,7 +63,9 @@ func test_builtin_levels_need_every_echo_and_par_is_optimal() -> void:
 				eq(full["beats"], l.par, "par is optimal " + l.id)
 			if l.echoes > 0:
 				var fewer := Solver.new().solve(b, {"echoes": l.echoes - 1})
-				eq(fewer["status"], "unsolvable", "one echo fewer must be impossible " + l.id)
+				# 少一个回声要么无解，要么拿不到三星（最少拍数必须用上所有回声）
+				var ok: bool = fewer["status"] == "unsolvable" or (fewer["status"] == "solved" and int(fewer["beats"]) > l.par)
+				check(ok, "every echo is needed for the optimal solution " + l.id)
 
 
 func _chapters() -> Array:

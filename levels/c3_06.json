@@ -2,10 +2,8 @@
 	"format": 1,
 	"id": "c3_06",
 	"title": "深坑",
-	"title_en": "Deep Pit",
 	"author": "Echo Depot",
 	"echoes": 1,
-	"tape": 10,
 	"rows": [
 		"#######",
 		"###--@#",
@@ -15,12 +13,13 @@
 		"##-####",
 		"#######"
 	],
-	"par": 17,
+	"par": 16,
 	"verified": true,
+	"title_en": "Deep Pit",
 	"solution": {
-		"player": "WWWDDDLLRRUUULLDL",
+		"player": "LLDLDDDWWWWWWWUU",
 		"tapes": [
-			"LLDLDDDWUU"
+			"WWDDDLLRRUUULLDL"
 		]
 	}
 }

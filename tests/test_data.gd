@@ -13,7 +13,7 @@ func test_rows_round_trip() -> void:
 
 
 func test_json_round_trip() -> void:
-	var l := level(["#####", "#@$.#", "#####"], 2, 5)
+	var l := level(["#####", "#@$.#", "#####"], 2)
 	l.title = "测试"
 	l.title_en = "Test"
 	l.par = 3
@@ -23,7 +23,7 @@ func test_json_round_trip() -> void:
 
 
 func test_share_code_round_trip_and_rejects_garbage() -> void:
-	var l := level(["######", "#@$-.#", "#-a-A#", "######"], 1, 7)
+	var l := level(["######", "#@$-.#", "#-a-A#", "######"], 2)
 	l.title = "分享"
 	var code := l.to_share_code()
 	check(code.begins_with(LevelData.SHARE_PREFIX))
@@ -32,7 +32,7 @@ func test_share_code_round_trip_and_rejects_garbage() -> void:
 	if back:
 		eq(Array(back.to_rows()), Array(l.to_rows()))
 		eq(back.title, "分享")
-		eq(back.tape, 7)
+		eq(back.echoes, 2)
 	check(LevelData.from_share_code("hello") == null, "garbage rejected")
 	check(LevelData.from_share_code("ECHO1:AAAA") == null, "truncated rejected")
 

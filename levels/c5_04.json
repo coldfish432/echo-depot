@@ -2,10 +2,8 @@
 	"format": 1,
 	"id": "c5_04",
 	"title": "接力",
-	"title_en": "Relay",
 	"author": "Echo Depot",
 	"echoes": 2,
-	"tape": 4,
 	"rows": [
 		"######",
 		"#.#a-#",
@@ -14,13 +12,14 @@
 		"#--#a#",
 		"######"
 	],
-	"par": 9,
+	"par": 8,
 	"verified": true,
+	"title_en": "Relay",
 	"solution": {
-		"player": "WWDLLDLUU",
+		"player": "WWDDWWWW",
 		"tapes": [
-			"ULDU",
-			"WWDD"
+			"WDLLDLUU",
+			"ULDU"
 		]
 	}
 }

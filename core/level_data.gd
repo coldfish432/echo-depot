@@ -1,6 +1,6 @@
 class_name LevelData
 extends RefCounted
-## 关卡数据：地形、起点、箱子、回声数、录像带长度、离线解法。
+## 关卡数据：地形、起点、箱子、回声数、离线解法。录像不限长。
 ## 文本格式沿用经典 XSB 推箱子符号，并扩展了坑、压力板、闸门：
 ##   #  墙        -/空格  地板      .  目标
 ##   @  玩家      +  玩家在目标      $  箱子     *  箱子在目标
@@ -14,15 +14,12 @@ const ACTION_CHARS := "WUDLR"
 const MIN_SIZE := 3
 const MAX_SIZE := 16
 const MAX_ECHOES := 2
-const MIN_TAPE := 1
-const MAX_TAPE := 16
 
 var id: String = ""
 var title: String = ""
 var title_en: String = ""
 var author: String = ""
 var echoes: int = 1
-var tape: int = 8
 var width: int = 0
 var height: int = 0
 var tiles: PackedByteArray = PackedByteArray()
@@ -155,7 +152,6 @@ func to_dict() -> Dictionary:
 		"title": title,
 		"author": author,
 		"echoes": echoes,
-		"tape": tape,
 		"rows": Array(to_rows()),
 		"par": par,
 		"verified": verified,
@@ -179,7 +175,6 @@ static func from_dict(d: Dictionary) -> LevelData:
 	l.title_en = str(d.get("title_en", ""))
 	l.author = str(d.get("author", ""))
 	l.echoes = clampi(int(d.get("echoes", 1)), 0, MAX_ECHOES)
-	l.tape = clampi(int(d.get("tape", 8)), MIN_TAPE, MAX_TAPE)
 	l.par = int(d.get("par", -1))
 	l.verified = bool(d.get("verified", false))
 	l.tutorial = bool(d.get("tutorial", false))

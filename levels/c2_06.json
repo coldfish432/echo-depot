@@ -2,10 +2,8 @@
 	"format": 1,
 	"id": "c2_06",
 	"title": "流水线",
-	"title_en": "Assembly Line",
 	"author": "Echo Depot",
 	"echoes": 1,
-	"tape": 9,
 	"rows": [
 		"#######",
 		"#####.#",
@@ -15,12 +13,13 @@
 		"##.$-##",
 		"#######"
 	],
-	"par": 18,
+	"par": 14,
 	"verified": true,
+	"title_en": "Assembly Line",
 	"solution": {
-		"player": "WRRUULDRDLLURRDRUU",
+		"player": "WWWWWLURRRDRUU",
 		"tapes": [
-			"RRDLULLUR"
+			"RRUULDRDDLRULL"
 		]
 	}
 }

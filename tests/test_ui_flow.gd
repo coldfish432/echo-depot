@@ -65,8 +65,7 @@ func _play_solution(screen: Node, l: LevelData) -> void:
 	for tp in l.solution.get("tapes", []):
 		for a in LevelData.actions_from_string(tp):
 			screen._step(a)
-		if screen.session.phase == PlaySession.Phase.RECORD and screen.session.recording > 0 and (tp as String).length() < l.tape:
-			screen._do_rewind()
+		screen._do_rewind()
 	for a in LevelData.actions_from_string(l.solution["player"]):
 		screen._step(a)
 

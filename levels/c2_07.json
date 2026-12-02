@@ -2,10 +2,8 @@
 	"format": 1,
 	"id": "c2_07",
 	"title": "满仓",
-	"title_en": "Full House",
 	"author": "Echo Depot",
 	"echoes": 1,
-	"tape": 8,
 	"rows": [
 		"#######",
 		"###-@##",
@@ -15,12 +13,13 @@
 		"##.--.#",
 		"#######"
 	],
-	"par": 19,
+	"par": 12,
 	"verified": true,
+	"title_en": "Full House",
 	"solution": {
-		"player": "WWWLDDDLLURRURRDDUL",
+		"player": "DDLDDRLULLUR",
 		"tapes": [
-			"DDLDDRWL"
+			"WWLDDDUURRDD"
 		]
 	}
 }

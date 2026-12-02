@@ -28,7 +28,6 @@ var live: PackedByteArray = PackedByteArray()
 var start: int = -1
 var box_start: PackedInt32Array = PackedInt32Array()
 var echoes: int = 0
-var tape: int = 0
 
 
 static func opposite(d: int) -> int:
@@ -40,7 +39,6 @@ func _init(l: LevelData) -> void:
 	w = l.width
 	h = l.height
 	echoes = l.echoes
-	tape = l.tape
 	cell_at.resize(w * h)
 	cell_at.fill(-1)
 	for y in h:

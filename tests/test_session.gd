@@ -1,11 +1,11 @@
 extends TestCase
-## 一局流程：录制 → 倒带 → 回放；自动倒带；撤销跨阶段；重开可撤销；提示；解法回放。
+## 一局流程：录制 → 倒带 → 回放；录像不限长；撤销跨阶段；重开可撤销；提示；解法回放。
 
 const ROWS := ["#########", "#@--a#--#", "#-$--A-.#", "#----#--#", "#########"]
 
 
-func _session(echoes := 1, tape := 6) -> PlaySession:
-	return PlaySession.new(level(ROWS, echoes, tape))
+func _session(echoes := 1) -> PlaySession:
+	return PlaySession.new(level(ROWS, echoes))
 
 
 func _apply(s: PlaySession, acts: String) -> void:
@@ -33,20 +33,17 @@ func test_record_then_rewind() -> void:
 	eq(s.echo_next_action(1), Rules.R, "echo will move right")
 
 
-func test_auto_rewind_when_tape_full() -> void:
-	var s := _session(1, 3)
-	_apply(s, "RR")
-	eq(s.phase, PlaySession.Phase.RECORD)
-	var ev := s.apply(Rules.D)
-	eq(s.phase, PlaySession.Phase.PLAY, "auto rewind after 3 inputs")
-	var kinds: Array = []
-	for e in ev:
-		kinds.append(e["kind"])
-	check(kinds.has("rewind"), "rewind event emitted")
+func test_tape_has_no_length_limit() -> void:
+	var s := _session(1)
+	_apply(s, "RRDDLLUURRDDLLUURRDDW")
+	eq(s.phase, PlaySession.Phase.RECORD, "recording continues until Tab")
+	eq(s.inputs.size(), 21)
+	check(s.rewind())
+	eq((s.tapes[0] as PackedInt32Array).size(), 21, "whole recording kept")
 
 
 func test_two_echo_flow() -> void:
-	var s := _session(2, 3)
+	var s := _session(2)
 	_apply(s, "RR")
 	s.rewind()
 	eq(s.phase, PlaySession.Phase.RECORD)
@@ -83,14 +80,13 @@ func test_restart_is_undoable() -> void:
 
 
 func test_win_and_solution_replay() -> void:
-	var l := level(ROWS, 1, 6)
+	var l := level(ROWS, 1)
 	var sol := Solver.new().solve(Board.new(l))
 	var s := PlaySession.new(l)
 	var tape: PackedInt32Array = sol["tapes"][0]
 	for a in tape:
 		s.apply(a)
-	if s.phase == PlaySession.Phase.RECORD:
-		s.rewind()
+	s.rewind()
 	for a in sol["player"]:
 		s.apply(a)
 	check(s.won, "solver solution wins through the session flow")
@@ -101,7 +97,7 @@ func test_win_and_solution_replay() -> void:
 
 
 func test_hint_queries() -> void:
-	var l := level(ROWS, 1, 6)
+	var l := level(ROWS, 1)
 	var s := PlaySession.new(l)
 	var q := s.solver_query()
 	var r := Solver.new().solve(s.board, q)

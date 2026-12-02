@@ -2,10 +2,8 @@
 	"format": 1,
 	"id": "c5_01",
 	"title": "三个我",
-	"title_en": "Three of Me",
 	"author": "Echo Depot",
 	"echoes": 2,
-	"tape": 4,
 	"rows": [
 		"#######",
 		"##-$A.#",
@@ -16,11 +14,12 @@
 	],
 	"par": 6,
 	"verified": true,
+	"title_en": "Three of Me",
 	"solution": {
-		"player": "LLUURR",
+		"player": "WWWWRW",
 		"tapes": [
-			"LLLD",
-			"WWWR"
+			"LLUURR",
+			"WLLLD"
 		]
 	}
 }

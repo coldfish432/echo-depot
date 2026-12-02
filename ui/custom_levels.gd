@@ -60,7 +60,7 @@ func _row(l: LevelData) -> Control:
 	var name := l.title if l.title != "" else tr("未命名关卡")
 	info.add_child(UI.label(name, 26, UI.TEXT, 700))
 	var meta := "%d×%d" % [l.width, l.height]
-	meta += "   " + (tr("经典推箱子") if l.echoes == 0 else tr("回声 ×%d") % l.echoes + "  " + tr("录像 %d") % l.tape)
+	meta += "   " + (tr("经典推箱子") if l.echoes == 0 else tr("回声 ×%d") % l.echoes)
 	if l.author != "":
 		meta += "   " + l.author
 	info.add_child(UI.label(meta, 18, UI.DIM))

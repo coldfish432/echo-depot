@@ -1,6 +1,6 @@
 class_name TapeBar
 extends Control
-## 录像带：每个回声一行，L 格。录制中的格子逐个点亮；回放时光标指示读到第几格。
+## 录像带：每个回声一行。录像不限长：格数随录制增长，太多时格子缩小，再多就滚动跟随光标。
 
 var session: PlaySession
 var dead := false
@@ -8,6 +8,8 @@ var _t := 0.0
 const SLOT := 40.0
 const GAP := 6.0
 const LABEL_W := 120.0
+const MIN_SLOTS := 8
+const MIN_SLOT := 22.0
 
 
 func bind(s: PlaySession) -> void:
@@ -21,7 +23,7 @@ func _resize() -> void:
 		custom_minimum_size = Vector2.ZERO
 		return
 	var rows := session.level.echoes
-	custom_minimum_size = Vector2(LABEL_W + session.level.tape * (SLOT + GAP), rows * (SLOT + GAP) - GAP)
+	custom_minimum_size = Vector2(LABEL_W + MIN_SLOTS * (SLOT + GAP), rows * (SLOT + GAP) - GAP)
 
 
 func _process(delta: float) -> void:
@@ -32,9 +34,21 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	if session == null or session.level.echoes == 0:
 		return
-	var L := session.level.tape
+	# 格数：最长的录像，或者正在录的这段再加一格空位
+	var L := MIN_SLOTS
+	for tp in session.tapes:
+		L = maxi(L, (tp as PackedInt32Array).size())
+	if session.phase == PlaySession.Phase.RECORD:
+		L = maxi(L, session.inputs.size() + 1)
+	var avail := maxf(size.x - LABEL_W, MIN_SLOT)
+	var slot := clampf(avail / L - GAP, MIN_SLOT, SLOT)
+	var step := slot + GAP
+	var shown := mini(L, int((avail + GAP) / step))
+	# 放不下时滚动，保证光标（录制位置 / 回放进度）在视野里
+	var focus := session.inputs.size() if session.phase == PlaySession.Phase.RECORD else session.beats()
+	var first := clampi(focus - shown + 2, 0, maxi(L - shown, 0))
 	var f := UI.font(700)
-	var total_w := LABEL_W + L * (SLOT + GAP) - GAP
+	var total_w := LABEL_W + shown * step - GAP
 	var x0 := (size.x - total_w) * 0.5
 	for k in session.level.echoes:
 		var y := k * (SLOT + GAP)
@@ -55,8 +69,8 @@ func _draw() -> void:
 			var blink := 0.5 + 0.5 * sin(_t * 6.0)
 			draw_circle(Vector2(x0 + LABEL_W - 18, y + SLOT * 0.5), 6, Color(UI.DANGER, blink))
 		var cursor := session.beats() if (recorded and session.phase == PlaySession.Phase.PLAY) or (recorded and k + 1 < session.recording) else -1
-		for i in L:
-			var r := Rect2(Vector2(x0 + LABEL_W + i * (SLOT + GAP), y), Vector2(SLOT, SLOT))
+		for i in range(first, first + shown):
+			var r := Rect2(Vector2(x0 + LABEL_W + (i - first) * step, y + (SLOT - slot) * 0.5), Vector2(slot, slot))
 			var bg := UI.PANEL2
 			var border := UI.LINE
 			if i < tape.size():
@@ -72,16 +86,16 @@ func _draw() -> void:
 			var sb := UI.box(bg, 6, border, 2, 0)
 			draw_style_box(sb, r)
 			if i < tape.size():
-				_draw_action(r.get_center(), tape[i], Color(col.lightened(0.3), 0.95 if i >= cursor else 0.45))
+				_draw_action(r.get_center(), tape[i], Color(col.lightened(0.3), 0.95 if i >= cursor else 0.45), slot / SLOT)
 			elif recorded:
 				draw_circle(r.get_center(), 2.5, Color(UI.FAINT, 0.6))
 
 
-func _draw_action(c: Vector2, a: int, col: Color) -> void:
+func _draw_action(c: Vector2, a: int, col: Color, k := 1.0) -> void:
 	if a == Rules.W:
-		draw_circle(c, 4.0, col)
+		draw_circle(c, 4.0 * k, col)
 		return
 	var d := Vector2(Board.DIRS[a - 1])
 	var n := Vector2(-d.y, d.x)
-	var tip := c + d * 11.0
-	draw_colored_polygon(PackedVector2Array([tip, c - d * 6.0 + n * 9.0, c - d * 6.0 - n * 9.0]), col)
+	var tip := c + d * 11.0 * k
+	draw_colored_polygon(PackedVector2Array([tip, c - d * 6.0 * k + n * 9.0 * k, c - d * 6.0 * k - n * 9.0 * k]), col)

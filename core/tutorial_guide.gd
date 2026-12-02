@@ -21,8 +21,7 @@ func _init(l: LevelData) -> void:
 		var tp: PackedInt32Array = _tapes[k]
 		for a in tp:
 			ops.append({"op": Op.INPUT, "action": a, "phase": k + 1})
-		if tp.size() < l.tape:
-			ops.append({"op": Op.REWIND, "action": -1, "phase": k + 1})
+		ops.append({"op": Op.REWIND, "action": -1, "phase": k + 1})
 	for a in _player:
 		ops.append({"op": Op.INPUT, "action": a, "phase": 0})
 
@@ -42,9 +41,7 @@ func progress(s: PlaySession) -> Dictionary:
 	for k in s.tapes.size():
 		if k >= _tapes.size() or s.tapes[k] != _tapes[k]:
 			return {"index": index, "off": true}
-		index += (_tapes[k] as PackedInt32Array).size()
-		if (_tapes[k] as PackedInt32Array).size() < level.tape:
-			index += 1
+		index += (_tapes[k] as PackedInt32Array).size() + 1
 	var script: PackedInt32Array = _player if s.phase == PlaySession.Phase.PLAY else (_tapes[s.recording - 1] if s.recording - 1 < _tapes.size() else PackedInt32Array())
 	if not _is_prefix(s.inputs, script):
 		return {"index": index, "off": true}

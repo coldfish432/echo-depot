@@ -47,16 +47,8 @@ func echo_count_present() -> int:
 	return Rules.actor_count(state) - 1
 
 
-func tape_length() -> int:
-	return level.tape
-
-
 func beats() -> int:
 	return state[Rules.T]
-
-
-func tape_full() -> bool:
-	return phase == Phase.RECORD and inputs.size() >= level.tape
 
 
 func can_rewind() -> bool:
@@ -100,7 +92,7 @@ func _restore(snap: Dictionary) -> void:
 	won = snap["won"]
 
 
-## 玩家执行一个动作（0=等待，1–4=上下左右）。返回本拍事件；录满会自动倒带（事件里带 rewind）。
+## 玩家执行一个动作（0=等待，1–4=上下左右）。返回本拍事件。录像不限长，按 Tab 才结束录制。
 func apply(action: int) -> Array:
 	if won:
 		return []
@@ -113,9 +105,6 @@ func apply(action: int) -> Array:
 	if Rules.is_won(board, state):
 		won = true
 		events.append({"kind": "won"})
-	elif tape_full():
-		_do_rewind()
-		events.append({"kind": "rewind", "auto": true})
 	changed.emit()
 	return events
 
@@ -191,7 +180,7 @@ func solution() -> Dictionary:
 func solver_query() -> Dictionary:
 	if won:
 		return {}
-	var q := {"echoes": level.echoes, "tape": level.tape}
+	var q := {"echoes": level.echoes}
 	if phase == Phase.PLAY:
 		var closed: Array = []
 		for t in tapes:

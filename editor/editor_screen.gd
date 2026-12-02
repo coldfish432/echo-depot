@@ -25,7 +25,6 @@ var board: BoardView
 var _name_edit: LineEdit
 var _author_edit: LineEdit
 var _echo_opt: OptionButton
-var _tape_spin: SpinBox
 var _w_spin: SpinBox
 var _h_spin: SpinBox
 var _issues_box: VBoxContainer
@@ -92,7 +91,6 @@ static func _default_level() -> LevelData:
 	l.boxes = [Vector2i(4, 3)]
 	l.set_tile(Vector2i(6, 3), LevelData.Tile.GOAL)
 	l.echoes = 1
-	l.tape = 8
 	l.author = ""
 	return l
 
@@ -211,14 +209,6 @@ func _build() -> void:
 		level.echoes = i
 		_changed())
 	side.add_child(_prop_row("回声数", _echo_opt))
-	_tape_spin = _spin(LevelData.MIN_TAPE, LevelData.MAX_TAPE)
-	_tape_spin.value_changed.connect(func(v):
-		if _suppress_ui:
-			return
-		_push_undo()
-		level.tape = int(v)
-		_changed())
-	side.add_child(_prop_row("录像带长度", _tape_spin))
 	_w_spin = _spin(LevelData.MIN_SIZE, LevelData.MAX_SIZE)
 	_h_spin = _spin(LevelData.MIN_SIZE, LevelData.MAX_SIZE)
 	var sz := UI.hbox(8)
@@ -275,7 +265,7 @@ func _build() -> void:
 	mech.add_child(_gen_gate)
 	side.add_child(_prop_row("机关", mech))
 	_btn_gen = UI.button("按当前尺寸生成", false)
-	_btn_gen.tooltip_text = tr("使用当前的尺寸、回声数和录像带长度")
+	_btn_gen.tooltip_text = tr("使用当前的尺寸和回声数")
 	_btn_gen.pressed.connect(_generate)
 	side.add_child(_btn_gen)
 
@@ -310,8 +300,6 @@ func _sync_props() -> void:
 	_name_edit.text = level.title
 	_author_edit.text = level.author
 	_echo_opt.selected = level.echoes
-	_tape_spin.value = level.tape
-	_tape_spin.editable = level.echoes > 0
 	_w_spin.value = level.width
 	_h_spin.value = level.height
 	_suppress_ui = false
@@ -602,7 +590,6 @@ func _resize(w: int, h: int) -> void:
 	nl.title = level.title
 	nl.author = level.author
 	nl.echoes = level.echoes
-	nl.tape = level.tape
 	nl.id = level.id
 	level = nl
 	_changed()
@@ -653,7 +640,7 @@ func _generate() -> void:
 	var spec := {
 		"w": clampi(level.width - 2, 3, 8), "h": clampi(level.height - 2, 3, 8),
 		"boxes": int(_gen_boxes.value), "pits": 1 if _gen_pit.button_pressed else 0,
-		"gates": 1 if _gen_gate.button_pressed else 0, "echoes": level.echoes, "tape": level.tape,
+		"gates": 1 if _gen_gate.button_pressed else 0, "echoes": level.echoes,
 		"plates_per_color": 2 if level.echoes >= 2 and _gen_gate.button_pressed else 1,
 		"min_beats": 6, "min_coop": 1 if level.echoes > 0 else 0, "min_ratio": 0.5 if level.echoes > 0 else 0.0,
 	}

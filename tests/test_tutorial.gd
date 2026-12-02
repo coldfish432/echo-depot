@@ -10,7 +10,6 @@ func test_first_level_is_tutorial() -> void:
 	var l := _tutorial()
 	check(l.tutorial, "c1_01 is the tutorial")
 	check(str(l.solution["player"]).contains("W"), "teaches waiting with Space")
-	check((l.solution["tapes"][0] as String).length() < l.tape, "tape has room so the player must press Tab")
 
 
 func test_guide_follows_solution_to_the_end() -> void:

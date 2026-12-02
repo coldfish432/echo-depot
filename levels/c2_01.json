@@ -2,10 +2,8 @@
 	"format": 1,
 	"id": "c2_01",
 	"title": "两只箱子",
-	"title_en": "Two Crates",
 	"author": "Echo Depot",
 	"echoes": 1,
-	"tape": 8,
 	"rows": [
 		"######",
 		"#---.#",
@@ -15,12 +13,13 @@
 		"##-$.#",
 		"######"
 	],
-	"par": 10,
+	"par": 9,
 	"verified": true,
+	"title_en": "Two Crates",
 	"solution": {
-		"player": "WDLLUUDDDR",
+		"player": "UULLLWWRR",
 		"tapes": [
-			"UULLLWRR"
+			"DLLUUDDDR"
 		]
 	}
 }

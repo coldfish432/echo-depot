@@ -80,8 +80,7 @@ func _run() -> void:
 	var names := {"W": "wait", "U": "move_up", "D": "move_down", "L": "move_left", "R": "move_right"}
 	for ch in l1.solution["tapes"][0]:
 		await _press(names[ch])
-	if l1.solution["tapes"][0].length() < l1.tape:
-		await _press("rewind")
+	await _press("rewind")
 	await _wait(30)
 	for ch in l1.solution["player"]:
 		await _press(names[ch])

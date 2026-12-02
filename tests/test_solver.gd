@@ -49,10 +49,11 @@ func test_matches_js_reference() -> void:
 	var data: Array = JSON.parse_string(f.get_as_text())
 	var mismatches := 0
 	for item in data:
-		var l := level(item["rows"], 1, int(item["tape"]))
+		# 参考数据是按固定录像长度算的，这里传同样的上限做对照
+		var l := level(item["rows"], 1)
 		var b := Board.new(l)
 		var solo := Solver.new().solve(b, {"echoes": 0})
-		var echo := Solver.new().solve(b)
+		var echo := Solver.new().solve(b, {"tape": int(item["tape"])})
 		var solo_ok: bool = solo["status"] == "solved"
 		var beats: int = echo["beats"] if echo["status"] == "solved" else -1
 		if solo_ok != bool(item["solo"]) or beats != int(item["echo_beats"]):
@@ -65,20 +66,21 @@ func test_matches_js_reference() -> void:
 
 
 func test_two_echoes_required() -> void:
-	var l := level(TWO_ECHO_ROWS, 2, 4)
+	var l := level(TWO_ECHO_ROWS, 2)
 	var b := Board.new(l)
 	eq(Solver.new().solve(b, {"echoes": 1})["status"], "unsolvable", "one echo is not enough")
 	var r := Solver.new().solve(b)
 	eq(r["status"], "solved")
-	eq(r["beats"], 6)
+	eq(r["beats"], 5, "tapes are unlimited")
+	eq(Solver.new().solve(b, {"tape": 4})["beats"], 6, "optional tape cap still works")
 	check(_replay_ok(b, r), "two-echo solution replays")
 
 
 func test_fixed_tape_prefix() -> void:
-	var l := level(TWO_ECHO_ROWS, 2, 4)
+	var l := level(TWO_ECHO_ROWS, 2)
 	var b := Board.new(l)
 	# 回声 1 已经录了 "W"（先等一拍）：最优解多一拍，且录像开头保留
-	var r := Solver.new().solve(b, {"tape_prefix": [PackedInt32Array([0])]})
+	var r := Solver.new().solve(b, {"tape_prefix": [PackedInt32Array([0])], "tape": 4})
 	eq(r["status"], "solved")
 	eq(r["beats"], 7)
 	eq(r["tapes"][0][0], 0, "prefix kept")
@@ -88,7 +90,7 @@ func test_fixed_tape_prefix() -> void:
 
 
 func test_from_mid_state() -> void:
-	var l := level(TWO_ECHO_ROWS, 2, 4)
+	var l := level(TWO_ECHO_ROWS, 2)
 	var b := Board.new(l)
 	var tapes := [LevelData.actions_from_string("LLL"), LevelData.actions_from_string("RRR")]
 	var s := Rules.make_initial(b, 3)
@@ -103,7 +105,6 @@ func test_cancel() -> void:
 	var l := LevelData.create_empty(10, 10)
 	l.player = Vector2i(1, 1)
 	l.echoes = 1
-	l.tape = 12
 	for p in [Vector2i(3, 3), Vector2i(5, 5), Vector2i(6, 3)]:
 		l.boxes.append(p)
 	for p in [Vector2i(8, 8), Vector2i(8, 7), Vector2i(7, 8)]:

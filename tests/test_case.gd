@@ -18,10 +18,9 @@ func eq(actual, expected, msg: String = "") -> bool:
 	return true
 
 
-static func level(rows: Array, echoes: int = 1, tape: int = 8) -> LevelData:
+static func level(rows: Array, echoes: int = 1) -> LevelData:
 	var l := LevelData.from_rows(PackedStringArray(rows))
 	l.echoes = echoes
-	l.tape = tape
 	return l
 
 

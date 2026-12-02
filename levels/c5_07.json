@@ -2,10 +2,8 @@
 	"format": 1,
 	"id": "c5_07",
 	"title": "回响",
-	"title_en": "Reverberation",
 	"author": "Echo Depot",
 	"echoes": 2,
-	"tape": 4,
 	"rows": [
 		"######",
 		"##.A-#",
@@ -14,13 +12,14 @@
 		"#aa-^#",
 		"######"
 	],
-	"par": 23,
+	"par": 15,
 	"verified": true,
+	"title_en": "Reverberation",
 	"solution": {
-		"player": "DDRRUUURDDDLLLURDRUURUL",
+		"player": "WWWWWDDWURDLWWW",
 		"tapes": [
-			"WDDR",
-			"WWDD"
+			"DDRRUUURDDLURUL",
+			"WWWWDDRWRUDL"
 		]
 	}
 }
