@@ -1,0 +1,22 @@
+{
+	"format": 1,
+	"id": "c2_00",
+	"title": "跳坑填平",
+	"title_en": "Jump to Fill",
+	"author": "Echo Depot",
+	"echoes": 1,
+	"rows": [
+		"########",
+		"#@-^-$.#",
+		"########"
+	],
+	"par": 5,
+	"verified": true,
+	"solution": {
+		"player": "WRRRR",
+		"tapes": [
+			"RR"
+		]
+	},
+	"tutorial": true
+}

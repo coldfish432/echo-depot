@@ -8,7 +8,7 @@
 前五章每关最多两种元素，元素不早于它的章节出现，每关都带本章的新元素；
 第六章是挑战：三种以上元素，关卡更多，优先大地图。
 每章先放只含本章元素的关，再放组合关；组内按难度（最少拍数 + 搜索状态数）均匀取分位并排序。
-第一章保留现有的六关（1-1 是教学关）。塌陷区先教推箱填坑，约一半的关最优解要让回声跳坑。最终由 tests/test_project.gd 再验证一遍。
+第一章保留现有的六关（1-1 是教学关）。第 2–5 章的第一关是手做的教学关（cN_00.json），保留不动、放在最前。塌陷区先教推箱填坑，约一半的关最优解要让回声跳坑。最终由 tests/test_project.gd 再验证一遍。
 """
 import glob
 import json
@@ -102,7 +102,8 @@ def main():
         usable[chapter_of(r["elements"])].append(r)
 
     for f in glob.glob(os.path.join(out_dir, "c*_*.json")):
-        os.remove(f)
+        if not f.endswith("_00.json"):
+            os.remove(f)
     chapters_json = []
     for ci, ch in enumerate(CHAPTERS):
         if ci == 0:
@@ -153,6 +154,9 @@ def main():
                 fh.write("\n")
             files.append(fn)
             print(f"{lid} {'+'.join(r['elements']) or '-':18s} jump={r.get('jumps', 0)} {r['w']}x{r['h']} par={r['beats']:2d} states={r['states']:6d} coop={r['coop']} from {os.path.basename(r['file'])}")
+        tut = ch["id"] + "_00.json"
+        if os.path.exists(os.path.join(out_dir, tut)):
+            files.insert(0, tut)
         entry = {"id": ch["id"], "title": ch["title"], "title_en": ch["title_en"], "levels": files}
         if ch.get("challenge"):
             entry["challenge"] = True

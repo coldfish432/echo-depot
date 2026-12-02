@@ -90,6 +90,19 @@ func setup(params: Dictionary) -> void:
 	_update_guide()
 	if params.get("replay", false):
 		start_replay.call_deferred()
+	elif ELEMENT_CARDS.has(level.id):
+		_show_element_card.call_deferred()
+
+
+## 教学关开始前，用文字讲清本章的新元素
+func _show_element_card() -> void:
+	var card: Array = ELEMENT_CARDS[level.id]
+	var m := Modal._make(self, tr(card[0]), 680)
+	for line in card[1]:
+		var l := UI.label(tr(line), 22, UI.DIM)
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		m._body.add_child(l)
+	m._buttons([["开始", m.close, true]])
 
 
 func _exit_tree() -> void:
@@ -333,6 +346,59 @@ func _maybe_tips() -> void:
 
 const KEY_NAMES := {Rules.U: ["W", "↑"], Rules.D: ["S", "↓"], Rules.L: ["A", "←"], Rules.R: ["D", "→"]}
 
+## 各章教学关开始前的元素说明卡：[标题, [每一行]]
+const ELEMENT_CARDS := {
+	"c2_00": ["坑", [
+		"坑会挡住去路：正式回放时，你走不进坑。",
+		"把箱子推进坑，或者让回声照着录像走进去，坑就被填平，之后人和箱子都能从上面过。",
+		"录制时你自己走进坑，会跳下去：这段录像到此为止，自动倒带。",
+	]],
+	"c3_00": ["闸门与压力板", [
+		"闸门平时关着，人和箱子都过不去。",
+		"同色的压力板全部被人或箱子压住时，闸门打开；压力板上的人离开，闸门就关上（门里站着人时不会关）。",
+		"录制时撞上关着的闸门也会被录下来：回放时门开着，回声就会走过去。",
+	]],
+	"c4_00": ["多只箱子", [
+		"关里有几个终点，就要把几只箱子都推上去才算通关。",
+		"你和回声可以分头行动：同一拍里各推一只箱子。",
+	]],
+	"c5_00": ["两个回声", [
+		"这一章要录两段录像，回放时两个过去的你一起重演。",
+		"每一拍先动你，再动后录的回声，最后动最早录的回声。",
+		"有的闸门要两块压力板同时有人踩：两个回声各踩一块，或者你也去踩一块。",
+	]],
+}
+
+## 各章教学关在关键步骤上的提示（键 = 引导操作序列里的第几步，见 TutorialGuide.ops）；其余步骤用通用提示
+const TEACH := {
+	"c2_00": {
+		0: "录制中：朝坑走过去",
+		1: "走进坑里：录制时跳坑，这段录像就到此为止",
+		2: "倒带了！等一拍，过去的你会跳进坑里把它填平",
+		3: "坑填平了，可以从上面走过去",
+		6: "把箱子推进终点",
+	},
+	"c3_00": {
+		0: "录制中：朝闸门走过去",
+		1: "闸门关着，撞上去也照样录下来",
+		4: "倒带了！这次你去踩压力板",
+		5: "踩住压力板，闸门就会打开",
+		6: "等一拍：过去的你穿过闸门，把箱子推进终点",
+	},
+	"c4_00": {
+		0: "录制中：先去推右边的箱子",
+		4: "倒带了！过去的你推右边，你去推左边",
+		6: "两只箱子都进了终点才算通关",
+	},
+	"c5_00": {
+		0: "录制第一段：朝闸门走过去",
+		4: "第二段录像：去踩左边的压力板",
+		7: "两个回声都在重演，先等一拍",
+		8: "踩住下面的压力板：两块板都有人踩，闸门才会开",
+		9: "等一拍：第一个回声穿过闸门推箱子",
+	},
+}
+
 
 func _update_guide() -> void:
 	if _guide == null:
@@ -367,6 +433,9 @@ func _update_guide() -> void:
 		text = tr("按空格原地等一拍，让过去的你先走")
 	elif is_last:
 		text = tr("最后一步：和过去的自己一起把箱子推进终点")
+	var teach: Dictionary = TEACH.get(level.id, {})
+	if teach.has(p["index"]):
+		text = tr(teach[p["index"]])
 	_prompt.show_prompt(text, keys)
 	board_view.guide = _guide.ghosts(session)
 

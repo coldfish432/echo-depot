@@ -1,0 +1,24 @@
+{
+	"format": 1,
+	"id": "c5_00",
+	"title": "两块板",
+	"title_en": "Two Plates",
+	"author": "Echo Depot",
+	"echoes": 2,
+	"rows": [
+		"#########",
+		"#a-@-A$.#",
+		"###a#####",
+		"#########"
+	],
+	"par": 3,
+	"verified": true,
+	"solution": {
+		"player": "WDW",
+		"tapes": [
+			"RRR",
+			"LL"
+		]
+	},
+	"tutorial": true
+}

@@ -101,6 +101,38 @@ static func elements(l: LevelData) -> Array:
 
 ## 章节顺序：昨日之我 → 塌陷区（坑）→ 闸门 → 搬运队（多箱）→ 双重回声 → 挑战。
 ## 前五章每关最多两种元素，元素不能早于它的章节出现；第六章每关三种以上元素。
+func test_each_chapter_starts_with_a_tutorial() -> void:
+	# 第 1–5 章的第一关是教学关，教本章的新内容；引导提示的步骤号都在操作序列里
+	const NEW := ["", "pit", "gate", "multi", "echo2"]
+	const GameScreen := preload("res://ui/game_screen.gd")
+	var chs := _chapters()
+	for ci in 5:
+		var first: String = (chs[ci]["levels"] as Array)[0]
+		var l := LevelData.from_json(FileAccess.get_file_as_string("res://levels/" + first))
+		check(l.tutorial, "chapter %d starts with a tutorial (%s)" % [ci + 1, l.id])
+		if NEW[ci] != "":
+			check(NEW[ci] in elements(l), "%s teaches %s" % [l.id, NEW[ci]])
+			check(GameScreen.TEACH.has(l.id), "%s has step prompts" % l.id)
+			check(GameScreen.ELEMENT_CARDS.has(l.id), "%s explains its element in words" % l.id)
+		var g := TutorialGuide.new(l)
+		# 照引导一步步做，能通关、不会走偏
+		var s := PlaySession.new(l)
+		for i in 200:
+			var op := g.next_op(s)
+			if op.is_empty():
+				break
+			if op["op"] == TutorialGuide.Op.REWIND:
+				s.rewind()
+			else:
+				s.apply(op["action"])
+		check(s.won, "%s: following the guide wins" % l.id)
+		for k in GameScreen.TEACH.get(l.id, {}):
+			check(int(k) < g.ops.size(), "%s prompt step %d exists" % [l.id, k])
+	for ci in range(5, chs.size()):
+		for file in chs[ci]["levels"]:
+			check(not LevelData.from_json(FileAccess.get_file_as_string("res://levels/" + file)).tutorial, "no tutorial in the challenge chapter")
+
+
 func test_chapter_element_rules() -> void:
 	const INTRO := {"pit": 1, "gate": 2, "multi": 3, "echo2": 4}
 	var chs := _chapters()

@@ -1,0 +1,23 @@
+{
+	"format": 1,
+	"id": "c4_00",
+	"title": "分头推",
+	"title_en": "Split Up",
+	"author": "Echo Depot",
+	"echoes": 1,
+	"rows": [
+		"#########",
+		"#.-$-$-.#",
+		"####@####",
+		"#########"
+	],
+	"par": 3,
+	"verified": true,
+	"solution": {
+		"player": "ULL",
+		"tapes": [
+			"URR"
+		]
+	},
+	"tutorial": true
+}

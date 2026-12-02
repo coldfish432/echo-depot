@@ -1,0 +1,22 @@
+{
+	"format": 1,
+	"id": "c3_00",
+	"title": "踩板开门",
+	"title_en": "Plate Opens the Gate",
+	"author": "Echo Depot",
+	"echoes": 1,
+	"rows": [
+		"#########",
+		"#a-@-A$.#",
+		"#########"
+	],
+	"par": 3,
+	"verified": true,
+	"solution": {
+		"player": "LLW",
+		"tapes": [
+			"RRR"
+		]
+	},
+	"tutorial": true
+}

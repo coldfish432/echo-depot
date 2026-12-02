@@ -18,6 +18,7 @@
 			"title": "塌陷区",
 			"title_en": "Sinkholes",
 			"levels": [
+				"c2_00.json",
 				"c2_01.json",
 				"c2_02.json",
 				"c2_03.json",
@@ -32,6 +33,7 @@
 			"title": "闸门",
 			"title_en": "Gatehouse",
 			"levels": [
+				"c3_00.json",
 				"c3_01.json",
 				"c3_02.json",
 				"c3_03.json",
@@ -47,6 +49,7 @@
 			"title": "搬运队",
 			"title_en": "Moving Crew",
 			"levels": [
+				"c4_00.json",
 				"c4_01.json",
 				"c4_02.json",
 				"c4_03.json",
@@ -62,6 +65,7 @@
 			"title": "双重回声",
 			"title_en": "Double Echo",
 			"levels": [
+				"c5_00.json",
 				"c5_01.json",
 				"c5_02.json",
 				"c5_03.json",
