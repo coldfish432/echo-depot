@@ -75,20 +75,23 @@ func chapter_stars(i: int) -> int:
 	return k
 
 
+## 挑战章一开始就全部开放（章节和关卡都不锁）
 func is_chapter_unlocked(i: int) -> bool:
-	if i <= 0:
+	if i <= 0 or chapters[i].get("challenge", false):
 		return true
 	var prev: Array = chapters[i - 1]["levels"]
 	return chapter_done_count(i - 1) >= mini(CHAPTER_UNLOCK, prev.size())
 
 
-## 章节已解锁，且关号 ≤ 本章已通关数 + 1（总有两关可选，卡住一关可以先跳过）
+## 章节已解锁，且关号 ≤ 本章已通关数 + 1（总有两关可选，卡住一关可以先跳过）；挑战章不锁
 func is_level_unlocked(id: String) -> bool:
 	var ci := chapter_index_of(id)
 	if ci < 0:
 		return true
 	if not is_chapter_unlocked(ci):
 		return false
+	if chapters[ci].get("challenge", false):
+		return true
 	var ls: Array = chapters[ci]["levels"]
 	var done := chapter_done_count(ci)
 	for i in ls.size():

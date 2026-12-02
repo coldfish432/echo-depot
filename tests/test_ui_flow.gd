@@ -80,6 +80,9 @@ func test_full_flow() -> void:
 	eq(levels.is_level_unlocked("c1_02"), true, "two levels open at once")
 	eq(levels.is_level_unlocked("c1_03"), false)
 	eq(levels.is_chapter_unlocked(1), false)
+	eq(levels.is_chapter_unlocked(5), true, "challenge chapter is open from the start")
+	for l in levels.chapters[5]["levels"]:
+		eq(levels.is_level_unlocked(l.id), true, "every challenge level is open " + l.id)
 	# 选关页的缩略图只是展示，不能拦截鼠标（否则悬停会画出编辑器的选格框）
 	var thumbs: Array = nav.current.find_children("*", "BoardView", true, false)
 	check(thumbs.size() > 0, "level tiles have thumbnails")
