@@ -134,6 +134,8 @@ func _build() -> void:
 	_btn_hint = UI.icon_button(tr("提示") + "  H", tr("显示下一步（本次最多 2 星）"), 120)
 	_btn_hint.pressed.connect(_request_hint)
 	top.add_child(_btn_hint)
+	for b in [menu, _btn_rewind, _btn_undo, _btn_redo, _btn_restart, _btn_hint]:
+		b.focus_mode = Control.FOCUS_NONE
 
 	board_view = BoardView.new()
 	board_view.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -317,7 +319,9 @@ func _maybe_tips() -> void:
 
 # ---------------------------------------------------------------- 输入
 
-func _unhandled_input(event: InputEvent) -> void:
+## 游戏操作在界面处理之前截获：否则 Tab 会被当成"切换焦点"、空格会触发刚点过的按钮。
+## 暂停 / 结算面板打开时只处理 Esc，其余交给界面（面板里可以用键盘、手柄切换按钮）。
+func _input(event: InputEvent) -> void:
 	if event.is_echo():
 		return
 	if event.is_action_pressed("pause"):
@@ -330,7 +334,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_leave()
 		else:
 			_toggle_pause()
-		accept_event()
+		get_viewport().set_input_as_handled()
 		return
 	if _overlay.visible or _replaying:
 		return
@@ -341,7 +345,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_held = d + 1
 			_held_time = 0.0
 			_repeat_acc = 0.0
-			accept_event()
+			get_viewport().set_input_as_handled()
 			return
 		if event.is_action_released(act) and _held == d + 1:
 			_held = -1
@@ -363,7 +367,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		board_view.preview_paths = []
 	else:
 		return
-	accept_event()
+	get_viewport().set_input_as_handled()
 
 
 func _on_cell_clicked(c: Vector2i, button: int) -> void:

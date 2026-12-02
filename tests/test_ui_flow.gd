@@ -26,6 +26,14 @@ func _goto(name: String, params := {}) -> bool:
 	return await _until(func(): return nav.current_name == name and not nav._busy)
 
 
+func _key(code: Key) -> InputEventKey:
+	var e := InputEventKey.new()
+	e.keycode = code
+	e.physical_keycode = code
+	e.pressed = true
+	return e
+
+
 func _setup() -> void:
 	tree = Engine.get_main_loop()
 	nav = tree.root.get_node("Nav")
@@ -94,12 +102,26 @@ func test_full_flow() -> void:
 	var ev := InputEventAction.new()
 	ev.action = "move_right"
 	ev.pressed = true
-	g._unhandled_input(ev)
+	g._input(ev)
 	eq(g._queue.size(), 0, "input ignored while paused")
 	g._toggle_pause()
-	g._unhandled_input(ev)
+	g._input(ev)
 	eq(g._queue.size(), 1, "input accepted after resume")
 	g._queue.clear()
+
+	# 真实按键走完整输入管线：Tab 要倒带而不是切换按钮焦点；点过按钮后空格仍是"等待"
+	g.session.restart()
+	tree.root.push_input(_key(KEY_RIGHT))
+	await _frames(3)
+	eq(g.session.inputs.size(), 1, "arrow key reaches the game")
+	g._btn_undo.grab_focus()
+	tree.root.push_input(_key(KEY_TAB))
+	await _frames(3)
+	eq(g.session.phase, PlaySession.Phase.PLAY, "Tab rewinds even with a button focused")
+	g._btn_restart.grab_focus()
+	tree.root.push_input(_key(KEY_SPACE))
+	await _frames(3)
+	eq(g.session.beats(), 1, "Space waits instead of pressing the focused button")
 	g._undo()
 	eq(g.session.inputs.size(), 0, "undo")
 
