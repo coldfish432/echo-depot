@@ -81,6 +81,11 @@ func test_full_flow() -> void:
 	eq(levels.is_level_unlocked("c1_02"), true, "two levels open at once")
 	eq(levels.is_level_unlocked("c1_03"), false)
 	eq(levels.is_chapter_unlocked(1), false)
+	# 选关页的缩略图只是展示，不能拦截鼠标（否则悬停会画出编辑器的选格框）
+	var thumbs: Array = nav.current.find_children("*", "BoardView", true, false)
+	check(thumbs.size() > 0, "level tiles have thumbnails")
+	for t in thumbs:
+		eq(t.mouse_filter, Control.MOUSE_FILTER_IGNORE, "thumbnail ignores the mouse")
 
 	var l1: LevelData = levels.get_level("c1_01")
 	check(await _goto("game", {"level": l1, "mode": "chapter"}), "game screen")

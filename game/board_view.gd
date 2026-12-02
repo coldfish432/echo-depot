@@ -52,7 +52,8 @@ var _drag_button := 0
 
 
 func _ready() -> void:
-	mouse_filter = Control.MOUSE_FILTER_STOP
+	# 缩略图只是展示：不接收鼠标，不画悬停框
+	mouse_filter = Control.MOUSE_FILTER_IGNORE if thumbnail else Control.MOUSE_FILTER_STOP
 	resized.connect(_layout)
 	set_process(true)
 
@@ -297,7 +298,7 @@ func _draw() -> void:
 		_draw_actors()
 		_draw_hint()
 		_draw_win()
-	if editor_mode and level.in_bounds(hover_cell):
+	if editor_mode and not thumbnail and level.in_bounds(hover_cell):
 		var r := Rect2(cell_to_px(Vector2(hover_cell)), Vector2(cell, cell))
 		draw_rect(r.grow(-1), Color(1, 1, 1, 0.5), false, 2.0)
 	if sel_rect.size != Vector2i.ZERO:
