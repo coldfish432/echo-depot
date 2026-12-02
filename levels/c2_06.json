@@ -1,25 +1,24 @@
 {
 	"format": 1,
 	"id": "c2_06",
-	"title": "流水线",
+	"title": "深坑",
+	"title_en": "Deep Pit",
 	"author": "Echo Depot",
 	"echoes": 1,
 	"rows": [
 		"#######",
-		"#####.#",
-		"###---#",
-		"#-$$--#",
-		"#.@---#",
-		"##.$-##",
+		"#@--###",
+		"#.#$$-#",
+		"#-----#",
+		"#^---##",
 		"#######"
 	],
 	"par": 14,
 	"verified": true,
-	"title_en": "Assembly Line",
 	"solution": {
-		"player": "WWWWWLURRRDRUU",
+		"player": "WWWWWWWRRDRDLL",
 		"tapes": [
-			"RRUULDRDDLRULL"
+			"RRDDRRULDDLLLU"
 		]
 	}
 }

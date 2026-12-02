@@ -1,24 +1,25 @@
 {
 	"format": 1,
 	"id": "c4_04",
-	"title": "换岗",
+	"title": "夹道",
+	"title_en": "Narrow Pass",
 	"author": "Echo Depot",
 	"echoes": 1,
 	"rows": [
-		"#######",
-		"##----#",
-		"#-$^$A#",
-		"#@a-###",
-		"#.--###",
-		"#######"
+		"########",
+		"##---###",
+		"##$-.$@#",
+		"#---$--#",
+		"##----.#",
+		"##-###.#",
+		"########"
 	],
-	"par": 11,
+	"par": 15,
 	"verified": true,
-	"title_en": "Shift Change",
 	"solution": {
-		"player": "URURRRDLLDL",
+		"player": "LLDLLLRDRRRURDU",
 		"tapes": [
-			"WWWWWRUUDLD"
+			"LLULLDWWRDLDRRR"
 		]
 	}
 }

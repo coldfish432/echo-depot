@@ -2,6 +2,7 @@
 	"format": 1,
 	"id": "c1_03",
 	"title": "等一拍",
+	"title_en": "Wait a Beat",
 	"author": "Echo Depot",
 	"echoes": 1,
 	"rows": [
@@ -14,7 +15,6 @@
 	],
 	"par": 10,
 	"verified": true,
-	"title_en": "Wait a Beat",
 	"solution": {
 		"player": "WWRRUWDWWW",
 		"tapes": [

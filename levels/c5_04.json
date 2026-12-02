@@ -2,24 +2,24 @@
 	"format": 1,
 	"id": "c5_04",
 	"title": "接力",
+	"title_en": "Relay",
 	"author": "Echo Depot",
 	"echoes": 2,
 	"rows": [
-		"######",
-		"#.#a-#",
-		"#-#$@#",
-		"#A---#",
-		"#--#a#",
-		"######"
+		"#######",
+		"###--##",
+		"##--$-#",
+		"##---##",
+		"#@.#-##",
+		"#######"
 	],
-	"par": 8,
+	"par": 11,
 	"verified": true,
-	"title_en": "Relay",
 	"solution": {
-		"player": "WWDDWWWW",
+		"player": "WWRURRDWUWL",
 		"tapes": [
-			"WDLLDLUU",
-			"ULDU"
+			"WWWRUURUDLD",
+			"RUURURDRL"
 		]
 	}
 }

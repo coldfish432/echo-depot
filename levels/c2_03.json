@@ -1,25 +1,24 @@
 {
 	"format": 1,
 	"id": "c2_03",
-	"title": "交接",
+	"title": "取舍",
+	"title_en": "Trade-off",
 	"author": "Echo Depot",
 	"echoes": 1,
 	"rows": [
 		"#######",
-		"###.###",
-		"#--$###",
-		"#-$-#.#",
-		"#-@---#",
-		"#####-#",
+		"####.-#",
+		"#-$-$-#",
+		"#--#^@#",
+		"##----#",
 		"#######"
 	],
-	"par": 10,
+	"par": 9,
 	"verified": true,
-	"title_en": "Handoff",
 	"solution": {
-		"player": "LUURDLDRRR",
+		"player": "DLLLULURR",
 		"tapes": [
-			"WRUUDDRRDU"
+			"WWWUULDDU"
 		]
 	}
 }

@@ -2,24 +2,24 @@
 	"format": 1,
 	"id": "c5_02",
 	"title": "合奏",
+	"title_en": "Ensemble",
 	"author": "Echo Depot",
 	"echoes": 2,
 	"rows": [
-		"######",
-		"#.#a##",
-		"#A#-##",
-		"#$#-a#",
-		"#---@#",
-		"######"
+		"#######",
+		"##--###",
+		"##$-@.#",
+		"#----##",
+		"####-##",
+		"#######"
 	],
-	"par": 5,
+	"par": 6,
 	"verified": true,
-	"title_en": "Ensemble",
 	"solution": {
-		"player": "WWWUW",
+		"player": "DLLLRR",
 		"tapes": [
-			"LLLUU",
-			"ULUU"
+			"LULDRR",
+			"WWWDDU"
 		]
 	}
 }

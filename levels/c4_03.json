@@ -1,23 +1,25 @@
 {
 	"format": 1,
 	"id": "c4_03",
-	"title": "守门人",
+	"title": "交接",
+	"title_en": "Handoff",
 	"author": "Echo Depot",
 	"echoes": 1,
 	"rows": [
 		"########",
-		"#.-A---#",
-		"####-$-#",
-		"####a#@#",
+		"#--.####",
+		"##$--###",
+		"##-#-###",
+		"##-$-@.#",
+		"#.--$-##",
 		"########"
 	],
-	"par": 10,
+	"par": 12,
 	"verified": true,
-	"title_en": "Gatekeeper",
 	"solution": {
-		"player": "UULLDDUDWW",
+		"player": "LUULULLWWWWR",
 		"tapes": [
-			"WWWWULULLL"
+			"DLLLUUUDDRRR"
 		]
 	}
 }

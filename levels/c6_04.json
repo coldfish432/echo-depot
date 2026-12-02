@@ -1,0 +1,27 @@
+{
+	"format": 1,
+	"id": "c6_04",
+	"title": "连环锁",
+	"title_en": "Chain Lock",
+	"author": "Echo Depot",
+	"echoes": 2,
+	"rows": [
+		"#######",
+		"#-Aa-##",
+		"##$--.#",
+		"#--@-.#",
+		"#---$##",
+		"#-#---#",
+		"#a#---#",
+		"#######"
+	],
+	"par": 10,
+	"verified": true,
+	"solution": {
+		"player": "DLLDDUUURW",
+		"tapes": [
+			"WWUULWWDRR",
+			"WWWDDRULUR"
+		]
+	}
+}

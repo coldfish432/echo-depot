@@ -36,7 +36,7 @@ func _card(i: int) -> Button:
 	b.focus_mode = Control.FOCUS_ALL
 	b.disabled = not unlocked
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	var accent: Color = [UI.ECHO1, UI.PLAYER, Color("d98a5b"), UI.GATE_COLORS[1], UI.ECHO2][i % 5]
+	var accent: Color = [UI.ECHO1, Color("d98a5b"), UI.GATE_COLORS[1], UI.PLAYER, UI.ECHO2, UI.STAR][i % 6]
 	b.add_theme_stylebox_override("normal", UI.box(UI.PANEL, 16, UI.LINE, 1, 24))
 	b.add_theme_stylebox_override("hover", UI.box(UI.PANEL2, 16, accent, 2, 24))
 	b.add_theme_stylebox_override("focus", UI.box(Color(0, 0, 0, 0), 16, accent, 2, 24))
@@ -64,6 +64,9 @@ func _card(i: int) -> Button:
 	for l in levels:
 		echoes = maxi(echoes, l.echoes)
 	var chip := UI.label(tr("回声 ×%d") % echoes, 20, UI.ECHO2 if echoes > 1 else UI.ECHO1)
+	if ch.get("challenge", false):
+		chip.text = tr("挑战")
+		chip.add_theme_color_override("font_color", UI.STAR)
 	chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.add_child(chip)
 	var thumb := BoardView.new()

@@ -18,6 +18,12 @@ const SPECS := {
 	"c5_gate_two": {"w": [4, 5], "h": [4, 5], "boxes": 2, "gates": 1, "plates_per_color": 2, "echoes": 2, "min_beats": 8, "max_beats": 30, "min_coop": 2, "min_ratio": 0.5},
 	"c5_gate_pit": {"w": [4, 5], "h": [4, 5], "boxes": 1, "pits": 1, "gates": 1, "plates_per_color": 2, "echoes": 2, "min_beats": 8, "max_beats": 30, "min_coop": 2, "min_ratio": 0.5},
 	"c5_two": {"w": [4, 5], "h": [4, 4], "boxes": 2, "echoes": 2, "min_beats": 8, "max_beats": 28, "min_coop": 2, "min_ratio": 0.5},
+	"c5_pit": {"w": [4, 5], "h": [4, 5], "boxes": 1, "pits": 1, "echoes": 2, "min_beats": 6, "max_beats": 28, "min_coop": 2, "min_ratio": 0.5},
+	# 第六章挑战：三种以上元素（坑 / 闸门 / 多箱 / 双回声），地图更大
+	"c6_a": {"w": [6, 8], "h": [5, 6], "boxes": 2, "pits": 1, "gates": 1, "echoes": 1, "min_beats": 14, "max_beats": 50, "min_coop": 3, "min_ratio": 0.5},
+	"c6_b": {"w": [5, 7], "h": [5, 6], "boxes": 2, "gates": 1, "plates_per_color": 2, "echoes": 2, "min_beats": 10, "max_beats": 50, "min_coop": 3, "min_ratio": 0.5},
+	"c6_c": {"w": [6, 7], "h": [5, 6], "boxes": 1, "pits": 1, "gates": 1, "plates_per_color": 2, "echoes": 2, "min_beats": 10, "max_beats": 50, "min_coop": 3, "min_ratio": 0.5},
+	"c6_d": {"w": [6, 8], "h": [6, 7], "boxes": 3, "pits": 1, "gates": 1, "echoes": 1, "min_beats": 16, "max_beats": 60, "min_coop": 3, "min_ratio": 0.5},
 }
 
 

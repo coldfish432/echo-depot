@@ -1,25 +1,25 @@
 {
 	"format": 1,
 	"id": "c2_05",
-	"title": "三只箱子",
+	"title": "落差",
+	"title_en": "The Drop",
 	"author": "Echo Depot",
 	"echoes": 1,
 	"rows": [
 		"#######",
-		"#..-$@#",
-		"##-#$-#",
-		"##---.#",
-		"##-$-##",
-		"##-####",
+		"#####.#",
+		"#-----#",
+		"##-#--#",
+		"##$##-#",
+		"##^$-@#",
 		"#######"
 	],
-	"par": 11,
+	"par": 13,
 	"verified": true,
-	"title_en": "Three Crates",
 	"solution": {
-		"player": "WLDRDLDLLUU",
+		"player": "WWWLLLUUWWWWW",
 		"tapes": [
-			"LLLDDDDUURR"
+			"UUULLLLRRRDRU"
 		]
 	}
 }

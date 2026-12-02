@@ -1,24 +1,24 @@
 {
 	"format": 1,
 	"id": "c2_02",
-	"title": "分工",
+	"title": "垫脚石",
+	"title_en": "Stepping Stone",
 	"author": "Echo Depot",
 	"echoes": 1,
 	"rows": [
-		"#######",
-		"#@--###",
-		"##$.###",
-		"#---$.#",
-		"###-###",
-		"#######"
+		"######",
+		"##.-##",
+		"#--$-#",
+		"#@$-##",
+		"##^-##",
+		"######"
 	],
-	"par": 11,
+	"par": 8,
 	"verified": true,
-	"title_en": "Division of Labor",
 	"solution": {
-		"player": "RRDDLLWWWRW",
+		"player": "URURDRWL",
 		"tapes": [
-			"WWWWRDRDDUR"
+			"URDDRULU"
 		]
 	}
 }

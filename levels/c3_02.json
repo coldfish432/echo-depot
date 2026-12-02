@@ -1,24 +1,24 @@
 {
 	"format": 1,
 	"id": "c3_02",
-	"title": "垫脚石",
+	"title": "门后",
+	"title_en": "Behind the Gate",
 	"author": "Echo Depot",
 	"echoes": 1,
 	"rows": [
-		"######",
-		"#^-$.#",
-		"##$#-#",
-		"##-#-#",
-		"##-@-#",
-		"######"
+		"#######",
+		"###A-##",
+		"###-$##",
+		"#a---##",
+		"###-@.#",
+		"#######"
 	],
-	"par": 9,
+	"par": 8,
 	"verified": true,
-	"title_en": "Stepping Stone",
 	"solution": {
-		"player": "WWWWWLUUW",
+		"player": "WULUURDD",
 		"tapes": [
-			"RUUULLLRR"
+			"ULLLRRDR"
 		]
 	}
 }

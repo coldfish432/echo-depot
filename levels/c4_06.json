@@ -1,24 +1,24 @@
 {
 	"format": 1,
 	"id": "c4_06",
-	"title": "锁扣",
+	"title": "流水线",
+	"title_en": "Assembly Line",
 	"author": "Echo Depot",
 	"echoes": 1,
 	"rows": [
-		"########",
-		"##.###a#",
-		"#@$^---#",
-		"##A$--##",
-		"####--##",
-		"########"
+		"######",
+		"#a@.-#",
+		"#.-$-#",
+		"#A$--#",
+		"###--#",
+		"######"
 	],
-	"par": 17,
+	"par": 12,
 	"verified": true,
-	"title_en": "Latch",
 	"solution": {
-		"player": "WWWWWRDRRDRUWURUW",
+		"player": "DLDRUURRDLLW",
 		"tapes": [
-			"RRRRRUWWWWDLLLDLU"
+			"WLWRRRDDDLUU"
 		]
 	}
 }

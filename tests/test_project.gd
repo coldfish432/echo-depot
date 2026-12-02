@@ -71,3 +71,44 @@ func test_builtin_levels_need_every_echo_and_par_is_optimal() -> void:
 func _chapters() -> Array:
 	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://levels/chapters.json"))
 	return d["chapters"]
+
+
+## 关卡用到的元素：坑 / 闸门 / 多箱（两个以上目标）/ 双回声
+static func elements(l: LevelData) -> Array:
+	var b := Board.new(l)
+	var out: Array = []
+	if b.pits.size() > 0:
+		out.append("pit")
+	if b.gate_cells.size() > 0:
+		out.append("gate")
+	if b.goals.size() >= 2:
+		out.append("multi")
+	if l.echoes >= 2:
+		out.append("echo2")
+	return out
+
+
+## 章节顺序：昨日之我 → 塌陷区（坑）→ 闸门 → 搬运队（多箱）→ 双重回声 → 挑战。
+## 前五章每关最多两种元素，元素不能早于它的章节出现；第六章每关三种以上元素。
+func test_chapter_element_rules() -> void:
+	const INTRO := {"pit": 1, "gate": 2, "multi": 3, "echo2": 4}
+	var chs := _chapters()
+	eq(chs.size(), 6, "six chapters")
+	for ci in chs.size():
+		var ch: Dictionary = chs[ci]
+		var any_new := false
+		for file in ch["levels"]:
+			var l := LevelData.from_json(FileAccess.get_file_as_string("res://levels/" + file))
+			var el := elements(l)
+			if ci < 5:
+				check(el.size() <= 2, "%s: at most two elements, got %s" % [l.id, str(el)])
+				for e in el:
+					check(INTRO[e] <= ci, "%s: %s appears before its chapter" % [l.id, e])
+					if INTRO[e] == ci:
+						any_new = true
+			else:
+				check(el.size() >= 3, "%s: challenge needs three or more elements, got %s" % [l.id, str(el)])
+		if ci >= 1 and ci < 5:
+			check(any_new, "chapter %d uses its new element" % (ci + 1))
+	check(bool(chs[5].get("challenge", false)), "chapter 6 is the challenge")
+	check((chs[5]["levels"] as Array).size() > (chs[4]["levels"] as Array).size(), "challenge has more levels")

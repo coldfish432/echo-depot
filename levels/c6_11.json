@@ -1,0 +1,25 @@
+{
+	"format": 1,
+	"id": "c6_11",
+	"title": "全员出动",
+	"title_en": "All Hands",
+	"author": "Echo Depot",
+	"echoes": 1,
+	"rows": [
+		"########",
+		"#-##-@##",
+		"#-##$-##",
+		"#A-----#",
+		"#.$##$-#",
+		"#.-^a--#",
+		"########"
+	],
+	"par": 23,
+	"verified": true,
+	"solution": {
+		"player": "DDDRDLUULLWWLLUWWWWWDRD",
+		"tapes": [
+			"WWWWWWWWLDRDLLLRRRDDLLL"
+		]
+	}
+}

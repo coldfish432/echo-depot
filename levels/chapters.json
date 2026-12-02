@@ -15,8 +15,8 @@
 		},
 		{
 			"id": "c2",
-			"title": "搬运队",
-			"title_en": "Moving Crew",
+			"title": "塌陷区",
+			"title_en": "Sinkholes",
 			"levels": [
 				"c2_01.json",
 				"c2_02.json",
@@ -29,8 +29,8 @@
 		},
 		{
 			"id": "c3",
-			"title": "塌陷区",
-			"title_en": "Sinkholes",
+			"title": "闸门",
+			"title_en": "Gatehouse",
 			"levels": [
 				"c3_01.json",
 				"c3_02.json",
@@ -38,13 +38,14 @@
 				"c3_04.json",
 				"c3_05.json",
 				"c3_06.json",
-				"c3_07.json"
+				"c3_07.json",
+				"c3_08.json"
 			]
 		},
 		{
 			"id": "c4",
-			"title": "闸门",
-			"title_en": "Gatehouse",
+			"title": "搬运队",
+			"title_en": "Moving Crew",
 			"levels": [
 				"c4_01.json",
 				"c4_02.json",
@@ -70,6 +71,26 @@
 				"c5_07.json",
 				"c5_08.json"
 			]
+		},
+		{
+			"id": "c6",
+			"title": "挑战",
+			"title_en": "Challenge",
+			"levels": [
+				"c6_01.json",
+				"c6_02.json",
+				"c6_03.json",
+				"c6_04.json",
+				"c6_05.json",
+				"c6_06.json",
+				"c6_07.json",
+				"c6_08.json",
+				"c6_09.json",
+				"c6_10.json",
+				"c6_11.json",
+				"c6_12.json"
+			],
+			"challenge": true
 		}
 	]
 }

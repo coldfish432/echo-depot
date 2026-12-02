@@ -2,24 +2,24 @@
 	"format": 1,
 	"id": "c5_03",
 	"title": "轮班",
+	"title_en": "Rotation",
 	"author": "Echo Depot",
 	"echoes": 2,
 	"rows": [
-		"#######",
-		"##a##.#",
-		"#@-##-#",
-		"#-$--A#",
-		"###a--#",
-		"#######"
+		"######",
+		"##-###",
+		"##---#",
+		"#-$--#",
+		"##@-.#",
+		"######"
 	],
 	"par": 8,
 	"verified": true,
-	"title_en": "Rotation",
 	"solution": {
-		"player": "WWWRUWWW",
+		"player": "RUULUWDW",
 		"tapes": [
-			"DRRDRRUU",
-			"WDRRR"
+			"WWWRUURD",
+			"WWWWULRR"
 		]
 	}
 }

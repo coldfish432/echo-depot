@@ -359,7 +359,10 @@ func _show_analysis() -> void:
 			"unsolvable":
 				lines.append(tr("少一个回声：无解（回声是必需的）"))
 			"solved":
-				lines.append(tr("少一个回声也能解"))
+				if Generator.fewer_ok(analysis, level.echoes):
+					lines.append(tr("少一个回声：最少 %d 拍（拿不到三星）") % int(analysis["fewer_beats"]))
+				else:
+					lines.append(tr("少一个回声也能解"))
 			_:
 				lines.append(tr("少一个回声：未能确定"))
 	if st == "solved" and analysis.has("coop"):

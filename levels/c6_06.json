@@ -1,0 +1,25 @@
+{
+	"format": 1,
+	"id": "c6_06",
+	"title": "夜班",
+	"title_en": "Night Shift",
+	"author": "Echo Depot",
+	"echoes": 1,
+	"rows": [
+		"#########",
+		"##.A-##a#",
+		"#-#--#--#",
+		"#-$^-.--#",
+		"#--$$---#",
+		"#-@----##",
+		"#########"
+	],
+	"par": 14,
+	"verified": true,
+	"solution": {
+		"player": "RURDRURUURUWWW",
+		"tapes": [
+			"WWWULURDRUURUL"
+		]
+	}
+}

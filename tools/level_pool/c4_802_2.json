@@ -1,0 +1,29 @@
+{
+	"author": "",
+	"echoes": 1,
+	"format": 1,
+	"id": "c4_802_2",
+	"meta": {
+		"coop": 1,
+		"ratio": 0.875,
+		"seed": 802,
+		"spec": "c4",
+		"states": 112
+	},
+	"par": 8,
+	"rows": [
+		"#######",
+		"####.##",
+		"#A$--@#",
+		"#-a--##",
+		"#######"
+	],
+	"solution": {
+		"player": "LDLLLURR",
+		"tapes": [
+			"WLDLLRRU"
+		]
+	},
+	"title": "",
+	"verified": true
+}

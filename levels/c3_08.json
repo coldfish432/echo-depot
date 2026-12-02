@@ -1,0 +1,24 @@
+{
+	"format": 1,
+	"id": "c3_08",
+	"title": "机关",
+	"title_en": "Mechanism",
+	"author": "Echo Depot",
+	"echoes": 1,
+	"rows": [
+		"########",
+		"##.###a#",
+		"#@$^---#",
+		"##A$--##",
+		"####--##",
+		"########"
+	],
+	"par": 17,
+	"verified": true,
+	"solution": {
+		"player": "WWWWWRDRRDRUWURUW",
+		"tapes": [
+			"RRRRRUWWWWDLLLDLU"
+		]
+	}
+}

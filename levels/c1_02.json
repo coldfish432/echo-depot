@@ -2,6 +2,7 @@
 	"format": 1,
 	"id": "c1_02",
 	"title": "让一让",
+	"title_en": "Make Way",
 	"author": "Echo Depot",
 	"echoes": 1,
 	"rows": [
@@ -14,7 +15,6 @@
 	],
 	"par": 7,
 	"verified": true,
-	"title_en": "Make Way",
 	"solution": {
 		"player": "WWRDWUW",
 		"tapes": [

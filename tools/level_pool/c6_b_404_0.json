@@ -1,0 +1,33 @@
+{
+	"author": "",
+	"echoes": 2,
+	"format": 1,
+	"id": "c6_b_404_0",
+	"meta": {
+		"coop": 5,
+		"ratio": 0.875,
+		"seed": 404,
+		"spec": "c6_b",
+		"states": 137452
+	},
+	"par": 12,
+	"rows": [
+		"#######",
+		"#-#---#",
+		"#A-a-@#",
+		"#-$-#-#",
+		"#-#---#",
+		"#-#.-a#",
+		"#-$--.#",
+		"#######"
+	],
+	"solution": {
+		"player": "WWLLLLDRURDD",
+		"tapes": [
+			"LLLLWDDDDRRR",
+			"WDDD"
+		]
+	},
+	"title": "",
+	"verified": true
+}

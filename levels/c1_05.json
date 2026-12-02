@@ -2,6 +2,7 @@
 	"format": 1,
 	"id": "c1_05",
 	"title": "长廊",
+	"title_en": "Long Hall",
 	"author": "Echo Depot",
 	"echoes": 1,
 	"rows": [
@@ -14,7 +15,6 @@
 	],
 	"par": 11,
 	"verified": true,
-	"title_en": "Long Hall",
 	"solution": {
 		"player": "WUURRDWWDLW",
 		"tapes": [

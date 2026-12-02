@@ -1,0 +1,31 @@
+{
+	"author": "",
+	"echoes": 1,
+	"format": 1,
+	"id": "c6_a_305_2",
+	"meta": {
+		"coop": 6,
+		"ratio": 1.0,
+		"seed": 305,
+		"spec": "c6_a",
+		"states": 66270
+	},
+	"par": 23,
+	"rows": [
+		"#########",
+		"##A----##",
+		"##$#$$-##",
+		"#----#--#",
+		"#a#-^-..#",
+		"#----@--#",
+		"#########"
+	],
+	"solution": {
+		"player": "WWWWLLLLUWWWWWURRWDRRRD",
+		"tapes": [
+			"URUUULLLLDURRDDUDURURDD"
+		]
+	},
+	"title": "",
+	"verified": true
+}

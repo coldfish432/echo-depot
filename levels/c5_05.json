@@ -1,25 +1,24 @@
 {
 	"format": 1,
 	"id": "c5_05",
-	"title": "叠影",
+	"title": "重影",
+	"title_en": "Overlap",
 	"author": "Echo Depot",
 	"echoes": 2,
 	"rows": [
 		"######",
-		"#A-$^#",
-		"#-##$#",
-		"#a-#a#",
-		"##@-.#",
+		"#a--a#",
+		"##-$A#",
+		"#@-#.#",
 		"######"
 	],
-	"par": 9,
+	"par": 6,
 	"verified": true,
-	"title_en": "Overlap",
 	"solution": {
-		"player": "WWULWWWWW",
+		"player": "WWRUUL",
 		"tapes": [
-			"ULUURRRDD",
-			"WRRUWWWDL"
+			"RUURRD",
+			"WWWRUR"
 		]
 	}
 }

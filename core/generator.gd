@@ -52,7 +52,10 @@ func analyze(l: LevelData, need_fewer := true) -> Dictionary:
 		if l.echoes > 0:
 			var f := _solve(b, {"echoes": l.echoes - 1})
 			fewer_status = f["status"]
+			if fewer_status == "solved":
+				out["fewer_beats"] = f["beats"]
 		out["fewer"] = fewer_status
+		out["fewer_ok"] = fewer_ok(out, l.echoes)
 	_metrics(b, r, out)
 	out["ok"] = true
 	return out
@@ -117,11 +120,23 @@ func _metrics(b: Board, r: Dictionary, out: Dictionary) -> void:
 	out["uses_pit"] = uses_pit or b.pits.is_empty()
 
 
-## 质量门槛（内置关卡用）。spec: min_beats, min_coop, min_ratio
+## 每个回声都必需：少一个回声要么无解，要么最少拍数变多（拿不到三星）
+static func fewer_ok(a: Dictionary, echoes: int) -> bool:
+	if echoes == 0:
+		return true
+	match a.get("fewer", ""):
+		"unsolvable":
+			return true
+		"solved":
+			return int(a.get("fewer_beats", 0)) > int(a.get("beats", 0))
+	return false
+
+
+## 质量门槛（内置关卡用）。spec: min_beats, min_coop, min_ratio, max_ratio_fewer
 static func passes(a: Dictionary, spec: Dictionary, echoes: int) -> bool:
 	if not a.get("ok", false):
 		return false
-	if echoes > 0 and a.get("fewer", "") != "unsolvable":
+	if not fewer_ok(a, echoes):
 		return false
 	if int(a["beats"]) < int(spec.get("min_beats", 6)) or int(a["beats"]) > int(spec.get("max_beats", 60)):
 		return false
@@ -236,14 +251,18 @@ func generate(spec: Dictionary, rng: RandomNumberGenerator, budget_ms := 8000) -
 		var l := random_candidate(rng, spec)
 		if l == null:
 			continue
-		# 先快速排除：少一个回声就能解的直接丢掉
+		# 先算少一个回声的情况：超时的直接丢掉
 		var b := Board.new(l)
+		var f := {}
 		if l.echoes > 0:
-			var f := _solve(b, {"echoes": l.echoes - 1, "max_states": 200000})
-			if f["status"] != "unsolvable":
+			f = _solve(b, {"echoes": l.echoes - 1, "max_states": 200000})
+			if f["status"] != "unsolvable" and f["status"] != "solved":
 				continue
 		var a := analyze(l, false)
-		a["fewer"] = "unsolvable" if l.echoes > 0 else "none"
+		a["fewer"] = f.get("status", "none")
+		if f.get("status", "") == "solved":
+			a["fewer_beats"] = f["beats"]
+		a["fewer_ok"] = fewer_ok(a, l.echoes)
 		if passes(a, spec, l.echoes):
 			l.par = a["beats"]
 			l.solution = a["solution"]
@@ -252,7 +271,7 @@ func generate(spec: Dictionary, rng: RandomNumberGenerator, budget_ms := 8000) -
 	return {}
 
 
-## 逐格把无关的地板改成墙，只要"可解、最优拍数不变、少一个回声仍无解、质量门槛仍满足"就保留
+## 逐格把无关的地板改成墙，只要"可解、最优拍数不变、每个回声仍必需、质量门槛仍满足"就保留
 func minimize(l: LevelData, spec: Dictionary, budget_ms := 20000) -> LevelData:
 	var t0 := Time.get_ticks_msec()
 	var cur := l.duplicate_level()
@@ -277,7 +296,7 @@ func minimize(l: LevelData, spec: Dictionary, budget_ms := 20000) -> LevelData:
 					a = analyze(cur)
 					ok = a.get("ok", false) and int(a["beats"]) == beats
 					if ok and cur.echoes > 0:
-						ok = a["fewer"] == "unsolvable"
+						ok = a["fewer_ok"]
 					if ok and not spec.is_empty():
 						ok = passes(a, spec, cur.echoes)
 				if ok:

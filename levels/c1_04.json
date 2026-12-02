@@ -2,6 +2,7 @@
 	"format": 1,
 	"id": "c1_04",
 	"title": "拐角",
+	"title_en": "Corner",
 	"author": "Echo Depot",
 	"echoes": 1,
 	"rows": [
@@ -15,7 +16,6 @@
 	],
 	"par": 8,
 	"verified": true,
-	"title_en": "Corner",
 	"solution": {
 		"player": "WWURRWLL",
 		"tapes": [

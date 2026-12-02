@@ -1,23 +1,24 @@
 {
 	"format": 1,
 	"id": "c3_03",
-	"title": "取舍",
+	"title": "守门人",
+	"title_en": "Gatekeeper",
 	"author": "Echo Depot",
 	"echoes": 1,
 	"rows": [
-		"#######",
-		"#.--###",
-		"#--$$-#",
-		"#^$@.-#",
-		"#######"
+		"########",
+		"##@#####",
+		"#-.----#",
+		"#----$A#",
+		"#a-#####",
+		"########"
 	],
-	"par": 10,
+	"par": 9,
 	"verified": true,
-	"title_en": "Trade-off",
 	"solution": {
-		"player": "WWWRRULLUL",
+		"player": "DRRRRDLLL",
 		"tapes": [
-			"LUURDLDUDR"
+			"WDDDLWWRU"
 		]
 	}
 }

@@ -27,7 +27,7 @@ func load_builtin() -> void:
 		return
 	var d = JSON.parse_string(f.get_as_text())
 	for ch in d.get("chapters", []):
-		var entry := {"id": ch["id"], "title": ch.get("title", ""), "title_en": ch.get("title_en", ""), "levels": []}
+		var entry := {"id": ch["id"], "title": ch.get("title", ""), "title_en": ch.get("title_en", ""), "challenge": bool(ch.get("challenge", false)), "levels": []}
 		for file in ch.get("levels", []):
 			var lf := FileAccess.open("res://levels/" + str(file), FileAccess.READ)
 			if lf == null:

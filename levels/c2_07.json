@@ -1,25 +1,24 @@
 {
 	"format": 1,
 	"id": "c2_07",
-	"title": "满仓",
+	"title": "塌陷",
+	"title_en": "Collapse",
 	"author": "Echo Depot",
 	"echoes": 1,
 	"rows": [
-		"#######",
-		"###-@##",
-		"###$--#",
-		"#-$.-$#",
-		"#---#-#",
-		"##.--.#",
-		"#######"
+		"########",
+		"####-###",
+		"#.#--$-#",
+		"#@--$--#",
+		"#^##---#",
+		"########"
 	],
-	"par": 12,
+	"par": 23,
 	"verified": true,
-	"title_en": "Full House",
 	"solution": {
-		"player": "DDLDDRLULLUR",
+		"player": "RRRDRRULLLLRRRRULWWDLLL",
 		"tapes": [
-			"WWLDDDUURRDD"
+			"WWWWWWWWWUDRRURUDLDLLDU"
 		]
 	}
 }

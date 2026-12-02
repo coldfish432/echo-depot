@@ -1,24 +1,24 @@
 {
 	"format": 1,
 	"id": "c4_05",
-	"title": "门槛",
+	"title": "三只箱子",
+	"title_en": "Three Crates",
 	"author": "Echo Depot",
 	"echoes": 1,
 	"rows": [
-		"######",
-		"#a@.-#",
-		"#.-$-#",
-		"#A$--#",
-		"###--#",
-		"######"
+		"########",
+		"####-A.#",
+		"####-$##",
+		"####---#",
+		"#a--.$@#",
+		"########"
 	],
-	"par": 12,
+	"par": 10,
 	"verified": true,
-	"title_en": "Threshold",
 	"solution": {
-		"player": "DLDRUURRDLLW",
+		"player": "ULLDLLLWWW",
 		"tapes": [
-			"WLWRRRDDDLUU"
+			"WWWWLUULUR"
 		]
 	}
 }

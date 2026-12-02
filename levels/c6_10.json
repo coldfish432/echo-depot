@@ -1,0 +1,25 @@
+{
+	"format": 1,
+	"id": "c6_10",
+	"title": "终点站",
+	"title_en": "Terminus",
+	"author": "Echo Depot",
+	"echoes": 1,
+	"rows": [
+		"########",
+		"#####.##",
+		"#--.$^@#",
+		"#---#$-#",
+		"##--A$-#",
+		"##-###a#",
+		"########"
+	],
+	"par": 24,
+	"verified": true,
+	"solution": {
+		"player": "DDDWWWWWWWWWUULUDDLLWWWW",
+		"tapes": [
+			"DDLUULLDLLURRRLDDLDUULUR"
+		]
+	}
+}

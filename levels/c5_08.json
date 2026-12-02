@@ -2,24 +2,25 @@
 	"format": 1,
 	"id": "c5_08",
 	"title": "回声仓库",
+	"title_en": "Echo Depot",
 	"author": "Echo Depot",
 	"echoes": 2,
 	"rows": [
-		"#######",
-		"###-.##",
-		"#A$$.-#",
-		"#--a@a#",
-		"####--#",
-		"#######"
+		"######",
+		"#^-.-#",
+		"##-$-#",
+		"#--#-#",
+		"##@$-#",
+		"##-#-#",
+		"######"
 	],
-	"par": 9,
+	"par": 13,
 	"verified": true,
-	"title_en": "Echo Depot",
 	"solution": {
-		"player": "UULDUWWWW",
+		"player": "UUURRDDDLRUUL",
 		"tapes": [
-			"WWRWLUDDU",
-			"LLLURRLDR"
+			"WWWWWWUUURLLR",
+			"WWWWWWWDUUUDU"
 		]
 	}
 }

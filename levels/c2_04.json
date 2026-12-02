@@ -1,24 +1,24 @@
 {
 	"format": 1,
 	"id": "c2_04",
-	"title": "夹道",
+	"title": "缺口",
+	"title_en": "The Gap",
 	"author": "Echo Depot",
 	"echoes": 1,
 	"rows": [
 		"#######",
-		"##-.-##",
-		"#-$$-##",
-		"##---@#",
-		"##-#.##",
+		"###--##",
+		"#.#-$##",
+		"#$@--##",
+		"#-^---#",
 		"#######"
 	],
-	"par": 13,
+	"par": 10,
 	"verified": true,
-	"title_en": "Narrow Pass",
 	"solution": {
-		"player": "LUULDULDLWRWW",
+		"player": "RUURDDWWWW",
 		"tapes": [
-			"WLLLWWDWURURD"
+			"WRDRRLLLLU"
 		]
 	}
 }

@@ -1,23 +1,25 @@
 {
 	"format": 1,
 	"id": "c4_07",
-	"title": "闸口",
+	"title": "满仓",
+	"title_en": "Full House",
 	"author": "Echo Depot",
 	"echoes": 1,
 	"rows": [
 		"########",
-		"#A-@--##",
-		"#---$a-#",
-		"#.#.-$-#",
+		"#.##@###",
+		"#A$----#",
+		"#---##-#",
+		"##--$--#",
+		"##.a####",
 		"########"
 	],
-	"par": 9,
+	"par": 13,
 	"verified": true,
-	"title_en": "Sluice",
 	"solution": {
-		"player": "RRDLLLULD",
+		"player": "WWWWWWWDLLDLU",
 		"tapes": [
-			"RRDRDLUDL"
+			"DRRDDLLLDUULD"
 		]
 	}
 }

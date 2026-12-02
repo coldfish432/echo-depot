@@ -1,25 +1,25 @@
 {
 	"format": 1,
 	"id": "c4_08",
-	"title": "机关",
+	"title": "搬家",
+	"title_en": "Moving Day",
 	"author": "Echo Depot",
 	"echoes": 1,
 	"rows": [
-		"#######",
-		"###---#",
-		"##--$A#",
-		"##-$###",
-		"#.--.##",
-		"#a@####",
-		"#######"
+		"########",
+		"##A---@#",
+		"##$--.-#",
+		"#----#-#",
+		"#-$--#a#",
+		"#--.---#",
+		"########"
 	],
-	"par": 15,
+	"par": 17,
 	"verified": true,
-	"title_en": "Mechanism",
 	"solution": {
-		"player": "UUURDUURRDLULDD",
+		"player": "WDDDDLLLLLUURDLDR",
 		"tapes": [
-			"WURRWLLDLWWWRUR"
+			"LLLLWWWWDRDDULURR"
 		]
 	}
 }

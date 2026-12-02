@@ -1,0 +1,26 @@
+{
+	"format": 1,
+	"id": "c6_03",
+	"title": "迷宫",
+	"title_en": "Labyrinth",
+	"author": "Echo Depot",
+	"echoes": 2,
+	"rows": [
+		"########",
+		"##-.$--#",
+		"#@-----#",
+		"#--#a###",
+		"#A$--a-#",
+		"#-#---.#",
+		"########"
+	],
+	"par": 11,
+	"verified": true,
+	"solution": {
+		"player": "WWRRRDWURUL",
+		"tapes": [
+			"WWWWDDRRDRR",
+			"RRRDDRLUWD"
+		]
+	}
+}

@@ -1,0 +1,25 @@
+{
+	"format": 1,
+	"id": "c6_09",
+	"title": "枢纽",
+	"title_en": "Hub",
+	"author": "Echo Depot",
+	"echoes": 1,
+	"rows": [
+		"#########",
+		"##----@##",
+		"#-.#--#-#",
+		"#-^-#---#",
+		"#-$$$a-##",
+		"#-----A.#",
+		"#########"
+	],
+	"par": 20,
+	"verified": true,
+	"solution": {
+		"player": "LDDDDLLLUWDRRRRULLLW",
+		"tapes": [
+			"WWWLLLLDDRDWRWWDLLUU"
+		]
+	}
+}

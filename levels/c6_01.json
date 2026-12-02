@@ -1,0 +1,26 @@
+{
+	"format": 1,
+	"id": "c6_01",
+	"title": "总装车间",
+	"title_en": "Final Assembly",
+	"author": "Echo Depot",
+	"echoes": 2,
+	"rows": [
+		"########",
+		"##-a^-.#",
+		"#--a$A##",
+		"#@$-#-##",
+		"#--#--##",
+		"##--#--#",
+		"########"
+	],
+	"par": 11,
+	"verified": true,
+	"solution": {
+		"player": "WWURURRRDDU",
+		"tapes": [
+			"DRURUWWUWRR",
+			"WWWWWURRWR"
+		]
+	}
+}

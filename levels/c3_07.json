@@ -1,24 +1,24 @@
 {
 	"format": 1,
 	"id": "c3_07",
-	"title": "塌陷",
+	"title": "水闸",
+	"title_en": "Sluice",
 	"author": "Echo Depot",
 	"echoes": 1,
 	"rows": [
 		"#######",
-		"#####-#",
-		"#.$-^-#",
-		"#-$$#-#",
-		"#-@-#.#",
+		"#^$-.a#",
+		"#A$-#-#",
+		"###-#@#",
+		"###---#",
 		"#######"
 	],
-	"par": 14,
+	"par": 13,
 	"verified": true,
-	"title_en": "Collapse",
 	"solution": {
-		"player": "WWWWWUDRULURRW",
+		"player": "WWWWWUULLDDWU",
 		"tapes": [
-			"LUURRLRRWWRUDD"
+			"UULLLLDWWWRUR"
 		]
 	}
 }

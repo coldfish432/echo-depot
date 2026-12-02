@@ -1,0 +1,30 @@
+{
+	"author": "",
+	"echoes": 1,
+	"format": 1,
+	"id": "c3_702_4",
+	"meta": {
+		"coop": 4,
+		"ratio": 1.0,
+		"seed": 702,
+		"spec": "c3",
+		"states": 6454
+	},
+	"par": 14,
+	"rows": [
+		"#######",
+		"#@--###",
+		"#.#$$-#",
+		"#-----#",
+		"#^---##",
+		"#######"
+	],
+	"solution": {
+		"player": "WWWWWWWRRDRDLL",
+		"tapes": [
+			"RRDDRRULDDLLLU"
+		]
+	},
+	"title": "",
+	"verified": true
+}

@@ -1,0 +1,31 @@
+{
+	"author": "",
+	"echoes": 2,
+	"format": 1,
+	"id": "c5_two_912_2",
+	"meta": {
+		"coop": 3,
+		"ratio": 0.681818181818182,
+		"seed": 912,
+		"spec": "c5_two",
+		"states": 5461
+	},
+	"par": 11,
+	"rows": [
+		"#######",
+		"###@###",
+		"#--$###",
+		"#-#-$-#",
+		"#-..--#",
+		"#######"
+	],
+	"solution": {
+		"player": "WDLLDDRRRLR",
+		"tapes": [
+			"WWWWWWWDDUD",
+			"DLLDDRRRRUL"
+		]
+	},
+	"title": "",
+	"verified": true
+}

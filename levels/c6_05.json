@@ -1,0 +1,26 @@
+{
+	"format": 1,
+	"id": "c6_05",
+	"title": "深井",
+	"title_en": "Deep Well",
+	"author": "Echo Depot",
+	"echoes": 2,
+	"rows": [
+		"########",
+		"#--$-.-#",
+		"#-#--a-#",
+		"#-#$a###",
+		"#--@A-.#",
+		"###--#-#",
+		"########"
+	],
+	"par": 12,
+	"verified": true,
+	"solution": {
+		"player": "URUULDWWDRWW",
+		"tapes": [
+			"WWWWWWWLWRRR",
+			"LLUUURRRDR"
+		]
+	}
+}

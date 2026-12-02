@@ -1,24 +1,24 @@
 {
 	"format": 1,
 	"id": "c4_01",
-	"title": "撑门",
+	"title": "两只箱子",
+	"title_en": "Two Crates",
 	"author": "Echo Depot",
 	"echoes": 1,
 	"rows": [
-		"#######",
-		"####--#",
-		"####$-#",
-		"#@-.-A#",
-		"###a###",
-		"#######"
+		"######",
+		"###.##",
+		"#---@#",
+		"##$$-#",
+		"#.--##",
+		"######"
 	],
-	"par": 10,
+	"par": 9,
 	"verified": true,
-	"title_en": "Hold the Door",
 	"solution": {
-		"player": "RRRRWWUULD",
+		"player": "LLDUWWLWR",
 		"tapes": [
-			"RRDURRWWWL"
+			"WWDLDLURU"
 		]
 	}
 }

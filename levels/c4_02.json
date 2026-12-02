@@ -1,24 +1,25 @@
 {
 	"format": 1,
 	"id": "c4_02",
-	"title": "门后",
+	"title": "分工",
+	"title_en": "Division of Labor",
 	"author": "Echo Depot",
 	"echoes": 1,
 	"rows": [
-		"######",
-		"###-##",
-		"#-$-##",
-		"#a--##",
-		"##@A.#",
-		"######"
+		"########",
+		"####.--#",
+		"#------#",
+		"#-$##.##",
+		"##@##$##",
+		"##----##",
+		"########"
 	],
-	"par": 9,
+	"par": 11,
 	"verified": true,
-	"title_en": "Behind the Gate",
 	"solution": {
-		"player": "URUUWDDWW",
+		"player": "WWWWWULURRR",
 		"tapes": [
-			"ULURDLRDR"
+			"DRRRUUURULD"
 		]
 	}
 }

@@ -1,0 +1,30 @@
+{
+	"author": "",
+	"echoes": 1,
+	"format": 1,
+	"id": "c4_801_0",
+	"meta": {
+		"coop": 1,
+		"ratio": 0.666666666666667,
+		"seed": 801,
+		"spec": "c4",
+		"states": 217
+	},
+	"par": 9,
+	"rows": [
+		"#######",
+		"#.#####",
+		"#---$A#",
+		"#-@##-#",
+		"##-a--#",
+		"#######"
+	],
+	"solution": {
+		"player": "DRRRUULLL",
+		"tapes": [
+			"WWWDRLULU"
+		]
+	},
+	"title": "",
+	"verified": true
+}

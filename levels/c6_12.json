@@ -1,0 +1,25 @@
+{
+	"format": 1,
+	"id": "c6_12",
+	"title": "最后一班",
+	"title_en": "Last Shift",
+	"author": "Echo Depot",
+	"echoes": 1,
+	"rows": [
+		"#########",
+		"#---^#@-#",
+		"#-$#-##-#",
+		"#-$-.---#",
+		"###-$--A#",
+		"####a-#.#",
+		"#########"
+	],
+	"par": 32,
+	"verified": true,
+	"solution": {
+		"player": "WWWWWWWWWRDDLLLUULLDLDRRDRRRWURD",
+		"tapes": [
+			"RDDLDLDLUUUULLLDDRRWWRUWDDDURRUL"
+		]
+	}
+}

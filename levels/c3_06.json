@@ -1,25 +1,24 @@
 {
 	"format": 1,
 	"id": "c3_06",
-	"title": "深坑",
+	"title": "门闩",
+	"title_en": "Latch",
 	"author": "Echo Depot",
 	"echoes": 1,
 	"rows": [
 		"#######",
-		"###--@#",
-		"#.--#-#",
-		"##-##$#",
-		"##-$-^#",
-		"##-####",
+		"##----#",
+		"#-$^$A#",
+		"#@a-###",
+		"#.--###",
 		"#######"
 	],
-	"par": 16,
+	"par": 11,
 	"verified": true,
-	"title_en": "Deep Pit",
 	"solution": {
-		"player": "LLDLDDDWWWWWWWUU",
+		"player": "URURRRDLLDL",
 		"tapes": [
-			"WWDDDLLRRUUULLDL"
+			"WWWWWRUUDLD"
 		]
 	}
 }

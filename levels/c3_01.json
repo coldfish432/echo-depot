@@ -1,24 +1,24 @@
 {
 	"format": 1,
 	"id": "c3_01",
-	"title": "填坑",
+	"title": "撑门",
+	"title_en": "Hold the Door",
 	"author": "Echo Depot",
 	"echoes": 1,
 	"rows": [
 		"#######",
-		"##.--##",
-		"#@#---#",
-		"#---$##",
-		"##-$^##",
+		"####a##",
+		"####-@#",
+		"#----##",
+		"#A$.###",
 		"#######"
 	],
-	"par": 9,
+	"par": 7,
 	"verified": true,
-	"title_en": "Fill the Hole",
 	"solution": {
-		"player": "WDRDRRULU",
+		"player": "WWWWLUW",
 		"tapes": [
-			"DRRURRLUL"
+			"LDLLLDR"
 		]
 	}
 }

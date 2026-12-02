@@ -1,0 +1,31 @@
+{
+	"author": "",
+	"echoes": 2,
+	"format": 1,
+	"id": "c5_903_3",
+	"meta": {
+		"coop": 2,
+		"ratio": 0.642857142857143,
+		"seed": 903,
+		"spec": "c5",
+		"states": 1508
+	},
+	"par": 7,
+	"rows": [
+		"######",
+		"##-###",
+		"##---#",
+		"##-$##",
+		"#.-@##",
+		"######"
+	],
+	"solution": {
+		"player": "LUURRLW",
+		"tapes": [
+			"WWWWUDL",
+			"WLUUUDD"
+		]
+	},
+	"title": "",
+	"verified": true
+}

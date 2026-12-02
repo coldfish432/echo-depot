@@ -2,6 +2,7 @@
 	"format": 1,
 	"id": "c1_06",
 	"title": "昨日重现",
+	"title_en": "Yesterday Again",
 	"author": "Echo Depot",
 	"echoes": 1,
 	"rows": [
@@ -15,7 +16,6 @@
 	],
 	"par": 11,
 	"verified": true,
-	"title_en": "Yesterday Again",
 	"solution": {
 		"player": "WWWWWWWRDRW",
 		"tapes": [

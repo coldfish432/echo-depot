@@ -1,0 +1,32 @@
+{
+	"author": "",
+	"echoes": 2,
+	"format": 1,
+	"id": "c5_pit_204_2",
+	"meta": {
+		"coop": 2,
+		"ratio": 0.785714285714286,
+		"seed": 204,
+		"spec": "c5_pit",
+		"states": 3955
+	},
+	"par": 7,
+	"rows": [
+		"######",
+		"#.--##",
+		"##-###",
+		"##^###",
+		"##$$-#",
+		"#@---#",
+		"######"
+	],
+	"solution": {
+		"player": "RRRULWW",
+		"tapes": [
+			"RUUUURL",
+			"WWWRUUU"
+		]
+	},
+	"title": "",
+	"verified": true
+}

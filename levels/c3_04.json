@@ -1,24 +1,25 @@
 {
 	"format": 1,
 	"id": "c3_04",
-	"title": "缺口",
+	"title": "换岗",
+	"title_en": "Shift Change",
 	"author": "Echo Depot",
 	"echoes": 1,
 	"rows": [
-		"#######",
-		"##^##-#",
-		"##$$--#",
-		"#@-##-#",
-		"##---.#",
-		"#######"
+		"########",
+		"###-####",
+		"##@----#",
+		"##--#--#",
+		"##--#$##",
+		"#a-.-A##",
+		"########"
 	],
-	"par": 10,
+	"par": 14,
 	"verified": true,
-	"title_en": "The Gap",
 	"solution": {
-		"player": "WWWWWRURRW",
+		"player": "DDDRRRUURULLWW",
 		"tapes": [
-			"RDRRRUUUDD"
+			"WDDDLRUUURUDDD"
 		]
 	}
 }

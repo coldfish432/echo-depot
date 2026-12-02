@@ -1,0 +1,26 @@
+{
+	"format": 1,
+	"id": "c6_02",
+	"title": "大仓库",
+	"title_en": "Big Warehouse",
+	"author": "Echo Depot",
+	"echoes": 2,
+	"rows": [
+		"########",
+		"###@##-#",
+		"#-A-#--#",
+		"##$--.-#",
+		"#a-----#",
+		"##-a.$-#",
+		"########"
+	],
+	"par": 11,
+	"verified": true,
+	"solution": {
+		"player": "WDDDDURRRDL",
+		"tapes": [
+			"WWWDLDWWWRR",
+			"DDDLLWRDRU"
+		]
+	}
+}

@@ -1,24 +1,24 @@
 {
 	"format": 1,
 	"id": "c3_05",
-	"title": "落差",
+	"title": "门槛",
+	"title_en": "Threshold",
 	"author": "Echo Depot",
 	"echoes": 1,
 	"rows": [
 		"#######",
-		"#.$-###",
-		"#--@###",
-		"##$-.-#",
-		"##-^$-#",
+		"#@-####",
+		"#-$$^.#",
+		"#A--###",
+		"###a###",
 		"#######"
 	],
-	"par": 12,
+	"par": 9,
 	"verified": true,
-	"title_en": "The Drop",
 	"solution": {
-		"player": "WWWWULDLRURD",
+		"player": "RDRDDWWUW",
 		"tapes": [
-			"DRRDLLLUWWWR"
+			"WWWDDRURR"
 		]
 	}
 }
